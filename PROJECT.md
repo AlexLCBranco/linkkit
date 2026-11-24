@@ -1,6 +1,6 @@
 # Linkkit — project summary
 
-_Last updated: 2026-11-14, v0.0.119 (copies on the gauntlet whiteboard)_
+_Last updated: 2026-11-24, v0.0.119 (end-to-end tests run locally only; `npm run e2e:live` for the live site)_
 
 ## What it is
 
@@ -37,7 +37,7 @@ is under /linkkit/; `vercel.json` maps /linkkit/... back to the root on
 Linkkit's own address, so both addresses work. Layers: `app -> features -> components -> store ->
 domain`; `domain/` is pure TypeScript with Vitest tests. Playwright
 (`npm run e2e`, `e2e/bridge.e2e.ts`) drives Linkkit and Boardkit side by
-side on the live shared site, in a fresh empty browser profile (Edge),
+side on a local copy of the shared site, in a fresh empty browser profile (Edge),
 for BRIDGE-CHECKLIST steps 1-8 (automatic backup goes to a private
 browser folder standing in for the folder picker); it makes and removes its own
 "ZZ bridge test" map and board and checks every other record is untouched.

@@ -10,9 +10,9 @@ import { box, mapMenu, newTree, READY } from "./helpers";
  * right ran off the window.
  *
  * Throwaway data in a fresh browser profile: one tree map, deleted at the
- * end. Runs on the live site and on previews.
+ * end. Runs locally (see playwright.config.ts).
  *
- *   npm run e2e -- header
+ *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- header
  */
 
 const WIDTHS = [481, 600, 768, 957, 1000, 1400];

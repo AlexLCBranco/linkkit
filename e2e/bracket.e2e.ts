@@ -9,7 +9,6 @@ import { expect, test, type Page } from "@playwright/test";
  * Runs in a fresh, empty browser profile (see playwright.config.ts), so the
  * owner's own maps are never in reach.
  *
- *   npm run e2e -- bracket                                    # the live site
  *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- bracket  # the dev server
  */
 

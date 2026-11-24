@@ -10,9 +10,9 @@ import { READY } from "./helpers";
  * width, after a reload too. A view preference only: no map is written.
  *
  * Throwaway data in a fresh browser profile: only the first-visit example,
- * and the preference this test sets. Runs on the live site and on previews.
+ * and the preference this test sets. Runs locally (see playwright.config.ts).
  *
- *   npm run e2e -- tips
+ *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- tips
  */
 
 const NARROW = { width: 481, height: 910 };

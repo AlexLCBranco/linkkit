@@ -3,6 +3,9 @@
 > Fully automated since 2026-10-11: `npm run e2e` in Linkkit runs every
 > step below (backups go to a private browser folder instead of a picked
 > one) and prints pass / fail per step. Kept as the spec the test follows.
+> Since 2026-11-24 it runs only on a local copy of the shared site (gauntlet's
+> `node scripts/local-e2e.mjs`, with BRIDGE_SITE set to it); the live site
+> below needs `npm run e2e:live`, only when the owner asks.
 
 A check of the shared store with the real apps on the same site,
 something every bridge step so far could only simulate. Takes about 20

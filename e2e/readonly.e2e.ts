@@ -10,9 +10,9 @@ import { addChild, box, boxIds, mapMenu, newTree, READY } from "./helpers";
  * in a narrow window puts every match back where a wide window put it.
  *
  * Throwaway data in a fresh browser profile: a bracket and a tree are made
- * here and deleted at the end. Runs on the live site and on previews.
+ * here and deleted at the end. Runs locally (see playwright.config.ts).
  *
- *   npm run e2e -- readonly
+ *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- readonly
  */
 
 const WIDE = { width: 1915, height: 910 };

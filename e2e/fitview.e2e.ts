@@ -9,9 +9,9 @@ import { addChild, boxIds, mapMenu, newTree, READY } from "./helpers";
  * boxes past the window's edge, out of sight.
  *
  * Throwaway data in a fresh browser profile: one tree, made here and
- * deleted at the end. Runs on the live site and on previews.
+ * deleted at the end. Runs locally (see playwright.config.ts).
  *
- *   npm run e2e -- fitview
+ *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- fitview
  */
 
 // Made in a tall window, so no new box lands under the zoom pill.

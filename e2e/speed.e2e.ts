@@ -8,7 +8,6 @@ import { READY } from "./helpers";
  * A to J, on throwaway maps in a fresh browser profile (nothing of the
  * owner's is in reach, and the profile goes when the test ends).
  *
- *   npm run e2e -- speed                                      # the live site
  *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- speed    # the dev server
  *
  * Each test leaves a 1400 x 900 screenshot of what it checked in

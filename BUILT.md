@@ -6,6 +6,7 @@ spec commits left out). New entries name their backlog ID (see CLAUDE.md, "Featu
 
 ## 2026-11-24
 ### Internal
+- e2e: `npm run e2e` runs only against a local site (BRIDGE_SITE on localhost) and stops with a message otherwise; the live site needs `npm run e2e:live`
 - docs: new "Blocked" rule in CLAUDE.md: a Blocked line that only waits for other items unblocks itself at the next build; a question needs a "?" and still waits for the owner
 
 ## 2026-11-14

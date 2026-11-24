@@ -12,10 +12,10 @@ import { addChild, boxIds, mapMenu, newTree, READY } from "./helpers";
  * question. And none of that writes a byte of Linkkit's maps or list.
  *
  * Throwaway data in a fresh browser profile on the shared site: one linked
- * map and its board, both deleted at the end. Runs on the live site and on
- * localhost (`node scripts/local-e2e.mjs` in gauntlet).
+ * map and its board, both deleted at the end. Runs locally, on
+ * gauntlet's local copy (`node scripts/local-e2e.mjs` in gauntlet).
  *
- *   npm run e2e -- boardname
+ *   BRIDGE_SITE=<gauntlet local copy> npm run e2e -- boardname
  */
 
 const NAME = "ZZ board name test";
