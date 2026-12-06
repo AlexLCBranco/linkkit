@@ -1,2 +1,5 @@
 # Normalise line endings: store LF in the repo, check out the platform default.
 * text=auto
+
+# Markdown (the backlog, built, ideas and report lists) is always LF, on Windows too: with CRLF, Claude Code's edits of these files can fail silently.
+*.md text eol=lf
