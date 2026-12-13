@@ -15,7 +15,7 @@ export function MovedNotice({ to }: { to: string }) {
   return (
     <main className={styles.page}>
       <div className={styles.card}>
-        <h1 className={styles.title}>Linkkit moved</h1>
+        <h1 className={styles.title}>LinkKit moved</h1>
         <p className={styles.body}>
           This app moved to <strong>{display}</strong>. Changes made here don't sync and aren't backed
           up.

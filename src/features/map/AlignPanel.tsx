@@ -34,10 +34,10 @@ const ROWS: { axis: "x" | "y"; options: { value: Align; label: string; Icon: Luc
 ];
 
 /**
- * Treekit's Align panel: where the whole map sits on the screen. Top row:
+ * TreeKit's Align panel: where the whole map sits on the screen. Top row:
  * flush left / centred / flush right; bottom row: top / middle / bottom.
- * The boxes glide there together, keeping their shape. Treekit moves its
- * camera instead; Linkkit's camera is locked, so the boxes move (one undo
+ * The boxes glide there together, keeping their shape. TreeKit moves its
+ * camera instead; LinkKit's camera is locked, so the boxes move (one undo
  * step). Tidy up then places the map at the same spot.
  */
 export function AlignPanel() {

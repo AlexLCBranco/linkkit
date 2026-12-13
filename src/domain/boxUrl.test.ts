@@ -40,7 +40,7 @@ describe("a box's link", () => {
   });
 });
 
-describe("links shared with a linked Boardkit board", () => {
+describe("links shared with a linked BoardKit board", () => {
   const item = (key: string, extra: Record<string, unknown> = {}): BoardItem => ({ id: key, title: key, ...extra });
   const board = (): BoardContent => ({
     lists: { l: item("l", { url: "https://example.com/list" }) },
@@ -59,7 +59,7 @@ describe("links shared with a linked Boardkit board", () => {
     expect(map.nodes[id("d")]).not.toHaveProperty("url");
   });
 
-  it("a link set or removed on a box goes to its card; the start's stays Linkkit's own", () => {
+  it("a link set or removed on a box goes to its card; the start's stays LinkKit's own", () => {
     const b = board();
     let map = boardToTree("bd", "Board", b, view).map;
     map = setNodeUrl(map, id("c"), undefined);

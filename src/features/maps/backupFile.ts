@@ -48,7 +48,7 @@ export async function restoreFrom(file: File): Promise<{ title: string; text: st
   const read = await readBackupFile(file);
   if (read.status === "not-a-backup") {
     return {
-      title: "That isn’t a Linkkit backup",
+      title: "That isn’t a LinkKit backup",
       text: "Pick a file “Export all maps” made (its name starts with “linkkit-maps”) or an automatic backup (“linkkit-backup”).",
     };
   }

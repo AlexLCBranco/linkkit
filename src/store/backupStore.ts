@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { AutoBackupStatus } from "../domain/autoBackup";
 
 /**
- * How automatic backup is doing, for the map menu (copied from Boardkit's
+ * How automatic backup is doing, for the map menu (copied from BoardKit's
  * `backupStore`). Kept apart from `mapStore` because none of it belongs to
  * a map: it is per browser, and never part of a map's undo or saved content.
  *

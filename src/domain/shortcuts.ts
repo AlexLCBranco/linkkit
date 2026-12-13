@@ -1,5 +1,5 @@
 /**
- * Every keyboard shortcut Linkkit has, in one table. The key handlers
+ * Every keyboard shortcut LinkKit has, in one table. The key handlers
  * (`features/map/useMapShortcuts.ts`, and `components/InlineEditable.tsx`
  * for the keys while typing) ask this table "was that the undo key?", and
  * the shortcuts dialog lists the same table, so the two can't drift apart.

@@ -1,5 +1,5 @@
-/* A box, in Treekit's node style (the prototype's boxes are flatter and
-   never wrap; Treekit's look wins). */
+/* A box, in TreeKit's node style (the prototype's boxes are flatter and
+   never wrap; TreeKit's look wins). */
 .box {
   /* The box's accent: the theme's accent by default, or a palette colour
      set inline as `--box-accent` (see BoxView). */
@@ -20,7 +20,7 @@
   line-height: var(--line-tight);
   text-align: center;
   overflow-wrap: anywhere;
-  /* A click selects the box; a drag moves it (Treekit's open hand). */
+  /* A click selects the box; a drag moves it (TreeKit's open hand). */
   cursor: grab;
   /* React Flow turns the mouse off on its node wrapper when it handles no
      clicks itself (ours are hand-written, see useBoxGestures); the box
@@ -34,7 +34,7 @@
     opacity var(--duration-medium) var(--ease-standard);
 }
 
-/* Hover, as on a Treekit node: a stronger shadow and an inner accent ring.
+/* Hover, as on a TreeKit node: a stronger shadow and an inner accent ring.
    No lift here: a box's size is measured for the arrows, and a moving box
    would make them jitter. */
 .box:hover,
@@ -55,9 +55,9 @@
   padding: var(--space-1) 0;
 }
 
-/* Treekit's label style (a map setting, see `LabelStyle`): names in the
-   regular weight, in Treekit's wider node bounds, and a tree's start box
-   as its heading (Treekit's root). Set on the canvas, or on the image
+/* TreeKit's label style (a map setting, see `LabelStyle`): names in the
+   regular weight, in TreeKit's wider node bounds, and a tree's start box
+   as its heading (TreeKit's root). Set on the canvas, or on the image
    export's stage. */
 :global([data-label-style="treekit"]) .box {
   min-width: var(--treekit-box-min-width);
@@ -80,7 +80,7 @@
 }
 
 /* ---- The needs / breaks highlight (a box is selected) ----
-   While it shows, box colours step aside: Treekit's teal and orange
+   While it shows, box colours step aside: TreeKit's teal and orange
    swatches would otherwise read as "needed" and "breaks" (see PROJECT.md).
    Highlighted boxes get a solid fill, not a tint, so they stay distinct. */
 .box[data-highlight="selected"] {
@@ -203,7 +203,7 @@
 }
 
 /* The hover toolbar: a pill centred just above the box (rename, delete),
-   as on a Treekit node, so its buttons never crowd the box's edges. */
+   as on a TreeKit node, so its buttons never crowd the box's edges. */
 .toolbar {
   position: absolute;
   bottom: calc(100% + var(--space-1));
@@ -286,7 +286,7 @@
   pointer-events: none;
 }
 
-/* Being dragged, like a lifted Treekit node. */
+/* Being dragged, like a lifted TreeKit node. */
 .box[data-dragging],
 .box[data-dragging]:hover {
   cursor: grabbing;
@@ -340,7 +340,7 @@
 /* ---- Keep / maybe / cut (trees) ---- */
 
 /* The status badge: a small circle straddling the top-left corner, so it
-   takes no room inside the box (Treekit's). */
+   takes no room inside the box (TreeKit's). */
 .badge {
   position: absolute;
   top: calc(-1 * var(--status-badge-size) / 2);
@@ -387,7 +387,7 @@
 
 /* "+N" on a collapsed box: how many boxes are folded away, on the edge its
    next steps leave from (bottom top-down; right left-right, below the
-   connect dot). Click to expand. Treekit's count button. */
+   connect dot). Click to expand. TreeKit's count button. */
 .folded {
   position: absolute;
   display: grid;
@@ -464,7 +464,7 @@
 
 /* Hovering shows the notes' first lines in a card under the box (below
    the "+N" badge in a top-down tree). A short delay keeps it from
-   flashing while the mouse just passes over (Treekit's). */
+   flashing while the mouse just passes over (TreeKit's). */
 .notesPreview {
   position: absolute;
   top: calc(100% + var(--space-2));

@@ -175,7 +175,7 @@ describe("the shortcut table and the key handler", () => {
   it("every key in the dialog does something somewhere", async () => {
     const dead: string[] = [];
     for (const row of MAP_ROWS) {
-      // Paste: the key itself only acts while Linkkit holds copied boxes;
+      // Paste: the key itself only acts while LinkKit holds copied boxes;
       // otherwise the browser's paste event does the work (tested below).
       if (row === SHORTCUTS.paste) continue;
       for (const combo of row.combos as readonly KeyCombo[]) {

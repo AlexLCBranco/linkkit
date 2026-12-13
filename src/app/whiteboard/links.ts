@@ -7,7 +7,7 @@ import { closeWhiteboardMap, openWhiteboardMap } from "./maps";
 /**
  * A box's link on a map shown on the gauntlet whiteboard (owner,
  * 2026-10-23), for the whiteboard's own right-click menu and Ctrl+K where
- * the map isn't being edited. Inside a map being edited, Linkkit's own menu
+ * the map isn't being edited. Inside a map being edited, LinkKit's own menu
  * and Ctrl+K do it (features/map/BoxContextMenu.tsx).
  */
 
@@ -20,7 +20,7 @@ export function whiteboardBoxUrl(mapId: string, nodeId: string): string | undefi
 }
 
 /** Sets (`undefined`: removes) box `nodeId`'s link on map `mapId`, through
-    Linkkit's store: one undo step there, which the whiteboard's page undo
+    LinkKit's store: one undo step there, which the whiteboard's page undo
     hears (history.ts), saved at once. False when the map can't be opened. */
 export function setWhiteboardBoxUrl(mapId: string, nodeId: string, url: string | undefined): boolean {
   const wasOpen = useMapStore.getState().map.id === mapId;

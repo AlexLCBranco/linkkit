@@ -8,7 +8,7 @@ import { newPageSize, useMapStore, type MapState } from "../../store/mapStore";
 import { peekMap } from "../../store/persistMap";
 
 /** What a map on the whiteboard shows while nobody edits it. `deleted`: in
-    Linkkit's trash. */
+    LinkKit's trash. */
 export type DisplayStatus = "ok" | "missing" | "deleted" | "damaged";
 
 export interface DisplayMap {
@@ -23,8 +23,8 @@ const NOTHING = () => {};
  * edited: the same shape as the app's store, so `MapCanvas`, `BoxView` and
  * the rest draw it unchanged. Read straight from the saved record
  * (`peekMap`), never written; every action does nothing, except that boxes
- * Boardkit made since (a linked tree's, still to be placed) are laid out
- * in this copy only, as opening the map would (Linkkit stores that layout
+ * BoardKit made since (a linked tree's, still to be placed) are laid out
+ * in this copy only, as opening the map would (LinkKit stores that layout
  * when the map is next opened for editing).
  */
 export function readDisplayMap(mapId: string, previous?: StoreApi<MapState> | null): DisplayMap {

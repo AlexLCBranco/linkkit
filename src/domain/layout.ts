@@ -166,11 +166,11 @@ function layoutLayers(map: LinkMap, sizes: ReadonlyMap<NodeId, Size>, options: L
 }
 
 /**
- * A tree's Tidy up: Treekit's tidy tree (its `domain/layout.ts`), for a
+ * A tree's Tidy up: TreeKit's tidy tree (its `domain/layout.ts`), for a
  * tree whose boxes may have two parents (the owner's rule, 2026-10-08).
  *
  *  1. Rows: a box goes one row below its lowest parent (`layerNodes`), so
- *     every arrow points down the map and every row lines up, as Treekit's
+ *     every arrow points down the map and every row lines up, as TreeKit's
  *     generations do.
  *  2. Home: that lowest parent is the box's home, where it and its branch
  *     are laid out. Two parents in the same row: the one first in reading
@@ -180,11 +180,11 @@ function layoutLayers(map: LinkMap, sizes: ReadonlyMap<NodeId, Size>, options: L
  *     next steps side by side, `columnGap` apart, whichever is wider; the
  *     next steps go in sibling order, their block centred under the box.
  *  4. Row gaps: `rowGap` plus the deepest label on the arrows into the
- *     row (Treekit's "label band"), so a tall label widens only its own
+ *     row (TreeKit's "label band"), so a tall label widens only its own
  *     gap. Each box is centred in its row's depth.
  *
  * Several starts (only in a damaged tree) sit side by side, three column
- * gaps apart (Treekit's board of trees). A loop (likewise) has its closing
+ * gaps apart (TreeKit's board of trees). A loop (likewise) has its closing
  * arrow set aside, as in any map.
  */
 function layoutTree(map: LinkMap, sizes: ReadonlyMap<NodeId, Size>, options: LayoutOptions): MapLayout {

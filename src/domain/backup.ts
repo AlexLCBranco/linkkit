@@ -23,7 +23,7 @@ export interface Backup {
   /** Oldest first, like the list of maps. */
   readonly maps: readonly PersistedMap[];
   /** The user's saved templates (U10). Added without a new version: older
-      files have none, and an older Linkkit reading a newer file just
+      files have none, and an older LinkKit reading a newer file just
       leaves them out. */
   readonly templates?: readonly SavedTemplate[];
 }

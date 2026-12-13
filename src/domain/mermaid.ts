@@ -21,12 +21,12 @@ import {
 /**
  * Mermaid `flowchart` <-> maps. Pure text in, text or maps out.
  *
- * The format is Treekit's (its `src/domain/mermaid.ts`), so a tree moves
- * Treekit -> Linkkit (and back) through Mermaid text. Export writes every
+ * The format is TreeKit's (its `src/domain/mermaid.ts`), so a tree moves
+ * TreeKit -> LinkKit (and back) through Mermaid text. Export writes every
  * box (folded and cut ones included), the arrows with their labels, the
  * direction, box colours (`style` lines), notes (`%% notes` comment lines,
  * which Mermaid ignores and import reads back) and keep / maybe / cut (the
- * classes `keep`, `maybe`, `cut`). Linkkit adds two things Treekit's
+ * classes `keep`, `maybe`, `cut`). LinkKit adds two things TreeKit's
  * import skips over: the map's name as Mermaid's own front-matter title,
  * and a `%% linkkit connections` line on a map without tree rules, so it
  * comes back as one.
@@ -34,16 +34,16 @@ import {
  * Import understands the common flowchart subset -- nodes with any bracket
  * shape, `-->` / `---` / `==>` / `-.->` links with `|label|` or
  * `-- label -->` text, chains (`A --> B --> C`) and `&` lists. Unlike
- * Treekit it refuses nothing a map can hold: each separate tree opens as
+ * TreeKit it refuses nothing a map can hold: each separate tree opens as
  * its own map with tree rules on (decided by the owner, one tree per map),
  * and whatever breaks tree rules (a loop, two starts sharing boxes) opens
  * as one map with tree rules off. (A box with two ways in is fine in a
- * Linkkit tree.) What can't come across is named in `warnings`.
+ * LinkKit tree.) What can't come across is named in `warnings`.
  */
 
 /**
  * Mermaid needs literal colours, so this mirrors `--palette-*` in
- * styles/tokens.css (and Treekit's list). Import matches a box's `stroke`
+ * styles/tokens.css (and TreeKit's list). Import matches a box's `stroke`
  * against these, so the two lists must stay in step.
  */
 const PALETTE_HEX: Readonly<Record<PaletteColor, string>> = {
@@ -68,7 +68,7 @@ function tint(hex: string, amount: number): string {
   return `#${channel(1)}${channel(3)}${channel(5)}`;
 }
 
-/** Marks a map without tree rules (a comment: Mermaid and Treekit skip it). */
+/** Marks a map without tree rules (a comment: Mermaid and TreeKit skip it). */
 const CONNECTIONS_LINE = "%% linkkit connections";
 
 // ---------------------------------------------------------------- export
@@ -398,7 +398,7 @@ export function fromMermaid(text: string, page: Size, taken: Iterable<string> = 
 
 function parse(text: string, page: Size, taken: Iterable<string>): { maps: LinkMap[]; warnings: string[] } {
   const { title, body } = frontMatter(text);
-  // Comment lines come out first: they may hold notes (or Linkkit's
+  // Comment lines come out first: they may hold notes (or LinkKit's
   // marker), and a stray quote in one must not throw off the quote
   // tracking of the statements after it.
   const notes = new Map<string, string>();
@@ -459,7 +459,7 @@ function parse(text: string, page: Size, taken: Iterable<string>): { maps: LinkM
   }
 
   // Which boxes go into which map: everything into one map without tree
-  // rules when the text says so (a Linkkit connections map); otherwise one
+  // rules when the text says so (a LinkKit connections map); otherwise one
   // tree per separate group of boxes, and the groups that can't be a tree
   // together in one map without tree rules.
   const keys = [...draft.titles.keys()];
@@ -515,7 +515,7 @@ function separateGroups(keys: readonly string[], edges: readonly Edge[]): string
   return groups;
 }
 
-/** A group is a Linkkit tree when it has exactly one start (a box nothing
+/** A group is a LinkKit tree when it has exactly one start (a box nothing
     points to) and no loop. A box with two ways in is fine. */
 function isTree(group: readonly string[], edges: readonly Edge[]): boolean {
   const inGroup = new Set(group);
@@ -554,7 +554,7 @@ function buildMap(
   for (const key of group) {
     const id = ids.get(key)!;
     const status = draft.statuses.get(key) ?? null;
-    // Only a tree's boxes have a status (its start too, as in Treekit).
+    // Only a tree's boxes have a status (its start too, as in TreeKit).
     const keeps = kind === "tree";
     if (status && !keeps) statusesLeft++;
     const notes = draft.notes.get(key) ?? "";

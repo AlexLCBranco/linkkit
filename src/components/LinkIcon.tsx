@@ -4,7 +4,7 @@
  * `<a>`, so the browser's own new-tab and copy-link handling work. Presses
  * stop here, so they never start a drag or a selection. `data-link-open`
  * marks it for the gauntlet whiteboard, which opens it from a map that is
- * only being shown (that map ignores the pointer). Boardkit's is the same.
+ * only being shown (that map ignores the pointer). BoardKit's is the same.
  */
 export function LinkIcon({ url, className }: { readonly url: string; readonly className?: string }) {
   return (

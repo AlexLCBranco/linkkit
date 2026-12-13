@@ -19,7 +19,7 @@ path.line {
 }
 
 /* An arrow's label: a small pill in the page's colour, so the line appears
-   to pass behind it and the text reads cleanly over the dot grid. Treekit's
+   to pass behind it and the text reads cleanly over the dot grid. TreeKit's
    label style (the prototype has no border). */
 .label {
   position: absolute;
@@ -40,7 +40,7 @@ path.line {
     opacity var(--duration-medium) var(--ease-standard);
 }
 
-/* Treekit's label style (a map setting, see `LabelStyle`): Treekit's
+/* TreeKit's label style (a map setting, see `LabelStyle`): TreeKit's
    pill, taller and with a stronger border, wrapping past its widest
    instead of ending in "…". Before the hover and typing rules, so they
    still win. */
@@ -78,7 +78,7 @@ path.line {
 }
 
 /* The ×: a small circle straddling the label's top-right corner (like a
-   Treekit badge), shown on hover. */
+   TreeKit badge), shown on hover. */
 .delete {
   position: absolute;
   top: calc(-1 * var(--delete-button-size) / 2);

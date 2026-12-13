@@ -22,7 +22,7 @@ import { BRACKET_DECOR, LABELS, ROUTES } from "../map/layoutConfig";
 import { STATUS_META } from "../map/statusMeta";
 import { useSyncNotice } from "../../store/syncNotice";
 
-/** Empty space around the map, in CSS pixels (Treekit's). */
+/** Empty space around the map, in CSS pixels (TreeKit's). */
 const MARGIN = 40;
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -40,7 +40,7 @@ function iconElement(icon: LucideIcon): Element {
 }
 
 /**
- * Draws the whole map as a PNG or SVG data URL (Treekit's image export),
+ * Draws the whole map as a PNG or SVG data URL (TreeKit's image export),
  * exactly as it shows on screen: every box where it is (dragged by hand or
  * placed by Tidy up), folded boxes and hidden cut branches left out, cut
  * boxes greyed out while "Hide cut" is off. It never re-tidies: positions
@@ -268,10 +268,10 @@ export function renderMapImage(source: LinkMap, format: ImageFormat): Promise<st
 }
 
 /** Browsers cap a canvas side (Chrome: 16384px); past it the image comes
-    out blank. Boardkit's limit. */
+    out blank. BoardKit's limit. */
 const MAX_CANVAS_SIDE = 16000;
 
-/** Pixels per CSS pixel for a copied image: 4, as in Boardkit, so a
+/** Pixels per CSS pixel for a copied image: 4, as in BoardKit, so a
     picture pasted into Excalidraw (or similar) and resized there stays
     sharp; less for a map so big that 4 would pass the canvas limit. */
 export function copyPixelRatio(width: number, height: number): number {

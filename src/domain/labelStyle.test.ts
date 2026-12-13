@@ -15,7 +15,7 @@ import { build, buildTree } from "./testMaps";
 /**
  * The label style is a map setting, set apart from the arrow style: it
  * goes wherever the map goes (saves, exports, backups, copies, forks,
- * templates, a linked tree's own record) and never to Boardkit or Mermaid.
+ * templates, a linked tree's own record) and never to BoardKit or Mermaid.
  */
 
 const page = { width: 800, height: 600 };
@@ -23,7 +23,7 @@ const roundTrip = (value: unknown) => JSON.parse(JSON.stringify(value));
 const treekitMap = () => setLabelStyle(build(["a", "b"], [["a", "b"]]), "treekit");
 
 describe("the label style setting", () => {
-  it("is Linkkit's on a new map, and changes only when it really changes", () => {
+  it("is LinkKit's on a new map, and changes only when it really changes", () => {
     const map = build(["a"]);
     expect(map.labelStyle).toBe("linkkit");
     expect(setLabelStyle(map, "linkkit")).toBe(map);
@@ -46,7 +46,7 @@ describe("the label style setting", () => {
     expect(again.map).toMatchObject({ labelStyle: "treekit", fromTheFuture: { keep: true } });
   });
 
-  it("is saved with the map; an older save reads as Linkkit's, a bad one is repaired", () => {
+  it("is saved with the map; an older save reads as LinkKit's, a bad one is repaired", () => {
     const map = treekitMap();
     expect(readMap(roundTrip(serializeMap(map)), page)).toEqual({ status: "ok", map });
     expect(readMap(roundTrip(serializeStored(map, 3)), page)).toEqual({ status: "ok", map });
@@ -77,7 +77,7 @@ describe("the label style setting", () => {
     expect(mergeMaps(base, mine, theirs).map).toMatchObject({ labelStyle: "treekit", name: "Renamed" });
   });
 
-  it("stays Linkkit's own in a linked tree: kept in its view, never put on the board", () => {
+  it("stays LinkKit's own in a linked tree: kept in its view, never put on the board", () => {
     const board: BoardContent = {
       lists: { l1: { id: "l1", title: "L1" } },
       cards: {},
@@ -90,15 +90,15 @@ describe("the label style setting", () => {
     expect(view.labelStyle).toBe("treekit");
     const tree = boardToTree("s", "S", board, view).map;
     expect(tree.labelStyle).toBe("treekit");
-    // A view kept before there were label styles has none: Linkkit's.
+    // A view kept before there were label styles has none: LinkKit's.
     const { labelStyle: _, ...older } = view;
     expect(boardToTree("s", "S", board, older).map.labelStyle).toBe("linkkit");
-    // What goes to Boardkit carries no trace of it.
+    // What goes to BoardKit carries no trace of it.
     const written = treeToBoard(board, tree, 0);
     expect(written.ok && JSON.stringify(written.board)).not.toContain("treekit");
   });
 
-  it("isn't carried by Mermaid: an import has Linkkit's", () => {
+  it("isn't carried by Mermaid: an import has LinkKit's", () => {
     const text = toMermaid(treekitMap());
     expect(text).not.toContain("treekit");
     const read = fromMermaid(text, page);

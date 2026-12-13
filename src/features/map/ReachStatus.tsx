@@ -19,10 +19,10 @@ const HINTS: Record<MapKind, string> = {
   bracket: "Bracket: click a player to make them the winner of their match.",
 };
 
-/** A tree linked to Boardkit: no second way in, and cards (level 3) take no
+/** A tree linked to BoardKit: no second way in, and cards (level 3) take no
     next steps, so its hint leaves both out. */
 const LINKED_HINT =
-  "Tree rules on, shared with Boardkit. Click a box to see the way that leads to it and what comes after. Use + on the board or a list (or drag its dot onto the paper) to add a child: the board's children are lists in Boardkit, a list's are cards. Drag a card onto another list (or between two cards) to move it there; drag across the paper to select several.";
+  "Tree rules on, shared with BoardKit. Click a box to see the way that leads to it and what comes after. Use + on the board or a list (or drag its dot onto the paper) to add a child: the board's children are lists in BoardKit, a list's are cards. Drag a card onto another list (or between two cards) to move it there; drag across the paper to select several.";
 
 /**
  * The status line's words: a hint while nothing is selected, how many boxes

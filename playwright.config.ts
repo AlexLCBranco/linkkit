@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 /**
- * End-to-end checks of Linkkit (and Boardkit next to it, for the bridge
+ * End-to-end checks of LinkKit (and BoardKit next to it, for the bridge
  * tests). Kept apart from vitest: these drive the real app in a real
  * browser, so they are slow.
  *
@@ -16,8 +16,8 @@ import { defineConfig } from "@playwright/test";
  *   BRIDGE_SITE=http://localhost:5181 npm run e2e -- speed   # bash
  *   $env:BRIDGE_SITE="http://localhost:5181"; npm run e2e    # PowerShell
  *
- * Linkkit-only tests run against the dev server (port 5181). The bridge and
- * boardname tests need Boardkit on the same site: run them against
+ * LinkKit-only tests run against the dev server (port 5181). The bridge and
+ * boardname tests need BoardKit on the same site: run them against
  * gauntlet's local copy (`node scripts/local-e2e.mjs` in gauntlet).
  *
  * The live site only with the separate command, and only when the owner

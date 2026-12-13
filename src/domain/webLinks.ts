@@ -1,9 +1,9 @@
 /**
  * Finding web addresses inside a box's name, so they show as links (owner,
  * 2026-10-23: a pasted address becomes a link in the text). Copied from
- * Boardkit's `domain/links.ts`. Pure: no React, no store -- the component
+ * BoardKit's `domain/links.ts`. Pure: no React, no store -- the component
  * layer turns these segments into elements. ("Links" in the rest of
- * Linkkit are its arrows; these are web addresses.)
+ * LinkKit are its arrows; these are web addresses.)
  */
 
 export type TextSegment =

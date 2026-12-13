@@ -7,7 +7,7 @@ import { ARROW_LENGTH_PRESETS, type ArrowLength, hasTreeShape, type LayoutDirect
 
 /**
  * Numbers the pure layout and arrow geometry need as plain JS values (as in
- * Treekit's layoutConfig: CSS custom properties cannot reach `domain/`).
+ * TreeKit's layoutConfig: CSS custom properties cannot reach `domain/`).
  * The fallback size roughly matches a one-line box; it is only used before
  * React Flow has measured a box.
  */
@@ -30,7 +30,7 @@ export function layoutOptions(
   kind: MapKind = "connections",
 ): LayoutOptions {
   if (hasTreeShape(kind)) {
-    // Treekit's gap at Medium, each row's labels on top (`layoutTree`,
+    // TreeKit's gap at Medium, each row's labels on top (`layoutTree`,
     // and a Steps map's `layoutSteps`).
     const rowGap = Math.max(ROUTES.elbow.minGap, TREE_ROW_GAP + length - ARROW_LENGTH_PRESETS.medium);
     return { ...MAP_LAYOUT, rowGap, labelSizes: labels };
@@ -41,7 +41,7 @@ export function layoutOptions(
   return { ...MAP_LAYOUT, rowGap: arrowGap(length, labels.values(), direction, ends) };
 }
 
-/** A tree's gap between rows at Medium arrows, before labels: Treekit's
+/** A tree's gap between rows at Medium arrows, before labels: TreeKit's
     `rankGap`. Short and Long move it as much as they move a map's
     (32 and 120). */
 export const TREE_ROW_GAP = 64;
@@ -117,7 +117,7 @@ export const TWIN_OFFSET = 7;
     rather than a click (the prototype's number). */
 export const DRAG_THRESHOLD = 4;
 /** Clear space kept round the selected box when the screen scrolls to
-    show it (Treekit's: half its frame margin). */
+    show it (TreeKit's: half its frame margin). */
 export const REVEAL_MARGIN = 36;
 
 /** "Add box" steps a new box this far aside (down-right) at a time while
@@ -130,7 +130,7 @@ export const ADD_SPOT = { step: 24, clearance: 8 };
     the page's left and top edges. */
 export const LINKED_ADD = { size: MAP_LAYOUT.fallbackSize, edge: PAGE_INSETS.edge, step: 24, clearance: 16 };
 
-/** How long Tidy up's glide takes (Treekit's glide length). */
+/** How long Tidy up's glide takes (TreeKit's glide length). */
 export const TIDY_GLIDE_MS = 220;
 
 /** Dragging a tree box between siblings: how far past the first or last
@@ -147,7 +147,7 @@ export const PASTE_BLOCK = { gap: 48, step: 24, clearance: 16 };
 export const TEMPLATE_THUMB = { box: { width: 90, height: 34 }, radius: 8, rowGap: 40, columnGap: 18, padding: 12 };
 
 /** Everything arrow routes need (`domain/arrows.ts`). The elbow numbers
-    are Treekit's where it has one: its lines' corner rounding is 10. */
+    are TreeKit's where it has one: its lines' corner rounding is 10. */
 export const ROUTES: RouteOptions = {
   arrow: ARROW,
   twinOffset: TWIN_OFFSET,

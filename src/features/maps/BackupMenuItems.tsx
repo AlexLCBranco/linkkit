@@ -7,7 +7,7 @@ import { chooseBackupFolder, isAutoBackupSupported, resumeBackups, turnOffAutoBa
 import { exportAllMaps } from "./backupFile";
 
 /**
- * The map menu's backup items (Boardkit's `BackupMenuItems`): one line
+ * The map menu's backup items (BoardKit's `BackupMenuItems`): one line
  * saying how backups stand, with the action that fits -- "Back up now" (an
  * export) while automatic backup isn't running, "Resume backups" after a
  * restart, "Choose folder…" when the folder is gone -- plus "Automatic

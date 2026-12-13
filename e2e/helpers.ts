@@ -8,7 +8,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 
 /**
  * How long a fresh page may take to be `[data-ready]`. Locally that is
- * mostly the dev server sending Linkkit's 203 modules one by one (the live
+ * mostly the dev server sending LinkKit's 203 modules one by one (the live
  * site sends a bundle), and it grows with load, not stuck on any one step:
  * measured 2026-10-20, about 1 s idle, 4 s with the CPU slowed 4x and 7 s at
  * 8x, and up to 9.9 s beside the gauntlet suite (modules arriving until
@@ -86,7 +86,7 @@ export function fakeFolderPicker() {
 
 export type BackupFile = { name: string; modified: number; text: string };
 
-/** The files in Linkkit's backup folder, newest first. */
+/** The files in LinkKit's backup folder, newest first. */
 export const backupFiles = (page: Page): Promise<BackupFile[]> =>
   page.evaluate(async () => {
     const root = await navigator.storage.getDirectory();
@@ -118,7 +118,7 @@ export async function backupAfter(page: Page, since: number): Promise<BackupFile
   await expect
     .poll(async () => ((newest = (await backupFiles(page))[0])?.modified ?? 0) > since, {
       timeout: 25_000,
-      message: "a Linkkit backup written after the last edit",
+      message: "a LinkKit backup written after the last edit",
     })
     .toBe(true);
   return newest!;

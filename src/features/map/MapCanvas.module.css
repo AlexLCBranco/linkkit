@@ -57,7 +57,7 @@
   cursor: default;
 }
 
-/* The marquee: a tinted box in the accent colour (Treekit's). It ignores
+/* The marquee: a tinted box in the accent colour (TreeKit's). It ignores
    the mouse, so the drag keeps reading the paper under it. */
 .marquee {
   position: absolute;

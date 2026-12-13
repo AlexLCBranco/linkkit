@@ -16,25 +16,25 @@ import { useMapStore, type LinkPreview } from "../../store/mapStore";
 import { openBoardNext } from "../../store/persistBoard";
 import styles from "./BoardLink.module.css";
 
-/** Boardkit on the shared site, where a linked map's board is: linking
-    only happens there, next to Linkkit's /linkkit. */
+/** BoardKit on the shared site, where a linked map's board is: linking
+    only happens there, next to LinkKit's /linkkit. */
 export const BOARDKIT_URL = "/boardkit/";
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /**
- * "Link to Boardkit" (step 23): a tree that is shared with a Boardkit board
+ * "Link to BoardKit" (step 23): a tree that is shared with a BoardKit board
  * from then on, each change showing in both apps. Three pieces, all chrome
  * around the map (shadcn/ui dialogs, a CSS Module chip):
  *
  *  - `LinkDialog`, from the map menu: what linking will make, or which
  *    boxes are in the way (nothing is fixed automatically).
  *  - `UnlinkDialog`, from the map menu: the map becomes an ordinary tree,
- *    the board stays in Boardkit.
+ *    the board stays in BoardKit.
  *  - `BoardPickerDialog`, from the map menu: a new map made from a board
- *    already in Boardkit, linked from the start.
+ *    already in BoardKit, linked from the start.
  *  - `LinkedChip`, next to the map's name while it is linked, with "Open in
- *    Boardkit" (which also makes it the board Boardkit opens).
+ *    BoardKit" (which also makes it the board BoardKit opens).
  */
 export function LinkDialog({ preview, onClose }: { preview: LinkPreview | null; onClose: () => void }) {
   const linkToBoard = useMapStore((s) => s.linkToBoard);
@@ -46,7 +46,7 @@ export function LinkDialog({ preview, onClose }: { preview: LinkPreview | null; 
         {preview?.kind === "refused" ? (
           <>
             <AlertDialogHeader>
-              <AlertDialogTitle>This map can't be a Boardkit board yet</AlertDialogTitle>
+              <AlertDialogTitle>This map can't be a BoardKit board yet</AlertDialogTitle>
               <AlertDialogDescription asChild>
                 <div>
                   <p>
@@ -68,26 +68,26 @@ export function LinkDialog({ preview, onClose }: { preview: LinkPreview | null; 
         ) : preview?.kind === "ok" ? (
           <>
             <AlertDialogHeader>
-              <AlertDialogTitle>Link “{preview.name}” to Boardkit?</AlertDialogTitle>
+              <AlertDialogTitle>Link “{preview.name}” to BoardKit?</AlertDialogTitle>
               <AlertDialogDescription asChild>
                 <div className={styles.body}>
                   <p>
-                    It becomes a board in Boardkit with {count(preview.lists, "list", "lists")} and{" "}
+                    It becomes a board in BoardKit with {count(preview.lists, "list", "lists")} and{" "}
                     {count(preview.cards, "card", "cards")}. From then on, a change in either app shows in both.
                   </p>
                   {preview.multiLine > 0 && (
                     <p>
                       {count(preview.multiLine, "name", "names")} over several lines will be put on one line: card
-                      and list titles in Boardkit are one line.
+                      and list titles in BoardKit are one line.
                     </p>
                   )}
                   {preview.startStatus && (
-                    <p>The start box's keep / maybe / cut will be left behind: a board in Boardkit has none.</p>
+                    <p>The start box's keep / maybe / cut will be left behind: a board in BoardKit has none.</p>
                   )}
                   {preview.trashKept > 0 && (
                     <p>
                       The {count(preview.trashKept, "deleted box", "deleted boxes")} in this map's trash will move to
-                      Boardkit's trash, where you can restore them.
+                      BoardKit's trash, where you can restore them.
                     </p>
                   )}
                   {preview.trashLost > 0 && (
@@ -114,7 +114,7 @@ export function LinkDialog({ preview, onClose }: { preview: LinkPreview | null; 
 export function UnlinkDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const unlinkFromBoard = useMapStore((s) => s.unlinkFromBoard);
   const name = useMapStore((s) => s.map.name);
-  // Notes of lists waiting in Boardkit's trash: an unlinked map can't
+  // Notes of lists waiting in BoardKit's trash: an unlinked map can't
   // bring those lists back, so their notes would stay behind.
   const held = useMapStore((s) => Object.keys(s.map.heldNotes ?? {}).length);
 
@@ -122,12 +122,12 @@ export function UnlinkDialog({ open, onClose }: { open: boolean; onClose: () => 
     <AlertDialog open={open} onOpenChange={(next) => !next && onClose()}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Unlink “{name}” from Boardkit?</AlertDialogTitle>
+          <AlertDialogTitle>Unlink “{name}” from BoardKit?</AlertDialogTitle>
           <AlertDialogDescription>
-            This map keeps its own copy, with tree rules still on, and the board stays in Boardkit as an ordinary board.
+            This map keeps its own copy, with tree rules still on, and the board stays in BoardKit as an ordinary board.
             From then on, changes in one no longer show in the other.
             {held > 0 &&
-              ` ${held === 1 ? "One deleted list has" : `${held} deleted lists have`} a note kept for it while it waits in Boardkit's trash: restore ${held === 1 ? "it" : "them"} in Boardkit first, or that note is left behind.`}
+              ` ${held === 1 ? "One deleted list has" : `${held} deleted lists have`} a note kept for it while it waits in BoardKit's trash: restore ${held === 1 ? "it" : "them"} in BoardKit first, or that note is left behind.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -140,7 +140,7 @@ export function UnlinkDialog({ open, onClose }: { open: boolean; onClose: () => 
 }
 
 /**
- * "Map from a Boardkit board…": Boardkit's boards, one row each, picked
+ * "Map from a BoardKit board…": BoardKit's boards, one row each, picked
  * like radio buttons; "Open as map" makes the linked map. A board that
  * can't be picked is greyed, with the reason on its row. `boards` is read
  * as the dialog opens (`null`: closed).
@@ -163,16 +163,16 @@ export function BoardPickerDialog({ boards, onClose }: { boards: readonly BoardC
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Open a Boardkit board as a map</AlertDialogTitle>
+          <AlertDialogTitle>Open a BoardKit board as a map</AlertDialogTitle>
           <AlertDialogDescription>
             A new map with tree rules on, shared with the board: its lists become the next steps of the start, their cards
             the steps below. A change in either app shows in both. The board itself isn't changed.
           </AlertDialogDescription>
         </AlertDialogHeader>
         {boards?.length === 0 ? (
-          <p className={styles.boardInfo}>Boardkit has no boards yet.</p>
+          <p className={styles.boardInfo}>BoardKit has no boards yet.</p>
         ) : (
-          <div className={styles.boards} role="radiogroup" aria-label="Boardkit boards">
+          <div className={styles.boards} role="radiogroup" aria-label="BoardKit boards">
             {boards?.map((b) => (
               <button
                 key={b.id}
@@ -220,9 +220,9 @@ export function LinkedChip() {
   if (!boardId) return null;
 
   return (
-    <span className={styles.chip} title="This map is shared with a Boardkit board: a change in either app shows in both">
+    <span className={styles.chip} title="This map is shared with a BoardKit board: a change in either app shows in both">
       <Link2 size={14} aria-hidden />
-      <span className={styles.label}>Linked to Boardkit</span>
+      <span className={styles.label}>Linked to BoardKit</span>
       <a
         className={styles.open}
         href={BOARDKIT_URL}
@@ -230,7 +230,7 @@ export function LinkedChip() {
         rel="noopener"
         onClick={() => openBoardNext(boardId)}
       >
-        Open in Boardkit
+        Open in BoardKit
         <ExternalLink size={12} aria-hidden />
       </a>
     </span>

@@ -17,8 +17,8 @@ const NODES = Object.values(MAP.nodes);
 const LINKS = Object.values(MAP.links);
 
 /**
- * The tree words' example, drawn as a real tree: Linkkit's boxes (the
- * canvas's own box style, in Treekit's text as new trees are) placed by
+ * The tree words' example, drawn as a real tree: LinkKit's boxes (the
+ * canvas's own box style, in TreeKit's text as new trees are) placed by
  * the tidy-tree layout, joined by the canvas's Elbow lines. Not a map:
  * nothing here can be clicked. The boxes are measured once they are drawn,
  * then laid out with their real sizes.

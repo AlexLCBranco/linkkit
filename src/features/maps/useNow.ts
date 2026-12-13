@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** The current time, refreshed every `intervalMs` (Boardkit's `useNow`), for
+/** The current time, refreshed every `intervalMs` (BoardKit's `useNow`), for
     the backup reminder, which must keep ageing on a page left open for days
     while nothing else re-renders it. */
 export function useNow(intervalMs: number): number {

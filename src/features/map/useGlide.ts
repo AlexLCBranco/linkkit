@@ -15,7 +15,7 @@ const GLIDE_BACKSTOP_MS = 200;
  * change, saved once); this only draws them on their way there, frame by
  * frame, for a moment.
  *
- * Why in JS instead of a CSS `transition` on the box (as in Treekit's
+ * Why in JS instead of a CSS `transition` on the box (as in TreeKit's
  * `useAnimatedPositions`): arrows are drawn from box positions. A CSS
  * transition would slide the box but leave its arrows jumping straight to
  * the end; feeding in-between positions keeps arrows and labels attached.

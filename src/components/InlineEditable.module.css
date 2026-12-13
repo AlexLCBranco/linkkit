@@ -53,7 +53,7 @@
 }
 
 /* A web address in a shown name (`linkify`): body text, marked by an
-   accent underline, as Boardkit's links. */
+   accent underline, as BoardKit's links. */
 .link {
   color: inherit;
   text-decoration: underline;

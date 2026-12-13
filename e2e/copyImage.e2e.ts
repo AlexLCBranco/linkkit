@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * "Copy image" (Boardkit's copy-board-as-image): the whole map lands on
+ * "Copy image" (BoardKit's copy-board-as-image): the whole map lands on
  * the system clipboard as a PNG at 4x the pixels, so it can be pasted into
  * Excalidraw and resized there. Uses only the starter example in
  * Playwright's fresh, throwaway profile; makes no maps.

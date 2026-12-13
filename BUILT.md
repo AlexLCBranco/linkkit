@@ -4,6 +4,10 @@ Shipped work only, newest first. Planned work is in `FEATURE_BACKLOG.md`, never 
 Entries dated before 2026-11-16 were backfilled from the git commit messages (data, docs, test-only, merge and
 spec commits left out). New entries name their backlog ID (see CLAUDE.md, "Feature backlog, built list and ideas").
 
+## 2026-12-13
+- LK-2 — The name is written "LinkKit" (v0.0.120)
+  The tab, menus, help and messages now say LinkKit, BoardKit and TreeKit, with a capital K.
+
 ## 2026-11-24
 ### Internal
 - e2e: `npm run e2e` runs only against a local site (BRIDGE_SITE on localhost) and stops with a message otherwise; the live site needs `npm run e2e:live`

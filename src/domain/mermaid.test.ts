@@ -30,7 +30,7 @@ const arrows = (map: LinkMap) =>
     .map((l) => `${map.nodes[l.from].name} -> ${map.nodes[l.to].name}${l.label ? ` (${l.label})` : ""}`)
     .sort();
 
-/** What Treekit v0.x writes for a small tree (its `toMermaid`). */
+/** What TreeKit v0.x writes for a small tree (its `toMermaid`). */
 const TREEKIT = `flowchart LR
     n1["Move?"]
     n2["Rent"]
@@ -46,7 +46,7 @@ const TREEKIT = `flowchart LR
 `;
 
 describe("Mermaid import", () => {
-  it("reads Treekit's export: names, labels, colours, notes, statuses, direction", () => {
+  it("reads TreeKit's export: names, labels, colours, notes, statuses, direction", () => {
     const map = only(TREEKIT);
     expect(map.kind).toBe("tree");
     expect(map.direction).toBe("LR");
@@ -74,7 +74,7 @@ describe("Mermaid import", () => {
     ]);
   });
 
-  it("keeps a box with two ways in as a tree (Linkkit trees allow it)", () => {
+  it("keeps a box with two ways in as a tree (LinkKit trees allow it)", () => {
     const map = only("flowchart TD\n  s --> a & b\n  a --> c\n  b --> c");
     expect(map.kind).toBe("tree");
     expect(Object.values(map.links).filter((l) => l.to === byName(map, "c").id)).toHaveLength(2);
@@ -138,7 +138,7 @@ describe("Mermaid export", () => {
     return { ...map, direction: "LR", order: { [id("s")]: [id("b"), id("a")], [id("b")]: [id("c")] } };
   }
 
-  it("writes Treekit's format, every box (folded ones too) in reading order", () => {
+  it("writes TreeKit's format, every box (folded ones too) in reading order", () => {
     const text = toMermaid(decorated());
     expect(text).toBe(`---
 title: "Big | <choice>"

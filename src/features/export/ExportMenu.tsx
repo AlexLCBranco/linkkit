@@ -19,7 +19,7 @@ import { renderMapImage, type ImageFormat } from "./renderMapImage";
 const say = (text: string) => useSyncNotice.getState().say(text);
 
 /**
- * Header menu (Treekit's export menu): save the open map as an image or as
+ * Header menu (TreeKit's export menu): save the open map as an image or as
  * Mermaid text, or import Mermaid. Works for every map, tree rules on or
  * off. Everything is read from the store at click time (`getState`), not
  * subscribed to, so the menu never re-renders while you edit.

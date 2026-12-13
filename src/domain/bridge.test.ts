@@ -84,7 +84,7 @@ function moveTo(map: LinkMap, child: string, parent: string, index: number): Lin
 describe("readBoardRecord", () => {
   const stored = () => ({ version: 2, rev: 7, board: board() });
 
-  it("reads a whole board, keeping fields Linkkit doesn't use", () => {
+  it("reads a whole board, keeping fields LinkKit doesn't use", () => {
     const read = readBoardRecord(stored());
     expect(read.status).toBe("ok");
     if (read.status !== "ok") return;
@@ -156,7 +156,7 @@ describe("boardToTree", () => {
     expect(boardToTree("move", "Move?", board(), viewOf(map)).map).toEqual(map);
   });
 
-  it("keeps the whiteboard shift (Linkkit's own, like the page)", () => {
+  it("keeps the whiteboard shift (LinkKit's own, like the page)", () => {
     const map = { ...tree(), shift: { x: 30, y: 0 } };
     expect(boardToTree("move", "Move?", board(), viewOf(map)).map).toEqual(map);
   });
@@ -217,7 +217,7 @@ describe("treeToBoard", () => {
     expect(list.board.trash).toEqual([]);
   });
 
-  it("erases the oldest trashed cards past Boardkit's limit, and says so", () => {
+  it("erases the oldest trashed cards past BoardKit's limit, and says so", () => {
     const b = board();
     const old = Array.from({ length: BOARD_TRASH_LIMIT }, (_, i) => `old${i}`);
     const cards = { ...b.cards, ...Object.fromEntries(old.map((k) => [k, item(k)])) };
@@ -231,7 +231,7 @@ describe("treeToBoard", () => {
     expect(result.board.cards.old0).toBeUndefined();
   });
 
-  it("erases the oldest trashed list with its cards past Boardkit's limit", () => {
+  it("erases the oldest trashed list with its cards past BoardKit's limit", () => {
     const b = board();
     const old = Array.from({ length: BOARD_LIST_TRASH_LIMIT }, (_, i) => `list${i}`);
     const full: BoardContent = {
@@ -334,7 +334,7 @@ function ids(...names: string[]): NodeId[] {
 }
 
 describe("linked maps", () => {
-  /** The board's tree as Linkkit stored it: its own id, linked, placed. */
+  /** The board's tree as LinkKit stored it: its own id, linked, placed. */
   function copy(b = board()): LinkMap {
     const map = tree(b);
     const nodes = Object.fromEntries(Object.values(map.nodes).map((n, i) => [n.id, { ...n, x: 10 * i, y: 5 }]));
@@ -353,7 +353,7 @@ describe("linked maps", () => {
     expect(unplaced).toEqual([]);
   });
 
-  it("names boxes made in Boardkit as unplaced, and takes the copy's name when the list has none", () => {
+  it("names boxes made in BoardKit as unplaced, and takes the copy's name when the list has none", () => {
     const b = board();
     const more: BoardContent = { ...b, cards: { ...b.cards, d: item("d") }, cardOrder: { ...b.cardOrder, buy: ["c", "d", "note"] } };
     const { map, unplaced } = linkedTree(copy(), null, more);
@@ -451,7 +451,7 @@ describe("linkTree", () => {
     expect(linkTree(linked.map, () => false, fresh).ok).toBe(false);
   });
 
-  it("refuses a list over Boardkit's limit", () => {
+  it("refuses a list over BoardKit's limit", () => {
     const cards = Array.from({ length: 51 }, (_, i) => `c${i}`);
     const big = buildTree("q", ["l", ...cards], [["q", "l"], ...cards.map((c): [string, string] => ["l", c])]);
     expect(linkTree(big, () => false, fresh)).toEqual({ ok: false, problems: [{ kind: "list-full", box: "l" }] });
@@ -550,9 +550,9 @@ describe("linkableBoards", () => {
     expect(rows.map((r) => r.reason)).toEqual([
       "Linked to “Rent or buy”.",
       "Linked to “Old”, in the trash: restore it, or delete it for good first.",
-      "Linkkit can't read it: open it in Boardkit first.",
-      "Linkkit can't read it: open it in Boardkit first.",
-      "Linkkit can't read it: open it in Boardkit first.",
+      "LinkKit can't read it: open it in BoardKit first.",
+      "LinkKit can't read it: open it in BoardKit first.",
+      "LinkKit can't read it: open it in BoardKit first.",
       null,
     ]);
   });

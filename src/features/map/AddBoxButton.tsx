@@ -18,7 +18,7 @@ import { boxSizes, drawnZoom, MAP_PAGE_ATTRIBUTE, MAP_SHEET_ATTRIBUTE, MAP_VIEW_
  *
  * In a tree a box can't stand on its own, so the button adds a next step
  * to the selected box instead (and the tree makes room for it). With
- * nothing selected, or a card selected in a tree linked to Boardkit (cards
+ * nothing selected, or a card selected in a tree linked to BoardKit (cards
  * take no next steps there), it is greyed out, and its tooltip says why.
  *
  * It sits in the header, outside the canvas, so it finds the page, the
@@ -31,7 +31,7 @@ export function AddBoxButton() {
   // Tree rules or Steps: the new box is a next step of the selected one.
   const isTree = useMapStore((s) => hasTreeShape(s.map.kind));
   const selected = useMapStore((s) => s.selected);
-  // A card in a tree linked to Boardkit takes no next steps: why, in words.
+  // A card in a tree linked to BoardKit takes no next steps: why, in words.
   const refusal = useMapStore((s) => (s.selected && isTree ? nextStepRefusal(s.map, s.selected) : null));
   const addable = useMapStore((s) => !!s.selected && canAddNextStep(s.map, s.selected));
   // A bracket's matches are all made with it: nothing to add.

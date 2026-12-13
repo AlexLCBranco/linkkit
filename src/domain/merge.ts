@@ -9,7 +9,7 @@ import type { Link, LinkId, LinkMap, MapNode, NodeId, SiblingOrder, TrashEntry }
 /**
  * Merging two tabs' versions of one map. Pure: the store
  * (`store/persistMap.ts`) decides when, this decides what the result is.
- * Boardkit's `domain/merge.ts` does the same for its boards, by the same
+ * BoardKit's `domain/merge.ts` does the same for its boards, by the same
  * rule, so the two apps behave alike.
  *
  * The problem: two tabs hold the same map. Each writes the whole record,
@@ -40,7 +40,7 @@ import type { Link, LinkId, LinkMap, MapNode, NodeId, SiblingOrder, TrashEntry }
  *  - a trash entry, whole.
  *
  * Collapse is a view setting: each box's flag is merged on its own, this
- * tab's change winning, never named as a conflict (Boardkit's folded
+ * tab's change winning, never named as a conflict (BoardKit's folded
  * lists work the same way).
  *
  * The result is then made whole again: arrows to a box that is gone are
@@ -95,7 +95,7 @@ const CONTENT_KEYS = [
   "linkedBoard",
 ] as const satisfies readonly (keyof LinkMap)[];
 
-/** Every field either map has: the known ones, plus any a newer Linkkit
+/** Every field either map has: the known ones, plus any a newer LinkKit
     added that this build doesn't know (`extras.ts`). */
 const fieldsOf = (...maps: LinkMap[]): string[] => [...new Set([...CONTENT_KEYS, ...maps.flatMap((m) => Object.keys(m))])];
 
@@ -109,7 +109,7 @@ export const sameMap = (a: LinkMap, b: LinkMap): boolean =>
 /**
  * Ids in `order` that are not part of the longest run they share, in order,
  * with `before`: the ones that were added or moved, as opposed to the ones
- * that merely shifted because something else moved (Boardkit's).
+ * that merely shifted because something else moved (BoardKit's).
  */
 export function movedIds<T>(before: readonly T[], order: readonly T[]): Set<T> {
   const n = before.length;
@@ -383,7 +383,7 @@ export function mergeMaps(base: LinkMap, mine: LinkMap, theirs: LinkMap): MapMer
     collapsed: mergeCollapsed(base, mine, theirs, nodes),
     trash: mergeTrash(base, mine, theirs, nodes),
   });
-  // Any other field (one a newer Linkkit added, say): whole, like a setting.
+  // Any other field (one a newer LinkKit added, say): whole, like a setting.
   const merged = map as unknown as Record<string, unknown>;
   for (const key of fieldsOf(base, mine, theirs)) {
     if (MERGED_FIELDS.has(key)) continue;

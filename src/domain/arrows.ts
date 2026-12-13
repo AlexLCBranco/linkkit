@@ -6,19 +6,19 @@ import type { ArrowStyle, LayoutDirection, Link, LinkId, NodeId, Point, Size } f
  * the canvas and the image export both draw from these routes, so they
  * always match.
  *
- * "straight" is Linkkit's own arrow (`linkGeometry`): box edge to box edge
+ * "straight" is LinkKit's own arrow (`linkGeometry`): box edge to box edge
  * with an arrowhead.
  *
- * "elbow" is Treekit's line: it leaves the middle of a box's far side (its
+ * "elbow" is TreeKit's line: it leaves the middle of a box's far side (its
  * bottom top-down, its right side left-right), runs half the gap, turns
  * along the row to above the box it leads to, and goes into the middle of
  * that box's near side, with rounded corners and no arrowhead. Every line
  * out of one box turns at the same depth, so a box's next steps hang off
- * one comb, as in Treekit. A label sits on the last stretch into its box,
- * centred between the turn and the box (Treekit's spot); an only arrow
+ * one comb, as in TreeKit. A label sits on the last stretch into its box,
+ * centred between the turn and the box (TreeKit's spot); an only arrow
  * that runs straight has its label in the middle of the whole gap.
  *
- * Treekit only ever has that shape. A Linkkit map can also have a box with
+ * TreeKit only ever has that shape. A LinkKit map can also have a box with
  * two ways in, loops, and boxes dragged anywhere, so the elbow style has
  * three extra rules to stay readable:
  * - Two (or more) lines into one box come in side by side across its near
@@ -37,7 +37,7 @@ import type { ArrowStyle, LayoutDirection, Link, LinkId, NodeId, Point, Size } f
  */
 
 export interface ElbowOptions {
-  /** Corner rounding (Treekit's `borderRadius`). */
+  /** Corner rounding (TreeKit's `borderRadius`). */
   readonly corner: number;
   /** The least gap between two boxes, down the map, for a line to run
       down it (with room for its corners). */
@@ -160,7 +160,7 @@ export function arrowRoutes(
   const { corner, minGap, entrySpread, lane, sideGap, stagger } = options.elbow;
   const { gap, headLength, headWidth } = options.arrow;
 
-  // 1. Lines that run down the map: Treekit's shape.
+  // 1. Lines that run down the map: TreeKit's shape.
   const forward = drawn.filter((l) => spanOf(l.to).near - spanOf(l.from).far >= minGap);
   const group = (key: (l: Link) => NodeId) => {
     const m = new Map<NodeId, Link[]>();
@@ -173,7 +173,7 @@ export function arrowRoutes(
     return s ? (vertical ? s.height : s.width) : 0;
   };
   // Where each box's lines turn: half the gap left once its labels have
-  // their room below the turn (Treekit: half a rank gap past the parent's
+  // their room below the turn (TreeKit: half a rank gap past the parent's
   // row, labels in the band after it). An only line has its label in the
   // middle of the whole gap instead, so it leaves no band.
   const turnOf = new Map<NodeId, number>();

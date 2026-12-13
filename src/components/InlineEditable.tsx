@@ -19,7 +19,7 @@ interface InlineEditableProps {
   /** Several lines pasted (one line pastes as usual): the pasted text and
       the typed text either side of it. Typing ends with it. */
   readonly onPasteLines?: (text: string, before: string, after: string) => void;
-  /** Shift+Enter starts a new line (a box name, as in Treekit); Enter
+  /** Shift+Enter starts a new line (a box name, as in TreeKit); Enter
       still ends typing. Off, Shift+Enter ends typing too. */
   readonly multiline?: boolean;
   /** A list of fields typed one after another (a bracket's names): Enter
@@ -36,7 +36,7 @@ interface InlineEditableProps {
 }
 
 /**
- * Click-to-edit text, copied from Treekit (which adapted Boardkit's). Generic:
+ * Click-to-edit text, copied from TreeKit (which adapted BoardKit's). Generic:
  * it knows nothing about maps. Enter commits, Shift+Enter starts a new line
  * where allowed (`multiline`: box names), Esc cancels, clicking away commits
  * (owner, 2026-10-21: a press anywhere outside keeps what was typed, as Enter
@@ -86,7 +86,7 @@ export function InlineEditable({ value, editing, className, placeholder, linkify
  * belongs to one field, and writing every keystroke to Zustand would
  * re-render every subscriber.
  *
- * Autosizing uses Boardkit's pure-CSS trick: an invisible `::after` in the
+ * Autosizing uses BoardKit's pure-CSS trick: an invisible `::after` in the
  * same grid cell mirrors the text via `attr(data-value)`, so the field grows
  * with no measuring code.
  *

@@ -1,6 +1,6 @@
 /**
- * Linkkit's home is the gauntlet site, which loads this deployment through
- * a rewrite. Any other address (the old linkkit-lake.vercel.app, Linkkit's
+ * LinkKit's home is the gauntlet site, which loads this deployment through
+ * a rewrite. Any other address (the old linkkit-lake.vercel.app, LinkKit's
  * own Vercel previews) shows a "this app moved" notice instead of the app,
  * since its storage is a separate, un-backed-up copy. A preview of the
  * gauntlet site runs the app, for trying a change before it goes live
@@ -21,7 +21,7 @@ function isLocal(hostname: string): boolean {
 }
 
 /** A preview of the gauntlet site (a Vercel deployment of its own project,
-    `gauntlet-home`, under the owner's team), as in Boardkit. The app runs
+    `gauntlet-home`, under the owner's team), as in BoardKit. The app runs
     there, but without automatic folder backups: a preview is its own
     address with its own test maps, which must never be written into the
     folder that backs up the real ones. */

@@ -27,9 +27,9 @@ import { addNextStep, branchesOf, deleteBranches, moveToParent } from "./tree";
 import { NODE_STATUSES, PALETTE_COLORS, type LinkMap, type NodeId } from "./types";
 
 /**
- * Seeded random edits, two-tab merges (and, for a linked tree, Boardkit's
+ * Seeded random edits, two-tab merges (and, for a linked tree, BoardKit's
  * edits arriving), undo and redo: every map must still load without
- * needing repair. Boardkit's `stress.test.ts`, for maps. Seeded, so a
+ * needing repair. BoardKit's `stress.test.ts`, for maps. Seeded, so a
  * failure replays exactly. Kept small enough for the everyday run.
  */
 function random(seed: number) {
@@ -53,7 +53,7 @@ const PAGE = { width: 800, height: 600 };
 const healthy = (map: LinkMap) => readMap(JSON.parse(JSON.stringify(serializeStored(map, 1))), PAGE).status;
 
 /** The board once this tab has saved `map` onto it (`null` for an unlinked
-    map). It must take the map, and read cleanly in Boardkit. */
+    map). It must take the map, and read cleanly in BoardKit. */
 function saved(board: BoardContent | null, map: LinkMap): BoardContent | null {
   if (!board) return null;
   const written = treeToBoard(board, map, 0);
@@ -168,7 +168,7 @@ function edits(map: LinkMap, history: History, rnd: Rnd, tag: string, count: num
   return { map, history };
 }
 
-/** One random Boardkit edit to a board: a card renamed, moved, trashed,
+/** One random BoardKit edit to a board: a card renamed, moved, trashed,
     restored or added, a list renamed, trashed or moved. */
 function boardEdit(board: BoardContent, rnd: Rnd, n: number): BoardContent {
   const listId = rnd.pick(board.listOrder);
@@ -231,7 +231,7 @@ function boardEdit(board: BoardContent, rnd: Rnd, n: number): BoardContent {
 /**
  * What arrives from outside while this tab holds `map`: another tab's
  * edits, merged as the store merges a save; for a linked tree, sometimes
- * Boardkit's edits instead, taken in as the store takes in a board
+ * BoardKit's edits instead, taken in as the store takes in a board
  * (`linkedTree`, with this tab's copy). Also the board as stored after.
  */
 function outside(map: LinkMap, board: BoardContent | null, rnd: Rnd, count: number) {

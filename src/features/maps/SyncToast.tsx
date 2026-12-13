@@ -10,7 +10,7 @@ const SHOW_MS = 6000;
 /**
  * Says what another tab's save did to this one: an item both tabs
  * changed, where the other tab's version was kept, or the open map deleted
- * there. A toast rather than a banner (Boardkit's choice): nothing is
+ * there. A toast rather than a banner (BoardKit's choice): nothing is
  * wrong and nothing needs answering, the user just shouldn't wonder where
  * their change went. A message about the user's own edit may carry one
  * button (a bracket's "Cleared 2 later results · Undo").

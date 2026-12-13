@@ -95,7 +95,7 @@ describe("box notes", () => {
     expect(cleared.map.nodes[id("a")]).not.toHaveProperty("notes");
   });
 
-  it("in a linked tree: a card's go to Boardkit as pregame thots, a list's stay in Linkkit", () => {
+  it("in a linked tree: a card's go to BoardKit as pregame thots, a list's stay in LinkKit", () => {
     let tree = buildTree("s", ["l", "c"], [["s", "l"], ["l", "c"]]);
     tree = setNodeNotes(setNodeNotes(tree, id("c"), NOTE), id("l"), "list only");
     const written = treeToBoard(EMPTY_BOARD, { ...tree, linkedBoard: "s" }, 0);

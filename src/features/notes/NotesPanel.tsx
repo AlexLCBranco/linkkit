@@ -11,12 +11,12 @@ import styles from "./NotesPanel.module.css";
 /** What the panel says about where the note is kept. */
 const WHERE: Readonly<Record<ReturnType<typeof noteHome>, string>> = {
   map: "Notes save as you type.",
-  card: "Shared with Boardkit as this card's pregame thots. Saves as you type.",
-  linkkit: "Kept in Linkkit only: Boardkit has no place for it. Saves as you type.",
+  card: "Shared with BoardKit as this card's pregame thots. Saves as you type.",
+  linkkit: "Kept in LinkKit only: BoardKit has no place for it. Saves as you type.",
 };
 
 /**
- * The notes side panel (Treekit's): the selected box's name and a textarea
+ * The notes side panel (TreeKit's): the selected box's name and a textarea
  * with its notes. Every keystroke saves; the store folds one stretch of
  * typing in one box into one undo step (see `setBoxNotes`).
  *
@@ -25,8 +25,8 @@ const WHERE: Readonly<Record<ReturnType<typeof noteHome>, string>> = {
  * anywhere else outside it, or Esc, closes it. It sits in a layer over the
  * map area only, so the header stays reachable while it is open.
  *
- * In a map linked to Boardkit a card's note is its pregame thots; the
- * start's and lists' are Linkkit's alone (owner's plan B). Where two
+ * In a map linked to BoardKit a card's note is its pregame thots; the
+ * start's and lists' are LinkKit's alone (owner's plan B). Where two
  * different texts met (`noteClashes`), the panel shows both and nothing
  * is overwritten until the user picks (`ClashPicker`).
  */
@@ -90,7 +90,7 @@ export function NotesPanel() {
 
 /**
  * Two different notes met on this box: both are shown, and the user picks
- * one, or both (joined). Until then the note shows (and Boardkit keeps)
+ * one, or both (joined). Until then the note shows (and BoardKit keeps)
  * the first; the second waits here, never overwritten.
  */
 function ClashPicker({ nodeId }: { readonly nodeId: NodeId }) {
@@ -99,7 +99,7 @@ function ClashPicker({ nodeId }: { readonly nodeId: NodeId }) {
   const linked = useMapStore((s) => !!s.map.linkedBoard);
   const resolve = useMapStore((s) => s.resolveNoteClash);
   if (aside === undefined) return null;
-  const [first, second] = linked ? ["Boardkit (pregame thots)", "Kept in Linkkit"] : ["This note", "Kept aside"];
+  const [first, second] = linked ? ["BoardKit (pregame thots)", "Kept in LinkKit"] : ["This note", "Kept aside"];
   return (
     <section className={styles.clash} aria-label="Two different notes">
       <p className={styles.clashTitle}>This box has two different notes. Pick what to keep; nothing is lost until you do.</p>
@@ -115,10 +115,10 @@ function ClashPicker({ nodeId }: { readonly nodeId: NodeId }) {
       </div>
       <div className={styles.clashButtons}>
         <Button size="sm" variant="outline" onClick={() => resolve(nodeId, "note")}>
-          {linked ? "Use Boardkit's" : "Use this note"}
+          {linked ? "Use BoardKit's" : "Use this note"}
         </Button>
         <Button size="sm" variant="outline" onClick={() => resolve(nodeId, "aside")}>
-          {linked ? "Use Linkkit's" : "Use the one kept aside"}
+          {linked ? "Use LinkKit's" : "Use the one kept aside"}
         </Button>
         <Button size="sm" onClick={() => resolve(nodeId, "both")}>
           Keep both
@@ -141,6 +141,6 @@ function useClashNotice() {
     const boxes = count === 1 ? "One box has" : `${count} boxes have`;
     useSyncNotice
       .getState()
-      .say(`${boxes} two different notes (Linkkit's and Boardkit's pregame thots). Its orange note icon opens them to pick.`);
+      .say(`${boxes} two different notes (LinkKit's and BoardKit's pregame thots). Its orange note icon opens them to pick.`);
   }, [mapId, count]);
 }

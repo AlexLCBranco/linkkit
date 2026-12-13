@@ -6,7 +6,7 @@ import type { MergeConflict } from "../domain/merge";
  * What the user should hear about another tab's saves: an item both tabs
  * changed, where the other tab's version was kept (`domain/merge.ts`), or
  * the open map deleted in another tab. `features/maps/SyncToast.tsx` shows
- * each message once. Never saved, never undoable. (Boardkit's
+ * each message once. Never saved, never undoable. (BoardKit's
  * `syncNoticeStore.ts`, with the same wording.)
  */
 interface SyncNotice {
@@ -14,7 +14,7 @@ interface SyncNotice {
   readonly message: { readonly seq: number; readonly text: string; readonly action?: NoticeAction } | null;
   conflicted: (conflicts: readonly MergeConflict[]) => void;
   mapDeleted: (name: string) => void;
-  /** A linked tree whose board was deleted in Boardkit: kept unlinked. */
+  /** A linked tree whose board was deleted in BoardKit: kept unlinked. */
   boardDeleted: (name: string) => void;
   /** Any other message (an edit a linked tree refuses, and why), with a
       button when it can be acted on ("Cleared 2 later results · Undo"). */
@@ -51,7 +51,7 @@ export const useSyncNotice = create<SyncNotice>((set, get) => {
     },
     mapDeleted: (name) => say(`${quoted(name)} was deleted in another tab.`),
     boardDeleted: (name) =>
-      say(`${quoted(name)} was deleted in Boardkit, so Linkkit kept its copy as an ordinary map, tree rules still on.`),
+      say(`${quoted(name)} was deleted in BoardKit, so LinkKit kept its copy as an ordinary map, tree rules still on.`),
     say,
     dismiss: () => set({ message: null }),
   };

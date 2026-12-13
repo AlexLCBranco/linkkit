@@ -17,7 +17,7 @@ type ItemComponent = ComponentType<{
 
 /**
  * Keep / maybe / cut as one row of small buttons, like the colour row:
- * "none" first, then the three, the current one ringed (Treekit lists them
+ * "none" first, then the three, the current one ringed (TreeKit lists them
  * as menu lines; a row keeps the menu short and matches the colours).
  */
 export function StatusRow({

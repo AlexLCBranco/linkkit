@@ -1,32 +1,32 @@
 /**
- * Boardkit's saved board, as Linkkit sees it. Pure: where it is stored
+ * BoardKit's saved board, as LinkKit sees it. Pure: where it is stored
  * (`boardkit:board:<id>` on the shared gauntlet site) is the store's
  * business.
  *
- * The format is Boardkit's (its `src/domain/persistence.ts` and
- * `types.ts`), not Linkkit's. This module is the one place in Linkkit that
- * knows it, so a Boardkit format change touches one file here.
+ * The format is BoardKit's (its `src/domain/persistence.ts` and
+ * `types.ts`), not LinkKit's. This module is the one place in LinkKit that
+ * knows it, so a BoardKit format change touches one file here.
  *
- * Linkkit only reads and changes the fields a linked tree shares (titles,
+ * LinkKit only reads and changes the fields a linked tree shares (titles,
  * statuses, list and card order, the trash). Every other field -- pregame
  * and postgame text, colours, dividers, the background -- rides along
  * untouched: items are kept whole, with whatever else they carry.
  *
- * Reading is strict on purpose. Boardkit repairs a damaged board when it
- * opens it; Linkkit never does, because writing back its own guess would
- * replace what Boardkit could still recover. A board that doesn't read
- * cleanly is "damaged", and Linkkit leaves it alone.
+ * Reading is strict on purpose. BoardKit repairs a damaged board when it
+ * opens it; LinkKit never does, because writing back its own guess would
+ * replace what BoardKit could still recover. A board that doesn't read
+ * cleanly is "damaged", and LinkKit leaves it alone.
  */
 
-/** The record version this build knows (Boardkit's `SCHEMA_VERSION`).
+/** The record version this build knows (BoardKit's `SCHEMA_VERSION`).
     Version 1 reads the same way, with no statuses and `rev` 0. */
 export const BOARD_RECORD_VERSION = 2;
 
-/** Boardkit's cap on a list (`MAX_CARDS_PER_LIST`), dividers and notes
+/** BoardKit's cap on a list (`MAX_CARDS_PER_LIST`), dividers and notes
     included. */
 export const MAX_CARDS_PER_LIST = 50;
 
-/** A list or card: its id and title, plus whatever else Boardkit keeps on
+/** A list or card: its id and title, plus whatever else BoardKit keeps on
     it (`status`, `kind`, `color`, `description`, ...), kept as it is. */
 export interface BoardItem {
   readonly id: string;
@@ -38,7 +38,7 @@ export interface BoardCardTrash {
   readonly cardId: string;
   readonly listId: string;
   readonly deletedAt: number;
-  /** The cards just above and below it when it was deleted, so Boardkit's
+  /** The cards just above and below it when it was deleted, so BoardKit's
       restore can put it back between them. */
   readonly prevCardId?: string | null;
   readonly nextCardId?: string | null;
@@ -49,7 +49,7 @@ export interface BoardListTrash {
   readonly deletedAt: number;
 }
 
-/** A board's content (Boardkit's `BoardState`), plus any other field it
+/** A board's content (BoardKit's `BoardState`), plus any other field it
     carries (`background`, `collapsedLists`, ...), kept as it is. */
 export interface BoardContent {
   readonly lists: Readonly<Record<string, BoardItem>>;
@@ -74,9 +74,9 @@ export interface BoardRecord {
 
 export type BoardRecordRead =
   | { readonly status: "ok"; readonly record: BoardRecord }
-  /** Saved by a newer Boardkit: never written over (show it read-only). */
+  /** Saved by a newer BoardKit: never written over (show it read-only). */
   | { readonly status: "newer" }
-  /** Not a board this build can read cleanly: left for Boardkit to repair. */
+  /** Not a board this build can read cleanly: left for BoardKit to repair. */
   | { readonly status: "damaged" };
 
 type Raw = Record<string, unknown>;
@@ -88,13 +88,13 @@ const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((v) => typeof v === "string");
 
 /** A stored record's `rev`, or 0 when it has none (version 1) or it isn't
-    a whole number of at least 0. Boardkit's `revOf`. */
+    a whole number of at least 0. BoardKit's `revOf`. */
 export function revOf(data: unknown): number {
   const rev = isRecord(data) ? data.rev : undefined;
   return typeof rev === "number" && Number.isSafeInteger(rev) && rev >= 0 ? rev : 0;
 }
 
-/** Whether a stored record was written by a newer Boardkit. */
+/** Whether a stored record was written by a newer BoardKit. */
 export function isNewerRecord(data: unknown): boolean {
   const version = isRecord(data) ? data.version : undefined;
   return typeof version === "number" && version > BOARD_RECORD_VERSION;
@@ -130,7 +130,7 @@ function readListTrash(value: unknown): BoardListTrash[] | null {
  * Reads a stored board record (parsed JSON). `ok` only when every list and
  * card is whole and every id in the orders and the trash points at one;
  * anything less is `damaged`. (`trash` and `trashedLists` may be missing:
- * boards older than Boardkit's trash have none.)
+ * boards older than BoardKit's trash have none.)
  */
 export function readBoardRecord(data: unknown): BoardRecordRead {
   if (isNewerRecord(data)) return { status: "newer" };
@@ -160,14 +160,14 @@ export function readBoardRecord(data: unknown): BoardRecordRead {
 /**
  * What to store after changing `record`'s board to `board`: this build's
  * version, and `rev` one above the record it read. Raising `rev` is how a
- * Boardkit tab (and another Linkkit tab) knows the board changed under it.
+ * BoardKit tab (and another LinkKit tab) knows the board changed under it.
  */
 export function nextRecord(record: BoardRecord, board: BoardContent): BoardRecord {
   return { version: BOARD_RECORD_VERSION, rev: record.rev + 1, board };
 }
 
-/** Dividers and notes (Boardkit's card `kind`) stay in a list's order but
-    are not boxes in Linkkit. A `kind` Boardkit doesn't know reads there as
+/** Dividers and notes (BoardKit's card `kind`) stay in a list's order but
+    are not boxes in LinkKit. A `kind` BoardKit doesn't know reads there as
     a normal card, so it does here too. */
 export const isShownCard = (card: BoardItem | undefined): boolean =>
   !!card && card.kind !== "divider" && card.kind !== "note";

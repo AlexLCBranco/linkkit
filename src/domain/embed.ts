@@ -14,7 +14,7 @@
  *                                                 being typed: don't unload)
  *                    { type: "stone:scroll-to", x, y }
  *
- * The same protocol is in Boardkit (`app: "boardkit"`).
+ * The same protocol is in BoardKit (`app: "boardkit"`).
  */
 export interface Embed {
   readonly id: string;

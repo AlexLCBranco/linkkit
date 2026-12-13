@@ -30,7 +30,7 @@ describe("backup file", () => {
     expect(templatesToRestore([template], [template, { ...template, id: "t2" }]).map((t) => t.id)).toEqual(["t2"]);
   });
 
-  it("refuses a file that is not a Linkkit backup", () => {
+  it("refuses a file that is not a LinkKit backup", () => {
     expect(readBackup(null, fallbackPage).status).toBe("not-a-backup");
     expect(readBackup({ maps: [] }, fallbackPage).status).toBe("not-a-backup");
     expect(readBackup({ format: "boardkit", version: 1, maps: [] }, fallbackPage).status).toBe("not-a-backup");

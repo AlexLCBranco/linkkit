@@ -79,7 +79,7 @@ function HeldRow({ entry, open }: { entry: HeldMap; open: boolean }) {
       : `“${entry.name}” was damaged and has been repaired`
     : `“${entry.name}” was damaged and couldn't be opened`;
   const body = entry.repaired
-    ? "Linkkit fixed what it could, but parts may be missing or changed. Until you choose, automatic backups keep its last good version and leave out changes made since."
+    ? "LinkKit fixed what it could, but parts may be missing or changed. Until you choose, automatic backups keep its last good version and leave out changes made since."
     : "Nothing in it could be read. Automatic backups keep its last good version until you restore it, or dismiss this to stop keeping it.";
 
   return (

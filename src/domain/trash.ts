@@ -7,8 +7,8 @@ import type { Link, LinkId, LinkMap, MapId, MapNode, NodeId, SiblingOrder, Trash
 
 /**
  * The trash: where deleted boxes and maps wait until they are restored or
- * erased, so nothing is erased by accident (Boardkit's rule). Pure, like
- * Boardkit's `trash.ts`: the store decides when, this decides what.
+ * erased, so nothing is erased by accident (BoardKit's rule). Pure, like
+ * BoardKit's `trash.ts`: the store decides when, this decides what.
  *
  * Two parts:
  *  - Deleted boxes live in their own map (`map.trash`), so they are saved,
@@ -23,10 +23,10 @@ import type { Link, LinkId, LinkMap, MapId, MapNode, NodeId, SiblingOrder, Trash
  * forgets anything silently.
  */
 
-/** How many deleted boxes one map's trash holds (Boardkit's card limit). */
+/** How many deleted boxes one map's trash holds (BoardKit's card limit). */
 export const TRASH_LIMIT = 200;
 
-/** How many deleted maps the trash holds (Boardkit's list limit). */
+/** How many deleted maps the trash holds (BoardKit's list limit). */
 export const MAP_TRASH_LIMIT = 30;
 
 /** An entry is known by its first box: a box is in at most one entry, and

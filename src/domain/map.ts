@@ -50,7 +50,7 @@ export function createMap(id: MapId, name: string, page: Size, kind: MapKind = "
 export const cleanName = (text: string): string => text.replace(/\s+/g, " ").trim();
 
 /** Tidies a box's name, which may run over several lines (Shift+Enter, as
-    in Treekit): each line tidied like `cleanName`, blank lines dropped. */
+    in TreeKit): each line tidied like `cleanName`, blank lines dropped. */
 export const cleanBoxName = (text: string): string =>
   text
     .split(/\r?\n/)
@@ -59,7 +59,7 @@ export const cleanBoxName = (text: string): string =>
     .join("\n");
 
 /** A box's name on one line, for places that show one line (the map's
-    name, a Boardkit card's title). */
+    name, a BoardKit card's title). */
 export const oneLine = (name: string): string => cleanName(name);
 
 export function addNode(
@@ -122,7 +122,7 @@ export function setNodeUrl(map: LinkMap, id: NodeId, url: string | undefined): L
 }
 
 /** How a note clash is settled: the box's note as it is (in a linked map,
-    Boardkit's pregame thots), the text kept aside (Linkkit's), or both. */
+    BoardKit's pregame thots), the text kept aside (LinkKit's), or both. */
 export type ClashPick = "note" | "aside" | "both";
 
 /** Settles box `id`'s note clash (`LinkMap.noteClashes`). "both" joins the

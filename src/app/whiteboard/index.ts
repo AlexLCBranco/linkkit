@@ -5,10 +5,10 @@ import { initAutoSave } from "../../store/autoSave";
 import { initOtherTabs } from "../../store/mapStore";
 
 /**
- * What the gauntlet whiteboard imports from Linkkit: a map as a whiteboard
- * object, drawn and edited by Linkkit's own components. See
- * `WhiteboardMap.tsx`. Its edits save as in Linkkit, and it follows other
- * tabs' saves; automatic backups stay Linkkit's own (the whiteboard has
+ * What the gauntlet whiteboard imports from LinkKit: a map as a whiteboard
+ * object, drawn and edited by LinkKit's own components. See
+ * `WhiteboardMap.tsx`. Its edits save as in LinkKit, and it follows other
+ * tabs' saves; automatic backups stay LinkKit's own (the whiteboard has
  * its own, of everything).
  */
 initAutoSave();

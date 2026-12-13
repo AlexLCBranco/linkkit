@@ -1,5 +1,5 @@
 /**
- * The pure rules behind automatic backup (copied from Boardkit's
+ * The pure rules behind automatic backup (copied from BoardKit's
  * `domain/backupStatus.ts`): what the files are called, which old ones to
  * delete, how a backup's age reads, and when the map menu needs a dot. No
  * storage, no clock of its own -- callers pass `now` in, so every rule here
@@ -59,7 +59,7 @@ export function backupStopped(status: AutoBackupStatus): boolean {
 }
 
 /**
- * Whether the map menu's button shows its dot (Boardkit's rule). Automatic
+ * Whether the map menu's button shows its dot (BoardKit's rule). Automatic
  * backup that is working never needs attention, however old its last file;
  * one that has stopped always does. Otherwise (off, or a browser that can't
  * write to folders) it is the 7-day reminder to export. `empty` (only the
@@ -94,7 +94,7 @@ export function backupFileName(date: Date): string {
 /**
  * Which files rotation should delete: the oldest automatic backups beyond
  * `keep`. Only names this app writes are considered, so anything else in the
- * folder (exports, Boardkit's backups, the user's own files) is never
+ * folder (exports, BoardKit's backups, the user's own files) is never
  * touched, and `justWritten` is never offered even if a clock jump made it
  * sort oldest.
  */

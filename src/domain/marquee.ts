@@ -3,7 +3,7 @@ import type { NodeId, Point, Size } from "./types";
 /**
  * What the marquee (the box dragged out on empty paper) picks. Pure
  * geometry in page pixels, so it can be tested without React Flow. A box
- * is picked as soon as the marquee touches it (unlike Treekit, which wants
+ * is picked as soon as the marquee touches it (unlike TreeKit, which wants
  * all of it inside): the owner's call, so a strip dragged through a row
  * picks the whole row.
  */

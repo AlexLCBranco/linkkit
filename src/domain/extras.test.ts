@@ -20,7 +20,7 @@ const roundTrip = (map: LinkMap): LinkMap => {
 type Loose = Record<string, unknown>;
 const loose = (x: object) => x as Loose;
 
-/** A map as a newer Linkkit might save it: a field this build doesn't know
+/** A map as a newer LinkKit might save it: a field this build doesn't know
     on the map, a box, an arrow and a trash entry. */
 function fromTheFuture(): LinkMap {
   let map = build(["a", "b", "c"], [["a", "b"], ["b", "c"]]);
@@ -71,7 +71,7 @@ describe("fields this build doesn't know", () => {
     expect(clash.conflicts).toHaveLength(1);
   });
 
-  it("ride along in a linked tree's own part, never into Boardkit's board", () => {
+  it("ride along in a linked tree's own part, never into BoardKit's board", () => {
     let tree = buildTree("s", ["l", "c"], [["s", "l"], ["l", "c"]]);
     tree = { ...tree, theme: "sepia", nodes: { ...tree.nodes, [id("c")]: { ...tree.nodes[id("c")], shape: "round" } } } as LinkMap;
     const written = treeToBoard(EMPTY_BOARD, { ...tree, linkedBoard: "s" }, 0);

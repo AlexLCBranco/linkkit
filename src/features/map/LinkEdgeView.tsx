@@ -34,7 +34,7 @@ export type LinkFlowEdge = Edge<LinkEdgeData, "link">;
 /**
  * One arrow: a straight line from box to box with a head at the end that
  * is needed, and its label (as in the prototype); or, in the elbow arrow
- * style, Treekit's right-angled line (`domain/arrows.ts`).
+ * style, TreeKit's right-angled line (`domain/arrows.ts`).
  *
  * The geometry comes worked out from the canvas (`domain/geometry.ts`,
  * `domain/labels.ts`), not from React Flow's handles: the line leaves each
@@ -89,7 +89,7 @@ export const LinkEdgeView = memo(function LinkEdgeView({ id, data }: EdgeProps<L
 
   const onLabelSize = data?.onLabelSize;
   // Measures the pill with a ResizeObserver while it is on screen (as in
-  // Treekit). A ref callback that returns a cleanup (React 19) pairs start
+  // TreeKit). A ref callback that returns a cleanup (React 19) pairs start
   // and stop in one place. Memoised: React re-runs a ref callback whenever
   // it is a new function, and each run reports a size, which re-renders --
   // a new function every time would loop forever.

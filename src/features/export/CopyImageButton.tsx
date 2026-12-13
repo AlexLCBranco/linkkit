@@ -2,7 +2,7 @@ import styles from "../map/HeaderButton.module.css";
 import { useCopyImage } from "./useCopyImage";
 
 /**
- * Copies the whole map to the clipboard as a picture (Boardkit's "Copy
+ * Copies the whole map to the clipboard as a picture (BoardKit's "Copy
  * board as image"): the same clean image as "Export PNG image", at 4x the
  * pixels, so it can be pasted into Excalidraw and resized there without
  * going soft. The icon turns to a tick (or a warning) for a moment.

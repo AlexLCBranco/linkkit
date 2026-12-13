@@ -6,7 +6,7 @@ import { freeTemplateName, readTemplates, serializeTemplates, templateName, temp
 import type { LinkMap } from "../domain/types";
 import { useSyncNotice } from "./syncNotice";
 
-/** Where saved templates live, beside the maps (every Linkkit key starts
+/** Where saved templates live, beside the maps (every LinkKit key starts
     with "linkkit:"). */
 const TEMPLATES_KEY = "linkkit:templates";
 

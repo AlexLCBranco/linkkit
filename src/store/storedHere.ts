@@ -1,8 +1,8 @@
 /**
- * This page's own writes to Linkkit's and Boardkit's keys. The browser's
+ * This page's own writes to LinkKit's and BoardKit's keys. The browser's
  * `storage` event tells only the OTHER tabs of a write; on the gauntlet
- * whiteboard one page shows several maps (and Boardkit's boards) at once,
- * so what shows a map that isn't being edited, and Boardkit beside it,
+ * whiteboard one page shows several maps (and BoardKit's boards) at once,
+ * so what shows a map that isn't being edited, and BoardKit beside it,
  * hear of this page's writes here (`app/whiteboard/`). Told once per key
  * per task, after the write.
  */

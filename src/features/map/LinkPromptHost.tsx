@@ -3,7 +3,7 @@ import { useLinkPrompt } from "../../store/linkPrompt";
 import { useMapStore } from "../../store/mapStore";
 
 /** The open link field of a box, if any (owner, 2026-10-23). Drawn once
-    per map view: Linkkit's page, and the map edited on the whiteboard. */
+    per map view: LinkKit's page, and the map edited on the whiteboard. */
 export function LinkPromptHost() {
   const box = useLinkPrompt((s) => s.box);
   const at = useLinkPrompt((s) => s.at);

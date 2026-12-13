@@ -998,9 +998,9 @@ describe("restoring all maps", () => {
 });
 
 describe("a linked tree in the store", () => {
-  /** Boardkit's board "Move?" (lists rent with card a, buy), and Linkkit's
+  /** BoardKit's board "Move?" (lists rent with card a, buy), and LinkKit's
       placed copy of its tree, open. `fullTrash`: the board's trash
-      already holds Boardkit's 200 cards. */
+      already holds BoardKit's 200 cards. */
   async function linkedStore(fullTrash = false) {
     const old = fullTrash ? Array.from({ length: 200 }, (_, i) => `old${i}`) : [];
     const board = {
@@ -1030,13 +1030,13 @@ describe("a linked tree in the store", () => {
     return { useMapStore, useSyncNotice, useLinkHold };
   }
 
-  it("lists a linked map under its board's name now, after a rename in Boardkit, writing nothing", async () => {
+  it("lists a linked map under its board's name now, after a rename in BoardKit, writing nothing", async () => {
     const { useMapStore } = await linkedStore();
     useMapStore.getState().newMap();
     const other = useMapStore.getState().map.id;
     const mapsName = () => useMapStore.getState().maps.find((m) => m.id === "m1")?.name;
     expect(mapsName()).toBe("Move?");
-    // Renamed in Boardkit while this map isn't open.
+    // Renamed in BoardKit while this map isn't open.
     localStorage.setItem("boardkit:registry", JSON.stringify({ version: 1, boards: [{ id: "move", name: "Relocate" }], activeBoardId: "move" }));
     const { flushSave } = await import("./saveQueue");
     flushSave();
@@ -1061,7 +1061,7 @@ describe("a linked tree in the store", () => {
     useMapStore.getState().newMap();
     const { flushSave } = await import("./saveQueue");
     flushSave();
-    // Renamed in Boardkit while another map is open.
+    // Renamed in BoardKit while another map is open.
     localStorage.setItem("boardkit:registry", JSON.stringify({ version: 1, boards: [{ id: "move", name: "Relocate" }], activeBoardId: "move" }));
     const mapData = () =>
       JSON.stringify(Object.fromEntries(Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!).filter((k) => k.startsWith("linkkit:map:") || k === "linkkit:registry").sort().map((k) => [k, localStorage.getItem(k)])));
@@ -1091,7 +1091,7 @@ describe("a linked tree in the store", () => {
     expect(useMapStore.getState().needsTidy).toBe(false);
     expect(useMapStore.getState().addNextStep(asNodeId("a"))).toBeNull();
     const { useHint } = await import("./hint");
-    expect(useHint.getState().hint?.text).toMatch(/“A” is a card, and cards can.t have children in Boardkit/);
+    expect(useHint.getState().hint?.text).toMatch(/“A” is a card, and cards can.t have children in BoardKit/);
     expect(useMapStore.getState().addNextStep(asNodeId("buy"))).not.toBeNull();
   });
 
@@ -1104,7 +1104,7 @@ describe("a linked tree in the store", () => {
     const before = useMapStore.getState().map;
     useMapStore.getState().moveToParent(asNodeId("rent"), asNodeId("buy"), null);
     expect(useMapStore.getState().map).toBe(before);
-    expect(useSyncNotice.getState().message?.text).toBe("“Rent” is a list in Boardkit: lists can only be reordered.");
+    expect(useSyncNotice.getState().message?.text).toBe("“Rent” is a list in BoardKit: lists can only be reordered.");
   });
 
   it("refuses a second way into a card", async () => {
@@ -1176,7 +1176,7 @@ describe("a linked tree in the store", () => {
     expect(useMapStore.getState().map.nodes[added]).toBeDefined();
   });
 
-  it("unlinks into an ordinary tree, leaving the board in Boardkit", async () => {
+  it("unlinks into an ordinary tree, leaving the board in BoardKit", async () => {
     const { useMapStore } = await linkedStore();
     useMapStore.getState().moveBox(asNodeId("a"), { x: 5, y: 5 });
     useMapStore.getState().unlinkFromBoard();
@@ -1196,7 +1196,7 @@ describe("a linked tree in the store", () => {
     expect(linkPreview(useMapStore.getState().map)).toEqual({ kind: "ok", name: "Move?", lists: 2, cards: 1, trashKept: 0, trashLost: 0, multiLine: 0, startStatus: false });
     expect(useMapStore.getState().linkToBoard()).toBe(true);
     const { map } = useMapStore.getState();
-    // "move" is still a board in Boardkit: the start box got a fresh id.
+    // "move" is still a board in BoardKit: the start box got a fresh id.
     expect(map.linkedBoard).toBeDefined();
     expect(map.linkedBoard).not.toBe("move");
     const list = JSON.parse(localStorage.getItem("boardkit:registry")!);
@@ -1204,7 +1204,7 @@ describe("a linked tree in the store", () => {
     expect(linkPreview(map)).toEqual({ kind: "unavailable" });
   });
 
-  it("names the boxes in the way of a link, and offers none without Boardkit", async () => {
+  it("names the boxes in the way of a link, and offers none without BoardKit", async () => {
     const { useMapStore } = await linkedStore();
     const { linkPreview } = await import("./mapStore");
     useMapStore.getState().unlinkFromBoard();
@@ -1215,33 +1215,33 @@ describe("a linked tree in the store", () => {
     expect(linkPreview(useMapStore.getState().map)).toEqual({ kind: "unavailable" });
   });
 
-  /** Boardkit renames a card: the board record as Boardkit would store it. */
+  /** BoardKit renames a card: the board record as BoardKit would store it. */
   function boardkitRenames(card: string, title: string) {
     const stored = JSON.parse(localStorage.getItem("boardkit:board:move")!);
     stored.board.cards[card] = { ...stored.board.cards[card], title };
     localStorage.setItem("boardkit:board:move", JSON.stringify({ ...stored, rev: stored.rev + 1 }));
   }
 
-  it("keeps undo after taking in a Boardkit change, and undoes only its own item", async () => {
+  it("keeps undo after taking in a BoardKit change, and undoes only its own item", async () => {
     const { useMapStore } = await linkedStore();
     const { saveMap } = await import("./persistMap");
     useMapStore.getState().renameBox(asNodeId("rent"), "Renting");
     saveMap(useMapStore.getState().map);
-    boardkitRenames("a", "A from Boardkit");
-    // The next save takes Boardkit's change in.
+    boardkitRenames("a", "A from BoardKit");
+    // The next save takes BoardKit's change in.
     useMapStore.getState().moveBox(asNodeId("buy"), { x: 7, y: 7 });
     saveMap(useMapStore.getState().map);
     await new Promise((r) => queueMicrotask(() => r(null)));
-    expect(useMapStore.getState().map.nodes[asNodeId("a")].name).toBe("A from Boardkit");
+    expect(useMapStore.getState().map.nodes[asNodeId("a")].name).toBe("A from BoardKit");
     expect(useMapStore.getState().history.past).toHaveLength(2);
     useMapStore.getState().undo();
     useMapStore.getState().undo();
     const { map } = useMapStore.getState();
     expect(map.nodes[asNodeId("rent")].name).toBe("Rent");
-    expect(map.nodes[asNodeId("a")].name).toBe("A from Boardkit");
+    expect(map.nodes[asNodeId("a")].name).toBe("A from BoardKit");
   });
 
-  it("refuses an undo whose card Boardkit changed too, naming it", async () => {
+  it("refuses an undo whose card BoardKit changed too, naming it", async () => {
     const { useMapStore, useSyncNotice } = await linkedStore();
     const { saveMap } = await import("./persistMap");
     useMapStore.getState().renameBox(asNodeId("a"), "Mine");
@@ -1257,10 +1257,10 @@ describe("a linked tree in the store", () => {
     expect(useMapStore.getState().map.nodes[asNodeId("a")].name).toBe("Theirs");
     expect(useMapStore.getState().history.past).toEqual([]);
     expect(useMapStore.getState().history.future).toHaveLength(1);
-    expect(useSyncNotice.getState().message?.text).toBe("Can't undo further: “Theirs” was changed in Boardkit or another tab.");
+    expect(useSyncNotice.getState().message?.text).toBe("Can't undo further: “Theirs” was changed in BoardKit or another tab.");
   });
 
-  /** Boardkit stores `edit` of the board, then Linkkit's next save takes
+  /** BoardKit stores `edit` of the board, then LinkKit's next save takes
       it in. The tree's settle requests it made. */
   async function takeInBoardkit(useMapStore: Awaited<ReturnType<typeof linkedStore>>["useMapStore"], edit: (board: { cardOrder: Record<string, string[]>; cards: Record<string, object> }) => void) {
     const { saveMap } = await import("./persistMap");
@@ -1274,10 +1274,10 @@ describe("a linked tree in the store", () => {
     return useMapStore.getState().settleRequest - settle;
   }
 
-  // Box places are Linkkit's own, so a card Boardkit reorders or moves to
+  // Box places are LinkKit's own, so a card BoardKit reorders or moves to
   // another list must re-tidy the tree, or it is drawn in its old spot
   // (bridge e2e 4.3 and 4.5).
-  it("re-tidies when Boardkit reorders cards or moves one to another list, not on a rename", async () => {
+  it("re-tidies when BoardKit reorders cards or moves one to another list, not on a rename", async () => {
     const { useMapStore } = await linkedStore();
     const nextSteps = async (id: string) => (await import("../domain/order")).nextSteps(useMapStore.getState().map, asNodeId(id));
     expect(await takeInBoardkit(useMapStore, (b) => (b.cards.a = { id: "a", title: "A renamed" }))).toBe(0);

@@ -2,16 +2,16 @@ import { hasTreeShape, type LayoutDirection, type LinkMap, type NodeId, type Sib
 
 /**
  * Sibling order: each tree box keeps its next steps in an order of its own
- * (Treekit's `childEdges`), left to right top-down, top to bottom
+ * (TreeKit's `childEdges`), left to right top-down, top to bottom
  * left-right. Tidy up follows it, so a tree doesn't reshuffle when it grows.
- * It is also what Boardkit's column and card order will map onto when the
+ * It is also what BoardKit's column and card order will map onto when the
  * apps share a store: a start box's next steps are the lists, a list's next
  * steps its cards.
  *
  * Only trees store one; a connections map's order is whatever Tidy up
  * computes, and its `order` stays empty.
  *
- * Stored as box ids per parent (not arrow ids), like Boardkit's `cardOrder`.
+ * Stored as box ids per parent (not arrow ids), like BoardKit's `cardOrder`.
  * The arrows stay the truth about who leads to whom: `nextSteps` reads the
  * stored order but only trusts it for boxes an arrow really leads to, so a
  * stale entry can never put a box somewhere it isn't.
@@ -106,6 +106,6 @@ export function sameOrder(a: SiblingOrder, b: SiblingOrder): boolean {
 
 /** True when two maps have the same tree shape: every box leads to the
     same next steps in the same order. A change of order or of parent (a
-    card dragged in Boardkit) isn't the same shape, though no box came or
+    card dragged in BoardKit) isn't the same shape, though no box came or
     went: the boxes' places no longer match it. */
 export const sameShape = (a: LinkMap, b: LinkMap): boolean => sameOrder(normalizeOrder(a), normalizeOrder(b));

@@ -2,7 +2,7 @@ import { readBackup } from "./backup";
 import type { LinkMap, MapId, Size } from "./types";
 
 /**
- * Maps held back from automatic backups (Boardkit's rule, owner's decision
+ * Maps held back from automatic backups (BoardKit's rule, owner's decision
  * 2026-10-18). A map whose saved text was damaged opens repaired, or not at
  * all; backing up that repair would, after 20 files, push its last good
  * version out of the folder. So while a map is held, each new backup
@@ -115,7 +115,7 @@ export function heldOutcome(entry: HeldMap, carried: ReadonlySet<MapId>): HeldOu
 }
 
 /** What the backup menu and the banner say about held maps, or `null`
-    (Boardkit's wording). */
+    (BoardKit's wording). */
 export function heldBackWarning(held: readonly HeldMap[], carried: ReadonlySet<MapId>): string | null {
   if (held.length === 0) return null;
   const named = (outcome: HeldOutcome) => held.filter((h) => heldOutcome(h, carried) === outcome).map((h) => h.name);

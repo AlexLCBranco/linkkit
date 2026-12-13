@@ -96,7 +96,7 @@ export function onMapKey(e: KeyPress): void {
       e.preventDefault();
       store.selectAll();
     } else if (is("paste") && !store.editing) {
-      // Linkkit's own copied boxes come first. With none, the key is left
+      // LinkKit's own copied boxes come first. With none, the key is left
       // to the browser: its paste event brings the text (`onMapPaste`).
       if (!store.clipboard) return;
       e.preventDefault();
@@ -139,7 +139,7 @@ export function onMapKey(e: KeyPress): void {
     return;
   }
 
-  // One box selected, keys on the map: Treekit's keyboard flow.
+  // One box selected, keys on the map: TreeKit's keyboard flow.
   const one = store.group.length === 0 ? store.selected : null;
   // A bracket's row keys with no row focused (after typing a name, or a
   // click on the page): start on the selected match's top row. A focused
@@ -215,7 +215,7 @@ export interface PastePress {
  * Text pasted onto the map with no name open (Ctrl+V): a list of two
  * lines or more becomes boxes, one per line (`pasteList`): under the one
  * selected box, or standing on their own with none selected (a map
- * without tree rules). Linkkit's own copied boxes come first (`onMapKey`
+ * without tree rules). LinkKit's own copied boxes come first (`onMapKey`
  * pastes them and no paste event follows); one line of text is not a
  * list. On the gauntlet whiteboard too, while the map is edited there
  * (only then is this listening, `useMapShortcuts`): the whiteboard leaves

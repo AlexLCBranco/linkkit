@@ -198,7 +198,7 @@ export interface Relinking {
 /** A delete waiting on the "trash is full" warning: what it would erase
     for good to make room, and the delete itself. `board`: a linked map's
     edit (a delete, or an undo or redo that takes boxes away) into its
-    Boardkit board's full trash. */
+    BoardKit board's full trash. */
 export type TrashWarning =
   | { readonly kind: "boxes" | "map"; readonly erased: TrashSummary; readonly run: () => void }
   | {
@@ -234,7 +234,7 @@ export interface TidyRequest extends TidySettings {
  * `selected`, `editing` and `connecting` live here too, so any component
  * can read them, but they are view state: never saved, never undone, and a
  * reload starts without them. So is the undo history: it lasts the session,
- * one history per map (switching away and back keeps it, as in Treekit).
+ * one history per map (switching away and back keeps it, as in TreeKit).
  */
 export interface MapState {
   readonly map: LinkMap;
@@ -310,7 +310,7 @@ export interface MapState {
   /** Every saved map (ids and names, oldest first): the switcher's list. */
   readonly maps: Registry;
   /** The example a first-ever visit opened, until it is first changed
-      (see `loadStarterId`). Alone in the list, it means Linkkit is empty. */
+      (see `loadStarterId`). Alone in the list, it means LinkKit is empty. */
   readonly starter: MapId | null;
   /** The undo histories of the other maps opened this session, parked
       while another map is open. */
@@ -318,9 +318,9 @@ export interface MapState {
   /** Deleted maps, oldest first, until restored or erased. */
   readonly trashedMaps: MapTrash;
   /** A delete that would push the oldest thing out of a full trash,
-      waiting for the user's yes (Boardkit's warning). */
+      waiting for the user's yes (BoardKit's warning). */
   readonly trashWarning: TrashWarning | null;
-  /** The notes panel is open on the selected box (Treekit's). It follows
+  /** The notes panel is open on the selected box (TreeKit's). It follows
       the selection, and closes when no single box is selected. */
   readonly notesOpen: boolean;
 
@@ -360,7 +360,7 @@ export interface MapState {
   takeRenameSettle(): boolean;
   /** A tree box (or group) let go somewhere it can't go, or on bare paper:
       the drag `gesture` is taken back, leaving no undo step, and the boxes
-      glide home (Treekit's: no box floats free of a tree's layout). */
+      glide home (TreeKit's: no box floats free of a tree's layout). */
   cancelDrag(gesture: string): void;
   /** Several lines pasted while typing box `id`'s name (`before` and
       `after` are the typed text either side of the paste): the first line
@@ -391,7 +391,7 @@ export interface MapState {
       (domain/url.ts). One undo step. */
   setBoxUrl(id: NodeId, url: string | undefined): void;
   /** Settles a note clash (`noteClashes`): keep the note as it is
-      (Boardkit's), take the one kept aside (Linkkit's), or both joined.
+      (BoardKit's), take the one kept aside (LinkKit's), or both joined.
       One undo step. */
   resolveNoteClash(id: NodeId, pick: ClashPick): void;
   /** Opens the notes panel on this box, selecting it. */
@@ -424,12 +424,12 @@ export interface MapState {
   /** Takes boxes that look cut off the page (and out of Tidy up), or
       brings them back. Undoable; the tree re-tidies around what shows. */
   setHideCut(hideCut: boolean): void;
-  /** Straight arrows or Treekit's elbows. Undoable; moves no box. */
+  /** Straight arrows or TreeKit's elbows. Undoable; moves no box. */
   setArrowStyle(style: ArrowStyle): void;
-  /** Linkkit's labels or Treekit's. Undoable; moves no box. */
+  /** LinkKit's labels or TreeKit's. Undoable; moves no box. */
   setLabelStyle(style: LabelStyle): void;
   /** Folds the boxes' branches away, or opens them when all are folded
-      (Treekit's collapse). Undoable; the tree re-tidies around what shows. */
+      (TreeKit's collapse). Undoable; the tree re-tidies around what shows. */
   toggleCollapsed(ids: readonly NodeId[]): void;
   /** Copies boxes and the arrows between them to the clipboard. Only where
       the rules allow pasting (`canPaste`): not in a tree. */
@@ -452,7 +452,7 @@ export interface MapState {
   /** Puts a deleted box (or branch, or group) back, as one undo step; the
       boxes put back end up selected. */
   restoreBoxes(entryId: NodeId): void;
-  /** Erases one trash entry for good (undoable, as in Boardkit). */
+  /** Erases one trash entry for good (undoable, as in BoardKit). */
   forgetBoxes(entryId: NodeId): void;
   /** Erases the open map's trash (undoable) and every deleted map (not). */
   emptyTrash(): void;
@@ -575,20 +575,20 @@ export interface MapState {
    */
   restoreMaps(maps: readonly LinkMap[]): { readonly added: number; readonly alreadyHere: number };
   /**
-   * "Link to Boardkit": the open tree becomes a new board in Boardkit, shared
+   * "Link to BoardKit": the open tree becomes a new board in BoardKit, shared
    * from now on (see `linkPreview` for what the user is asked first). Its
    * own trash moves into the board's and its undo history is cleared. Returns whether it
    * was linked; a tree that doesn't fit, or a failed write, changes nothing
    * (a failed write says so).
    */
   linkToBoard(): boolean;
-  /** "Unlink from Boardkit": the open linked tree becomes an ordinary tree
-      with its own copy; the board stays in Boardkit as an ordinary board.
+  /** "Unlink from BoardKit": the open linked tree becomes an ordinary tree
+      with its own copy; the board stays in BoardKit as an ordinary board.
       Its undo history is cleared. */
   unlinkFromBoard(): void;
   /**
-   * "Map from a Boardkit board…": a new map, linked from the start to
-   * board `boardId`, opened and tidied. Nothing is written in Boardkit.
+   * "Map from a BoardKit board…": a new map, linked from the start to
+   * board `boardId`, opened and tidied. Nothing is written in BoardKit.
    * Refused (with a note saying why) when the board can't be picked any
    * more (`boardChoices`). Returns whether the map was made.
    */
@@ -687,13 +687,13 @@ function initialState(): Pick<MapState, "map" | "needsTidy" | "maps" | "starter"
   const active = id !== null && registry.some((m) => m.id === id) ? loadMap(id, newPageSize()) : null;
   const { map: saved, maps } = active ? { map: active, maps: registry } : loadNewest(registry);
   const map = saved ?? exampleMap(newPageSize());
-  // Nothing saved: this example is the starter, and Linkkit is empty.
+  // Nothing saved: this example is the starter, and LinkKit is empty.
   const remembered = loadStarterId();
   const starter = saved === null ? map.id : remembered !== null && maps.some((m) => m.id === remembered) ? remembered : null;
   if (starter !== remembered) saveStarterId(starter);
   return {
     map,
-    // A linked tree with boxes made in Boardkit tidies them in first.
+    // A linked tree with boxes made in BoardKit tidies them in first.
     needsTidy: saved === null || takeUnplaced(map.id),
     maps: upsertMap(maps, { id: map.id, name: map.name }),
     starter,
@@ -801,7 +801,7 @@ function forget(s: MapState, map: LinkMap): Pick<MapState, "map" | "selected" | 
 /** A tree has no copy and paste: a pasted box would arrive with no way in. */
 const PASTE_REFUSAL = "With tree rules on, copy and paste are off: a pasted box would have no parent. Drag a box to move it.";
 const STATUS_REFUSAL = (map: LinkMap, id: NodeId) =>
-  `“${oneLine(map.nodes[id]?.name ?? "") || "Untitled"}” is this board in Boardkit, and a board has no keep / maybe / cut.`;
+  `“${oneLine(map.nodes[id]?.name ?? "") || "Untitled"}” is this board in BoardKit, and a board has no keep / maybe / cut.`;
 
 /** Where a hint about box `id` (or arrow) shows when the action came from
     the keyboard: its centre, or the arrow's middle. */
@@ -822,7 +822,7 @@ function commit(s: MapState, edited: LinkMap, key: string | null = null): Partia
   if (edited === s.map || refused(s, edited)) return {};
   // A linked tree's name is its start box's: renaming one renames both.
   // Any other map follows its start (or first) box until named by hand. A
-  // deleted list's Linkkit-only note waits with it in Boardkit's trash.
+  // deleted list's LinkKit-only note waits with it in BoardKit's trash.
   const next = followBoxName(s.map, withStartName(withHeldNotes(s.map, edited)));
   const join = key !== null && key === s.stepKey;
   return {
@@ -842,7 +842,7 @@ function commit(s: MapState, edited: LinkMap, key: string | null = null): Partia
 function refused(s: MapState, next: LinkMap): boolean {
   if (useLinkHold.getState().held[s.map.id]) return true;
   const problem = linkedProblem(next);
-  if (problem) useSyncNotice.getState().say(`Not in a map shared with Boardkit: ${problem}`);
+  if (problem) useSyncNotice.getState().say(`Not in a map shared with BoardKit: ${problem}`);
   return problem !== null;
 }
 
@@ -924,11 +924,11 @@ function storedBoard(map: LinkMap) {
 }
 
 /** "Can't undo further: “Rent” was changed in another tab." A linked
-    tree's change may have come from Boardkit or another Linkkit tab. */
+    tree's change may have come from BoardKit or another LinkKit tab. */
 export function refusedStepText(map: LinkMap, conflicts: readonly MergeConflict[], action: "undo" | "redo"): string {
   const [first] = conflicts;
   const name = first.kind === "arrow" ? first.title : `“${first.title}”`;
-  const where = map.linkedBoard ? "in Boardkit or another tab" : "in another tab";
+  const where = map.linkedBoard ? "in BoardKit or another tab" : "in another tab";
   return `Can't ${action} further: ${name} was changed ${where}.`;
 }
 
@@ -1009,9 +1009,9 @@ function trashMap(id: MapId): void {
 
 const isLinkedMap = (map: LinkMap): map is LinkMap & { readonly linkedBoard: string } => !!map.linkedBoard;
 
-/** What "Link to Boardkit" would do to a map, for the question before it. */
+/** What "Link to BoardKit" would do to a map, for the question before it. */
 export type LinkPreview =
-  /** Not offered: not a tree, already linked, or Boardkit's data isn't here
+  /** Not offered: not a tree, already linked, or BoardKit's data isn't here
       (each address has its own storage; linking needs the shared site). */
   | { readonly kind: "unavailable" }
   /** The tree doesn't fit a board: each box in the way, in words. */
@@ -1021,7 +1021,7 @@ export type LinkPreview =
       readonly name: string;
       readonly lists: number;
       readonly cards: number;
-      /** Boxes in the map's own trash that move into Boardkit's trash. */
+      /** Boxes in the map's own trash that move into BoardKit's trash. */
       readonly trashKept: number;
       /** Boxes in the map's own trash with no place on a board, which
           linking erases. */
@@ -1050,8 +1050,8 @@ export function linkPreview(map: LinkMap): LinkPreview {
   };
 }
 
-/** Boardkit's boards as "Map from a Boardkit board…" lists them, read
-    fresh (Boardkit may have changed them since the menu last opened). */
+/** BoardKit's boards as "Map from a BoardKit board…" lists them, read
+    fresh (BoardKit may have changed them since the menu last opened). */
 export const boardChoices = (): BoardChoice[] => linkableBoards(listBoards(), boardLinks());
 
 /** A bracket result's undo step: each pick is its own (see `takeBackPick`). */
@@ -1192,10 +1192,10 @@ const globalMapStore = create<MapState>()((set, get) => ({
   },
   renameBox: (id, name) => {
     // A box may be blank, except a linked map's start: it is the board's
-    // name in Boardkit, which never has a blank one.
+    // name in BoardKit, which never has a blank one.
     const { map } = get();
     if (!cleanName(name) && map.linkedBoard && id === (map.linkedBoard as NodeId)) return;
-    // A linked map's names are Boardkit's card and list titles: one line.
+    // A linked map's names are BoardKit's card and list titles: one line.
     if (map.linkedBoard) name = oneLine(name);
     // Naming a box just added joins its "add" step (`newBoxKey`); any other
     // rename is a step of its own.
@@ -1263,7 +1263,7 @@ const globalMapStore = create<MapState>()((set, get) => ({
       if (st.map.kind === "tree") return { ...done, settleRequest: st.settleRequest + 1 };
       return { ...done, ...(under ? {} : selecting(pasted.added)), placeRequest: { ids: pasted.added, anchor: under } };
     });
-    // Refused (a tree shared with Boardkit that the list would break): none.
+    // Refused (a tree shared with BoardKit that the list would break): none.
     return pasted.added.every((id) => get().map.nodes[id]) ? pasted.added.length : 0;
   },
   moveBox: (id, to, gesture) => set((s) => commit(s, moveNode(s.map, id, to), gesture ?? null)),
@@ -1497,13 +1497,13 @@ const globalMapStore = create<MapState>()((set, get) => ({
     // The last guard: a linked tree that was already out of a board's shape.
     const problem = linkedProblem(added.map);
     if (problem) {
-      useSyncNotice.getState().say(`Not in a map shared with Boardkit: ${problem}`);
+      useSyncNotice.getState().say(`Not in a map shared with BoardKit: ${problem}`);
       return null;
     }
     if (useLinkHold.getState().held[map.id]) return null;
     set((s) => ({
       ...commit(s, added.map, newBoxKey(added.nodeId)),
-      // Selected too, so Tab adds the next one under it (Treekit's).
+      // Selected too, so Tab adds the next one under it (TreeKit's).
       ...selecting([added.nodeId]),
       editing: { kind: "box", id: added.nodeId },
       settleRequest: s.settleRequest + 1,
@@ -1763,7 +1763,7 @@ const globalMapStore = create<MapState>()((set, get) => ({
       return;
     }
     // Listed under the name it shows (a linked map's board may have been
-    // renamed in Boardkit since the list was read); in memory only.
+    // renamed in BoardKit since the list was read); in memory only.
     set((s) => open(s, map, upsertMap(s.maps, { id: map.id, name: map.name })));
   },
   renameMap: (name) =>
@@ -1815,7 +1815,7 @@ const globalMapStore = create<MapState>()((set, get) => ({
     const result = linkTree(s.map, boardExists, createNodeId);
     if (!result.ok) return false;
     if (!isLinkedMap(result.map) || !linkStoredMap(result.map, result.name, result.board)) {
-      useSyncNotice.getState().say("Couldn't link to Boardkit: the browser's storage refused it. Nothing was changed.");
+      useSyncNotice.getState().say("Couldn't link to BoardKit: the browser's storage refused it. Nothing was changed.");
       return false;
     }
     const map = result.map;
@@ -1837,7 +1837,7 @@ const globalMapStore = create<MapState>()((set, get) => ({
     const map = unlinked(s.map);
     useLinkHold.getState().release(map.id);
     set({ ...forget(s, map), history: history.EMPTY_HISTORY, stepKey: null, confirmingDelete: null });
-    // Stored at once, so a Boardkit tab's change from now on no longer
+    // Stored at once, so a BoardKit tab's change from now on no longer
     // reaches this map.
     saveMap(map);
   },
@@ -1848,7 +1848,7 @@ const globalMapStore = create<MapState>()((set, get) => ({
     const choice = boardChoices().find((c) => c.id === boardId);
     const read = loadBoard(boardId);
     if (!choice || choice.reason || read.status !== "ok") {
-      useSyncNotice.getState().say(choice?.reason ?? "That board is no longer in Boardkit.");
+      useSyncNotice.getState().say(choice?.reason ?? "That board is no longer in BoardKit.");
       return false;
     }
     const { map: blank } = createTree(createMapId(), choice.name, newPageSize());
@@ -1926,7 +1926,7 @@ export const useMapStore = Object.assign(useMapStoreHere, {
   getInitialState: globalMapStore.getInitialState,
 });
 
-/** The maps this visit started with (the saved list as Linkkit opened). A
+/** The maps this visit started with (the saved list as LinkKit opened). A
     map made since (new, duplicated, from a template or a board, restored)
     was never opened from storage: it shows at 100%, not fitted to the
     window (fit to view is for opening a saved map, `MapCanvas`). */
@@ -1934,9 +1934,9 @@ const atStart: ReadonlySet<string> = new Set(useMapStore.getState().maps.map((m)
 export const savedBeforeThisVisit = (id: string): boolean => atStart.has(id);
 
 /*
- * Other tabs. Two tabs of Linkkit may have the same map open. Each saves
+ * Other tabs. Two tabs of LinkKit may have the same map open. Each saves
  * the whole map, so without this the last save would silently undo the
- * other's changes. Two halves (Boardkit's design):
+ * other's changes. Two halves (BoardKit's design):
  *
  *  - Every save checks the record's `rev` first and merges in what another
  *    tab stored since (`persistMap.ts`, `domain/merge.ts`); the merged map
@@ -1957,7 +1957,7 @@ function adoptMap(map: LinkMap): void {
   useMapStore.setState((s) => {
     const next = shareUnchanged(s.map, map);
     if (next === s.map) return {};
-    // Box places are Linkkit's own; Boardkit only changes the tree's shape.
+    // Box places are LinkKit's own; BoardKit only changes the tree's shape.
     // When it does (a card made, deleted, reordered or moved to another
     // list), the tree re-tidies so the boxes are drawn in the new order.
     const reshaped = !!next.linkedBoard && !sameShape(s.map, next);
@@ -2053,7 +2053,7 @@ export function initOtherTabs(): void {
 
 /**
  * Another tab stored (or removed, `removed`) storage key `key`; on the
- * gauntlet whiteboard also Boardkit on the same page (which the browser's
+ * gauntlet whiteboard also BoardKit on the same page (which the browser's
  * `storage` event never tells of).
  */
 export function takeStoredElsewhere(key: string, removed: boolean): void {
@@ -2066,10 +2066,10 @@ export function takeStoredElsewhere(key: string, removed: boolean): void {
     pullMap(id, removed);
     return;
   }
-  // Boardkit's list holds the boards' names: a linked map listed here
+  // BoardKit's list holds the boards' names: a linked map listed here
   // shows its board's (`loadRegistry`), so the list is read again.
   if (isBoardListKey(key)) pullLists();
-  // Boardkit (on the shared site) saved the open linked tree's board, or
+  // BoardKit (on the shared site) saved the open linked tree's board, or
   // its list, which holds the board's name.
   const { map } = useMapStore.getState();
   if (map.linkedBoard && (isBoardListKey(key) || boardIdOfKey(key) === map.linkedBoard)) {
@@ -2091,7 +2091,7 @@ export function closeOpenMap(): void {
   useMapStore.setState((state) => open(state, exampleMap(newPageSize()), state.maps, true));
 }
 
-// The notes panel follows the selection (Treekit's): showing another box
+// The notes panel follows the selection (TreeKit's): showing another box
 // ends the open notes' undo step, and picking no box (or several) closes
 // the panel.
 useMapStore.subscribe((s, prev) => {

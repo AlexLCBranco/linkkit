@@ -17,18 +17,18 @@ import { useSaveHealth } from "../../store/saveHealth";
 import { cancelSave, flushSave } from "../../store/saveQueue";
 
 /**
- * The gauntlet whiteboard's ways in to Linkkit's maps: the list (its Map
+ * The gauntlet whiteboard's ways in to LinkKit's maps: the list (its Map
  * picker), a new map, and opening and closing the one map being edited.
  * Reading never writes (`peekMapList`, `peekMap`).
  */
 
-/** Linkkit's maps, in its order, as its map menu lists them. */
+/** LinkKit's maps, in its order, as its map menu lists them. */
 export const whiteboardMaps = (): { readonly id: string; readonly name: string }[] => peekMapList().map((m) => ({ id: m.id, name: m.name }));
 
 /**
- * A new, empty map, as Linkkit's own "New map" makes one ("Untitled map",
- * or "Untitled map 2", ... when that is taken), stored at once so Linkkit
- * lists it. Nothing is opened, and which map Linkkit itself opens next is
+ * A new, empty map, as LinkKit's own "New map" makes one ("Untitled map",
+ * or "Untitled map 2", ... when that is taken), stored at once so LinkKit
+ * lists it. Nothing is opened, and which map LinkKit itself opens next is
  * left as it is. `null` when it could not be stored (storage full).
  * `again`: the same map once more, after `deleteEmptyWhiteboardMap` (its
  * widget came back: a redo, an undo of its delete).
@@ -48,7 +48,7 @@ export function createWhiteboardMap(again?: { readonly id: string; readonly name
 /**
  * Deletes a map made with `createWhiteboardMap` again, if it is still
  * exactly as made: no boxes, nothing in its trash, still under `name`.
- * Never the last map (Linkkit always keeps one). True when it was deleted.
+ * Never the last map (LinkKit always keeps one). True when it was deleted.
  */
 export function deleteEmptyWhiteboardMap(id: string, name: string): boolean {
   const read = peekMap(id as MapId, newPageSize());
@@ -65,16 +65,16 @@ export function deleteEmptyWhiteboardMap(id: string, name: string): boolean {
 }
 
 /**
- * "Add map view" on a board widget: a new map linked to Boardkit board
- * `boardId`, as Linkkit's "Map from a Boardkit board…" makes one (named
+ * "Add map view" on a board widget: a new map linked to BoardKit board
+ * `boardId`, as LinkKit's "Map from a BoardKit board…" makes one (named
  * after the board, its lists and cards as boxes), stored at once. Nothing
- * is opened, and nothing is written in Boardkit. Why not, as text, when
+ * is opened, and nothing is written in BoardKit. Why not, as text, when
  * the board can't have one (it has one already, say) or storage is full.
  */
 export function createLinkedWhiteboardMap(boardId: string): { readonly id: string } | { readonly refused: string } {
   const choice = boardChoices().find((c) => c.id === boardId);
   const read = loadBoard(boardId);
-  if (!choice || choice.reason || read.status !== "ok") return { refused: choice?.reason ?? "That board is no longer in Boardkit." };
+  if (!choice || choice.reason || read.status !== "ok") return { refused: choice?.reason ?? "That board is no longer in BoardKit." };
   const { map: blank } = createTree(createMapId(), choice.name, newPageSize());
   const { map } = mapFromBoard(blank, boardId, choice.name, read.record.board);
   saveMap(map);
@@ -87,8 +87,8 @@ export function createLinkedWhiteboardMap(boardId: string): { readonly id: strin
 
 /**
  * "Unlink map" on a board widget: the linked map becomes an ordinary map
- * with its own copy (Linkkit's "Unlink from Boardkit"); the board stays in
- * Boardkit as it is. Returns the map's stored record from before, to put
+ * with its own copy (LinkKit's "Unlink from BoardKit"); the board stays in
+ * BoardKit as it is. Returns the map's stored record from before, to put
  * back for an undo (`restoreWhiteboardMapRecord`), or `null` when there
  * was nothing to unlink.
  */
@@ -118,8 +118,8 @@ export function readWhiteboardMap(id: string): LinkMap | null {
 }
 
 /**
- * A copy of map `id` under a new id and name ("X (copy)"), as Linkkit's own
- * "Duplicate" makes one (its trash left behind), stored at once so Linkkit
+ * A copy of map `id` under a new id and name ("X (copy)"), as LinkKit's own
+ * "Duplicate" makes one (its trash left behind), stored at once so LinkKit
  * lists it: a map widget copied on the whiteboard. `linkedBoard`: the copy
  * is linked to that board (a copy of the original's board: a linked pair
  * copied as a new pair). `null` when it could not be read or stored.
@@ -172,7 +172,7 @@ export function restoreWhiteboardMapRecord(id: string, record: string): void {
   wroteHere(key);
 }
 
-/** Renames a map, as its name field in Linkkit's header does. */
+/** Renames a map, as its name field in LinkKit's header does. */
 export function renameWhiteboardMap(id: string, name: string): void {
   const open = useMapStore.getState();
   if (open.map.id === id) {
@@ -185,7 +185,7 @@ export function renameWhiteboardMap(id: string, name: string): void {
 }
 
 /**
- * Opens map `id` in Linkkit's store for editing (as Linkkit's map menu
+ * Opens map `id` in LinkKit's store for editing (as LinkKit's map menu
  * does, which writes nothing), keeping the history of the map open before
  * it. False when the map isn't there (nothing is changed then).
  */
@@ -277,16 +277,16 @@ export function closeWhiteboardMap(id: string): void {
 }
 
 /**
- * The map linked to Boardkit board `boardId` (shown with it as one widget
- * on the whiteboard), or `null`. Not one in Linkkit's trash. Read from
- * Linkkit's own records only, never written.
+ * The map linked to BoardKit board `boardId` (shown with it as one widget
+ * on the whiteboard), or `null`. Not one in LinkKit's trash. Read from
+ * LinkKit's own records only, never written.
  */
 export function linkedMapOf(boardId: string): string | null {
   return linkedMaps()[boardId] ?? null;
 }
 
-/** Every board that has a linked map (not one in Linkkit's trash): board
-    id -> map id. Read from Linkkit's own records only, never written. */
+/** Every board that has a linked map (not one in LinkKit's trash): board
+    id -> map id. Read from LinkKit's own records only, never written. */
 export function linkedMaps(): Record<string, string> {
   const links: Record<string, string> = Object.create(null);
   for (const { id } of peekMapList()) {
@@ -301,7 +301,7 @@ export function linkedMaps(): Record<string, string> {
   return links;
 }
 
-/** Whether an Escape pressed while the map is edited is Linkkit's (typing
+/** Whether an Escape pressed while the map is edited is LinkKit's (typing
     ends, a selection or a drag is let go, a menu, panel or question
     closes), rather than the whiteboard's (editing ends). */
 /**

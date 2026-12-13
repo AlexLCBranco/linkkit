@@ -3,7 +3,7 @@ import { create } from "zustand";
 /**
  * Page preferences that belong to no map: for now, whether the tips under
  * the header are open. Kept for the browser under one key, never with a
- * map (not in a backup, an export or a Boardkit link), and never written
+ * map (not in a backup, an export or a BoardKit link), and never written
  * on its own: only when the user changes one.
  *
  *   linkkit:ui-prefs   `{ "tips": "open" | "closed" }`; no `tips` (or no

@@ -43,7 +43,7 @@ type Target =
  * group. On an arrow (its line or label): its label, and delete. On empty
  * paper: "Paste here", once something has been copied.
  *
- * One menu wraps the whole canvas rather than one per box (as in Treekit):
+ * One menu wraps the whole canvas rather than one per box (as in TreeKit):
  * on right-click it looks up which box is under the pointer, so there is a
  * single menu however big the map grows. Right-clicking empty paper with
  * nothing to paste opens nothing. While a name or label is being typed the
@@ -313,7 +313,7 @@ function GroupMenuItems() {
     <>
       <ContextMenuLabel>{count} boxes</ContextMenuLabel>
       <CopyItems ids={group} cut />
-      {/* Boardkit's per-list "Copy as image": only the picked boxes and the
+      {/* BoardKit's per-list "Copy as image": only the picked boxes and the
           arrows between them, at 4x, for pasting into Excalidraw. */}
       <ContextMenuItem
         onSelect={() => {

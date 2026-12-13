@@ -1,4 +1,4 @@
-/* Boardkit's notice banner (RecoveryNotice), so both apps warn the same
+/* BoardKit's notice banner (RecoveryNotice), so both apps warn the same
    way: a strip under the header with an orange edge. */
 .banner {
   display: flex;

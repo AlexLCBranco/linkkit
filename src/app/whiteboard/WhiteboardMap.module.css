@@ -1,5 +1,5 @@
 /* A map on the whiteboard: its own size (the part of the page its boxes
-   cover, MapCanvas in whiteboard mode), in Linkkit's look. */
+   cover, MapCanvas in whiteboard mode), in LinkKit's look. */
 .map {
   position: relative;
   width: max-content;

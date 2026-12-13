@@ -1,6 +1,6 @@
 /**
  * Design tokens: the single source of truth for every visual constant.
- * Copied from Treekit (which copied Boardkit) so the widgets look like
+ * Copied from TreeKit (which copied BoardKit) so the widgets look like
  * siblings; shared values keep their names.
  *
  * Rules:
@@ -78,13 +78,13 @@
   /* The fork / join bar on a Parallel step and where its branches meet. */
   --parallel-bar-width: 4px;
   /* How much a cut branch fades into the page (0-1): a veil over the box,
-     so its toolbar stays readable. Treekit's. */
+     so its toolbar stays readable. TreeKit's. */
   --cut-veil: 0.55;
   /* The dashes of an arrow into a cut box. */
   --cut-dash: 4 4;
   /* An arrow's label pill; longer labels end in "…". */
   --edge-label-max-width: 160px;
-  /* Treekit's label style (a map setting): its node width bounds, and the
+  /* TreeKit's label style (a map setting): its node width bounds, and the
      least width of an arrow label being typed, so an empty one is still
      a target. */
   --treekit-box-min-width: 120px;
@@ -104,7 +104,7 @@
      BRACKET_DECOR_GAP. */
   --match-width: 168px;
   --champion-width: 140px;
-  /* The ring round the selected box (as on a selected Treekit node). */
+  /* The ring round the selected box (as on a selected TreeKit node). */
   --select-ring-width: 2px;
   /* The ring round a box an arrow being dragged would connect to. */
   --target-ring-width: 3px;
@@ -133,10 +133,10 @@
   --hint-duration: 4.5s;
 
   /* ---- The page ---- */
-  /* Treekit's canvas dots: 1.5px across, every 24px. */
+  /* TreeKit's canvas dots: 1.5px across, every 24px. */
   --page-dot-gap: 24px;
   --page-dot-radius: 0.75px;
-  /* The zoom pill (Treekit's): its square − / + buttons, and the room the
+  /* The zoom pill (TreeKit's): its square − / + buttons, and the room the
      percentage takes so the pill keeps its width from 50% to 200%. */
   --zoom-button-size: 28px;
   --zoom-value-width: 52px;
@@ -152,7 +152,7 @@
   --link-prompt-width: 300px;
 
   /* ---- Customisation palette ----
-     Matches domain/types.ts's PALETTE_COLORS, and Treekit's. Constant
+     Matches domain/types.ts's PALETTE_COLORS, and TreeKit's. Constant
      across light and dark: these identify a box at a glance, so they must
      not shift. */
   --palette-slate: #667085;
@@ -167,7 +167,7 @@
   --ink-light: #ffffff;
   --ink-dark: #000000;
 
-  /* A box whose note met a different one (Linkkit's and Boardkit's): the
+  /* A box whose note met a different one (LinkKit's and BoardKit's): the
      note icon in this colour asks the user to pick. */
   --note-clash: var(--palette-orange);
   --note-clash-ink: var(--ink-light);

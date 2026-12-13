@@ -6,11 +6,11 @@ import { closeWhiteboardMap, openWhiteboardMap } from "./maps";
 /**
  * Undo and redo of map edits for the gauntlet whiteboard, which keeps one
  * undo for the whole page (its own order of which history acted: its
- * drawing's, a board's or a map's). Linkkit's history stays Linkkit's; this
+ * drawing's, a board's or a map's). LinkKit's history stays LinkKit's; this
  * only lets the whiteboard (1) hear of each new undoable map step, and
  * (2) undo or redo a given map's latest step, open or not. Each map's
  * history is kept while another is open (the store parks it, as when
- * switching maps in Linkkit).
+ * switching maps in LinkKit).
  */
 
 /** Set while this module itself undoes or redoes, so that is not a new step. */
@@ -20,7 +20,7 @@ type StepListener = (event: { readonly mapId: MapId; readonly kind: "step" | "un
 const listeners = new Set<StepListener>();
 
 /** Tells `listener` of every map history change not made through
-    `undoMap`/`redoMap`: a new step, or Linkkit undoing or redoing by
+    `undoMap`/`redoMap`: a new step, or LinkKit undoing or redoing by
     itself (its own undo button, say). Returns a stop function. */
 export function onMapHistory(listener: StepListener): () => void {
   listeners.add(listener);
@@ -62,7 +62,7 @@ function step(mapId: string, kind: "undo" | "redo"): boolean {
   return done;
 }
 
-/** Undoes `mapId`'s latest step; false when it had none (or Linkkit
+/** Undoes `mapId`'s latest step; false when it had none (or LinkKit
     refused it: changed elsewhere since, see domain/history.ts). */
 export const undoMap = (mapId: string): boolean => step(mapId, "undo");
 /** Redoes `mapId`'s latest undone step; false when there is none. */

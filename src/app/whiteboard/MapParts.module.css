@@ -17,7 +17,7 @@
   pointer-events: auto;
 }
 
-/* Boardkit's whiteboard banner, below it when both show. */
+/* BoardKit's whiteboard banner, below it when both show. */
 .banner {
   position: fixed;
   top: 64px;
@@ -39,7 +39,7 @@
   box-shadow: var(--shadow-lifted);
 }
 
-/* Boardkit's banner showing too: this one goes under it. */
+/* BoardKit's banner showing too: this one goes under it. */
 :global(body:has([data-save-failed])) .banner {
   top: 200px;
 }

@@ -27,7 +27,7 @@ import { wroteHere } from "./storedHere";
  *   linkkit:trash:maps the deleted maps (their own keys stay until erased)
  *
  * (`linkkit:align` and `linkkit:zoom` belong to `viewStore.ts`.) Every key starts with
- * "linkkit:" because the shared gauntlet site gives Linkkit and Boardkit
+ * "linkkit:" because the shared gauntlet site gives LinkKit and BoardKit
  * one localStorage between them.
  *
  * Every write is wrapped: storage can fail (quota, private browsing)
@@ -90,7 +90,7 @@ function writeRegistry(registry: Registry): void {
  *
  * A dropped entry means a map's content is gone -- most likely its save
  * failed (storage full) and the tab closed before it was retried. Opening
- * Linkkit passes `onMissing` to hear which ones, so it can say so instead of
+ * LinkKit passes `onMissing` to hear which ones, so it can say so instead of
  * the map just vanishing. (Other callers leave it out: deleting a map
  * removes its content before its list entry, which is not a loss.)
  */
@@ -115,7 +115,7 @@ export function peekMapList(): Registry {
 }
 
 /** The list as stored (reconciled as above), with each map under the name
-    Linkkit stored: what a write of the list starts from, so a linked map's
+    LinkKit stored: what a write of the list starts from, so a linked map's
     board name (`withBoardNames`) is never written just because it shows. */
 function storedRegistry(onMissing?: (missing: Registry) => void): Registry {
   try {
@@ -152,11 +152,11 @@ function storedRegistry(onMissing?: (missing: Registry) => void): Registry {
 }
 
 /**
- * A linked map is named after its board (`withStartName`), and Boardkit
- * renames a board in its own list only: Linkkit's stored copy (and its
+ * A linked map is named after its board (`withStartName`), and BoardKit
+ * renames a board in its own list only: LinkKit's stored copy (and its
  * list entry) keep the old name until the map's next edit, since opening
  * writes nothing (owner, 2026-10-19). So wherever a stored name shows, a
- * linked map's comes from Boardkit's list instead. Read only.
+ * linked map's comes from BoardKit's list instead. Read only.
  */
 function boardNameOf(id: MapId | string, stored: string): string {
   const raw = localStorage.getItem(MAP_KEY_PREFIX + id);
@@ -201,14 +201,14 @@ const synced = new Map<MapId, Synced>();
 interface Synced {
   readonly rev: number;
   readonly map: LinkMap | null;
-  /** Linked maps: the board's `rev` and name (in Boardkit's list) as this
+  /** Linked maps: the board's `rev` and name (in BoardKit's list) as this
       tab last read or wrote them. For a linked map `map` is the tree the
       board made then, so it compares like for like with the next one. */
   readonly board?: { readonly rev: number; readonly name: string | null };
 }
 
-/** Linked maps opened with boxes Linkkit has no place for yet (made in
-    Boardkit): the store tidies them in before showing the map. */
+/** Linked maps opened with boxes LinkKit has no place for yet (made in
+    BoardKit): the store tidies them in before showing the map. */
 const unplacedOnLoad = new Set<MapId>();
 
 /** Whether `loadMap` just opened map `id` with boxes to tidy in (asked
@@ -222,7 +222,7 @@ export function takeUnplaced(id: MapId): boolean {
 const deletedElsewhere = new Set<MapId>();
 
 /** A map with nothing in it but `like`'s settings: the merge's base when
-    this tab's last read was a repaired copy (Boardkit's empty board). */
+    this tab's last read was a repaired copy (BoardKit's empty board). */
 const emptyLike = (like: LinkMap): LinkMap => ({ ...like, nodes: {}, links: {}, order: {}, collapsed: [], trash: [] });
 
 /** A stored record as parsed JSON, or `null` when there is none or it
@@ -257,10 +257,10 @@ function caughtUp(id: MapId, mine: LinkMap, stored: unknown): LinkMap {
 
 /*
  * Linked trees (shared store, bridge step 3). The shared parts live in
- * Boardkit's board record (`persistBoard.ts`), Linkkit's own parts (and a
+ * BoardKit's board record (`persistBoard.ts`), LinkKit's own parts (and a
  * copy of the shared ones) in `linkkit:map:<id>`. Two records, two `rev`s,
  * one merge: the tree the board makes now, over the stored copy, is
- * "theirs", whoever changed either record (a Boardkit tab, another Linkkit
+ * "theirs", whoever changed either record (a BoardKit tab, another LinkKit
  * tab), and `mergeMaps` re-applies this tab's changes on top.
  */
 
@@ -278,12 +278,12 @@ type LinkedStored =
       readonly record: BoardRecord;
       readonly name: string | null;
     }
-  /** The board was deleted in Boardkit. */
+  /** The board was deleted in BoardKit. */
   | { readonly kind: "gone" }
   /** Another tab unlinked the map: its stored record is an ordinary map
       now (as parsed JSON, for `caughtUp`). */
   | { readonly kind: "unlinked"; readonly stored: unknown }
-  /** The board can't be written (a newer Boardkit's, or damaged). */
+  /** The board can't be written (a newer BoardKit's, or damaged). */
   | { readonly kind: "held"; readonly reason: HoldReason };
 
 function storedLinked(mine: LinkMap & { readonly linkedBoard: string }): LinkedStored {
@@ -305,7 +305,7 @@ const isLinked = (map: LinkMap): map is LinkMap & { readonly linkedBoard: string
  * `caughtUp` for a linked map: when either record changed since this tab
  * last read or wrote them, the tree they make now with this tab's changes
  * re-applied. A deleted board leaves `mine` as an ordinary tree (the user
- * is told); a board Linkkit can't write holds the map read-only.
+ * is told); a board LinkKit can't write holds the map read-only.
  */
 function caughtUpLinked(id: MapId, mine: LinkMap, now: LinkedStored): LinkMap {
   if (now.kind === "gone") {
@@ -334,11 +334,11 @@ function caughtUpLinked(id: MapId, mine: LinkMap, now: LinkedStored): LinkMap {
 
 /**
  * Saves a linked map: the shared part first (the board record, then its
- * name in Boardkit's list), Linkkit's part second, each only when it
- * changed. If the shared write fails, Linkkit's part isn't written either:
+ * name in BoardKit's list), LinkKit's part second, each only when it
+ * changed. If the shared write fails, LinkKit's part isn't written either:
  * the change waits in memory, behind the usual banner, and its retry goes
- * through the same `rev` check. If Linkkit's part fails after the shared
- * one stored, Boardkit is already right; a box new to the board just has
+ * through the same `rev` check. If LinkKit's part fails after the shared
+ * one stored, BoardKit is already right; a box new to the board just has
  * no place stored, and is tidied in on the next open.
  *
  * Returns what was stored (or kept to retry): the tree the board now
@@ -356,9 +356,9 @@ function saveLinked(map: LinkMap & { readonly linkedBoard: string }): LinkMap {
     if (now.kind === "tree") {
       const result = treeToBoard(now.record.board, written, Date.now());
       if (!result.ok) {
-        // An edit merged with another app's (a list over Boardkit's limit):
+        // An edit merged with another app's (a list over BoardKit's limit):
         // the board as stored stays.
-        useSyncNotice.getState().say(`${problemText(written, result.problems[0])} The version in Boardkit was kept.`);
+        useSyncNotice.getState().say(`${problemText(written, result.problems[0])} The version in BoardKit was kept.`);
         written = now.map;
       } else {
         let record = now.record;
@@ -385,7 +385,7 @@ function saveLinked(map: LinkMap & { readonly linkedBoard: string }): LinkMap {
     // See the module comment: failing to save is not fatal.
   }
   const ok = failing === null;
-  // A shared write that stored clears its banner even if Linkkit's failed.
+  // A shared write that stored clears its banner even if LinkKit's failed.
   useSaveHealth.getState().report(sharedKey, failing !== sharedKey, () => saveMap(unsaved.get(map.id) ?? written));
   useSaveHealth.getState().report(key, failing !== key, () => saveMap(unsaved.get(map.id) ?? written));
   if (!ok) unsaved.set(map.id, written);
@@ -394,7 +394,7 @@ function saveLinked(map: LinkMap & { readonly linkedBoard: string }): LinkMap {
 }
 
 /**
- * "Link to Boardkit": stores the new board (`createBoard`) and then the map
+ * "Link to BoardKit": stores the new board (`createBoard`) and then the map
  * in its linked form, in place of the ordinary record. The old record stays
  * as it is until the linked one is stored over it, and if that write fails
  * the board is taken back, so a failed link leaves everything as it was.
@@ -416,7 +416,7 @@ export function linkStoredMap(linked: LinkMap & { readonly linkedBoard: string }
     try {
       removeBoard(linked.linkedBoard);
     } catch {
-      // Left in Boardkit as an ordinary board: nothing is lost.
+      // Left in BoardKit as an ordinary board: nothing is lost.
     }
     return false;
   }
@@ -459,7 +459,7 @@ export function saveMap(toSave: LinkMap): void {
       if (!unsaved.has(map.id)) writeRegistry(upsertMap(storedRegistry(), { id: map.id, name: written.name }));
       return;
     }
-    // Its board was deleted in Boardkit: an ordinary tree from now on.
+    // Its board was deleted in BoardKit: an ordinary tree from now on.
     map = written;
   }
   const key = MAP_KEY_PREFIX + map.id;
@@ -601,10 +601,10 @@ export function saveMapTrash(trash: MapTrash): void {
 /**
  * Which board each stored map is linked to, by board id: the map's name,
  * and whether it is in the trash (restoring it brings its link back, so
- * that board is taken too). Read from Linkkit's own records only.
+ * that board is taken too). Read from LinkKit's own records only.
  */
 export function boardLinks(): Record<string, LinkedTo> {
-  // No prototype: a board id is any string Boardkit made.
+  // No prototype: a board id is any string BoardKit made.
   const links: Record<string, LinkedTo> = Object.create(null);
   try {
     const trashed = new Set<string>(loadMapTrash().map((m) => m.id));
@@ -620,7 +620,7 @@ export function boardLinks(): Record<string, LinkedTo> {
       const { linkedBoard, name } = map as { linkedBoard?: unknown; name?: unknown };
       if (typeof linkedBoard !== "string") continue;
       const stored = typeof name === "string" ? name : "";
-      // The board's name now (it may have been renamed in Boardkit).
+      // The board's name now (it may have been renamed in BoardKit).
       const entry = { name: loadBoardName(linkedBoard)?.trim() || stored, trashed: trashed.has(id) };
       // A live map wins over one in the trash, for the reason shown.
       if (!links[linkedBoard] || links[linkedBoard].trashed) links[linkedBoard] = entry;
@@ -647,7 +647,7 @@ export function saveActiveMapId(id: MapId): void {
 
 /**
  * The example map a first-ever visit opened, remembered until it is first
- * changed. While it is the only map, Linkkit counts as empty: "Restore all
+ * changed. While it is the only map, LinkKit counts as empty: "Restore all
  * maps from a file" is offered, and restoring takes the untouched example
  * away (nothing of the user's is lost).
  */
@@ -675,7 +675,7 @@ export function saveStarterId(id: MapId | null): void {
 /** A stored map as `peekMap` reads it. */
 export type PeekedMap =
   | { readonly status: "missing" | "unreadable" | "trashed" }
-  /** `unplaced`: a linked tree with boxes made in Boardkit since, still to
+  /** `unplaced`: a linked tree with boxes made in BoardKit since, still to
       be placed (opened, it tidies them in first). */
   | { readonly status: "ok"; readonly map: LinkMap; readonly unplaced: boolean };
 
@@ -771,8 +771,8 @@ export function loadMap(id: MapId, fallbackPage: Size): LinkMap | null {
       : `The original could NOT be kept aside (storage is full or blocked); it is still under "${MAP_KEY_PREFIX}${id}" until this map is next saved.`;
     console.warn(
       read.status === "repaired"
-        ? `Linkkit: a saved map was damaged and has been repaired (${read.fixes} fixes). ${where}`
-        : `Linkkit: a saved map could not be read. ${where}`,
+        ? `LinkKit: a saved map was damaged and has been repaired (${read.fixes} fixes). ${where}`
+        : `LinkKit: a saved map could not be read. ${where}`,
     );
     return read.status === "repaired" ? opened(read.map) : null;
   } catch {
@@ -811,13 +811,13 @@ function opened(read: LinkMap): LinkMap {
 }
 
 /**
- * A linked map as it opens, from Linkkit's stored `copy`: the tree its
- * board makes. Boxes made in Boardkit since are tidied in before it shows
- * (`takeUnplaced`); otherwise it shows what Boardkit holds now (a card
+ * A linked map as it opens, from LinkKit's stored `copy`: the tree its
+ * board makes. Boxes made in BoardKit since are tidied in before it shows
+ * (`takeUnplaced`); otherwise it shows what BoardKit holds now (a card
  * renamed there, say), but opening writes nothing (owner, 2026-10-19): the
  * stored copy catches up with the next save of an edit (`saveLinked`
  * compares with it). A deleted board leaves the copy as an ordinary tree,
- * stored as one; a board Linkkit can't write opens the copy read-only.
+ * stored as one; a board LinkKit can't write opens the copy read-only.
  */
 function openLinked(copy: LinkMap & { readonly linkedBoard: string }): LinkMap {
   const now = storedLinked(copy);

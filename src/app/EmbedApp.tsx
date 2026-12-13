@@ -59,8 +59,8 @@ function EmbedGone({ status }: { status: "missing" | "deleted" }) {
       <p className={styles.embedGoneTitle}>{status === "deleted" ? "This map was deleted" : "This map isn't here"}</p>
       <p>
         {status === "deleted"
-          ? "It was deleted in another tab or frame. If it's in Linkkit's Recently deleted, restore it there and reload."
-          : "No Linkkit map in this browser has this frame's link. It may have been deleted for good, or made in another browser."}
+          ? "It was deleted in another tab or frame. If it's in LinkKit's Recently deleted, restore it there and reload."
+          : "No LinkKit map in this browser has this frame's link. It may have been deleted for good, or made in another browser."}
       </p>
     </div>
   );

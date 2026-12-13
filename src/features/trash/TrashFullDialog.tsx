@@ -17,7 +17,7 @@ import { ago, boxes, described } from "./ago";
 
 const cards = (n: number) => `${n} card${n === 1 ? "" : "s"}`;
 
-/** Boardkit's words for what its full trash would erase (its
+/** BoardKit's words for what its full trash would erase (its
     `describeErased`), plus how many more when one delete erases several. */
 function boardErased(erased: readonly BoardErased[]): string {
   const [oldest] = erased;
@@ -34,10 +34,10 @@ function wording(warning: TrashWarning): { holds: string; what: string; action: 
   if (warning.kind === "board") {
     const verb = { delete: "Delete", undo: "Undo", redo: "Redo" }[warning.action];
     return {
-      holds: `Boardkit's trash holds ${BOARD_TRASH_LIMIT} cards and ${BOARD_LIST_TRASH_LIMIT} lists per board.`,
+      holds: `BoardKit's trash holds ${BOARD_TRASH_LIMIT} cards and ${BOARD_LIST_TRASH_LIMIT} lists per board.`,
       what: `${verb === "Delete" ? "Deleting" : `${verb}ing`} this will permanently erase ${boardErased(warning.erased)}.`,
       action: `${verb} and erase the oldest`,
-      place: "Boardkit's trash",
+      place: "BoardKit's trash",
     };
   }
   const { erased } = warning;
@@ -55,9 +55,9 @@ function wording(warning: TrashWarning): { holds: string; what: string; action: 
 
 /**
  * Asks before a delete would push the oldest thing out of a full trash
- * (Boardkit's `TrashFullDialog`). Opened by the store's `trashWarning`,
+ * (BoardKit's `TrashFullDialog`). Opened by the store's `trashWarning`,
  * whichever way the delete was asked for. In a linked map the trash is the
- * board's, in Boardkit, and an undo or redo can fill it too.
+ * board's, in BoardKit, and an undo or redo can fill it too.
  */
 export function TrashFullDialog() {
   const pending = useMapStore((s) => s.trashWarning);

@@ -57,15 +57,15 @@ function saveNumber(key: string, record: Readonly<Record<string, number>>, id: s
 }
 
 /**
- * View preferences, as in Treekit: where the whole map sits on the screen,
+ * View preferences, as in TreeKit: where the whole map sits on the screen,
  * and how big it is drawn. Not part of any map, so not saved with one (nor
- * in an export, nor in a Boardkit link); remembered for the browser
+ * in an export, nor in a BoardKit link); remembered for the browser
  * instead. Choosing a spot moves the map's boxes there (an undoable change
  * the canvas makes, since only it knows the boxes' sizes), and Tidy up
  * places the map there too. `applied` counts presses, so pressing the
  * spot already chosen moves the map back to it after a drag.
  *
- * Zoom is per map (unlike Treekit's, which is one for the visit): each map
+ * Zoom is per map (unlike TreeKit's, which is one for the visit): each map
  * opens at the zoom it was left at, even after a reload. It never moves a
  * box; it only scales the drawing.
  *

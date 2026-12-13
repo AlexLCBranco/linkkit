@@ -46,7 +46,7 @@ import { useNow } from "./useNow";
 /**
  * The open map's name (click to rename) plus a menu to switch to another
  * saved map, start a new one (blank or from a template), duplicate or
- * delete this one. Copied from Treekit's `TreeSwitcher`.
+ * delete this one. Copied from TreeKit's `TreeSwitcher`.
  *
  * The menu is the map list, then three submenus: "+ New ▸" (every kind),
  * "This map ▸" and "Backup ▸" (the owner's pick, 2026-10-17, when the
@@ -67,14 +67,14 @@ import { useNow } from "./useNow";
  * players (4 to 256) and makes a tournament bracket (kind "bracket"), its
  * first slot open for typing.
  *
- * "Export all maps" downloads every map as one file; on an empty Linkkit
+ * "Export all maps" downloads every map as one file; on an empty LinkKit
  * (only the untouched starter example) "Restore all maps from a file"
  * reads one back. That is how maps move to a new address (each address
  * has its own localStorage).
  *
- * "Link to Boardkit…" (trees, where Boardkit's data is) and "Unlink from
- * Boardkit…" (linked trees) open their questions in `BoardLink.tsx`, as
- * does "+ Map from a Boardkit board…" (where Boardkit's data is) its list.
+ * "Link to BoardKit…" (trees, where BoardKit's data is) and "Unlink from
+ * BoardKit…" (linked trees) open their questions in `BoardLink.tsx`, as
+ * does "+ Map from a BoardKit board…" (where BoardKit's data is) its list.
  *
  * "Delete this map" moves it to the trash (see TrashPanel), so it doesn't
  * ask first.
@@ -98,7 +98,7 @@ export function MapSwitcher() {
   const isTree = useMapStore((s) => s.map.kind === "tree");
   const isBracket = useMapStore((s) => s.map.kind === "bracket");
   const linked = useMapStore((s) => !!s.map.linkedBoard);
-  // Asked as the menu opens: Boardkit may have been opened since.
+  // Asked as the menu opens: BoardKit may have been opened since.
   const [boardkitHere, setBoardkitHere] = useState(false);
   const [linking, setLinking] = useState<LinkPreview | null>(null);
   const [unlinking, setUnlinking] = useState(false);
@@ -312,7 +312,7 @@ export function MapSwitcher() {
               </DropdownMenuItem>
               {boardkitHere && (
                 <DropdownMenuItem onSelect={() => setBoardChoices(boardChoices())}>
-                  From a Boardkit board…
+                  From a BoardKit board…
                   <KindHelp text={NEW_MAP_HELP.boardkit} />
                 </DropdownMenuItem>
               )}
@@ -330,10 +330,10 @@ export function MapSwitcher() {
               )}
               {isTree && !linked && boardkitHere && (
                 <DropdownMenuItem onSelect={() => setLinking(linkPreview(useMapStore.getState().map))}>
-                  Link to Boardkit…
+                  Link to BoardKit…
                 </DropdownMenuItem>
               )}
-              {linked && <DropdownMenuItem onSelect={() => setUnlinking(true)}>Unlink from Boardkit…</DropdownMenuItem>}
+              {linked && <DropdownMenuItem onSelect={() => setUnlinking(true)}>Unlink from BoardKit…</DropdownMenuItem>}
               <DropdownMenuSeparator />
               {/* No question asked: the map goes to the trash, to restore from there. */}
               <DropdownMenuItem disabled={maps.length <= 1} onSelect={() => deleteMap(mapId)}>

@@ -35,7 +35,7 @@ const EDGE_SIDES = ["top", "right", "bottom", "left"] as const;
 const keepToButton = (e: PointerEvent | MouseEvent) => e.stopPropagation();
 
 /**
- * One box: its name, in Treekit's node style. A box grows with its name up
+ * One box: its name, in TreeKit's node style. A box grows with its name up
  * to `--box-max-width`, then wraps. While a box is selected, every box
  * shows whether the selected one needs it, breaks without it, or neither.
  *
@@ -43,10 +43,10 @@ const keepToButton = (e: PointerEvent | MouseEvent) => e.stopPropagation();
  * starts on the band round its border (about 10 px, crosshair cursor)
  * draws an arrow instead, from any side. On hover (or
  * while selected) it shows a dot on its right edge to drag an arrow from,
- * and a toolbar above it to rename, colour or delete it (Treekit's hover
+ * and a toolbar above it to rename, colour or delete it (TreeKit's hover
  * toolbar; the prototype had a corner ×). Right-click opens the same
  * choices (BoxContextMenu). In a tree the toolbar also has "+" (add a
- * next step; not on a card in a tree linked to Boardkit), and the start
+ * next step; not on a card in a tree linked to BoardKit), and the start
  * has no bin (it can't be deleted). In a map without tree rules "+" adds a
  * box with an arrow from this one, beside it, its name open.
  *
@@ -123,7 +123,7 @@ export const BoxView = memo(function BoxView({ id }: NodeProps<BoxFlowNode>) {
   const isParallelJoin = useMapStore((s) => selectIsParallelJoin(s, nodeId));
   const joinHere = useMapStore((s) => s.joinHere);
   const isLinked = useMapStore((s) => !!s.map.linkedBoard);
-  // A tree's start box: Treekit's label style shows it as the heading.
+  // A tree's start box: TreeKit's label style shows it as the heading.
   const isStart = useMapStore((s) => s.map.kind === "tree" && arrowsInto(s.map, nodeId) === 0);
   const addable = useMapStore((s) => canAddNextStep(s.map, nodeId));
   // Steps: a Yes / No's dot could neither join (it splits) nor add a step.
@@ -194,7 +194,7 @@ export const BoxView = memo(function BoxView({ id }: NodeProps<BoxFlowNode>) {
         // Esc on a box just added takes it back; left blank otherwise, it stays.
         onDone={(committed) => stopEditing(!committed)}
         // Shift+Enter: a name over several lines (a linked map's are
-        // Boardkit titles, one line).
+        // BoardKit titles, one line).
         multiline={!isLinked}
         placeholder={isEditing ? "Type a name" : "Untitled"}
         ariaLabel="Box name"
@@ -212,7 +212,7 @@ export const BoxView = memo(function BoxView({ id }: NodeProps<BoxFlowNode>) {
 
       {/* Notes: a small icon on the top-right corner says there are some;
           hovering shows their first lines. Both float, so notes never
-          resize the box (Treekit's). */}
+          resize the box (TreeKit's). */}
       {clash ? (
         <span
           className={`${styles.badge} ${styles.notesIcon}`}
@@ -370,7 +370,7 @@ export const BoxView = memo(function BoxView({ id }: NodeProps<BoxFlowNode>) {
 });
 
 /** The status marker on the box's top-left corner: neutral, so it never
-    competes with a colour tint (Treekit's). */
+    competes with a colour tint (TreeKit's). */
 function StatusBadge({ status }: { readonly status: NodeStatus }) {
   const { label, icon: Icon } = STATUS_META[status];
   return (

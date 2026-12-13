@@ -54,7 +54,7 @@ describe("canPaste", () => {
   });
 });
 
-describe("linked trees (a tree shared with a Boardkit board)", () => {
+describe("linked trees (a tree shared with a BoardKit board)", () => {
   // s = start (the board), l1 / l2 = lists, c = a card in l1.
   const tree = buildTree("s", ["l1", "l2", "c"], [
     ["s", "l1"],
@@ -77,7 +77,7 @@ describe("linked trees (a tree shared with a Boardkit board)", () => {
     expect(canAddNextStep(linked, s)).toBe(true);
     expect(canAddNextStep(linked, l1)).toBe(true);
     expect(canAddNextStep(linked, c)).toBe(false);
-    expect(nextStepRefusal(linked, c)).toBe("“c” is a card, and cards can't have children in Boardkit.");
+    expect(nextStepRefusal(linked, c)).toBe("“c” is a card, and cards can't have children in BoardKit.");
     expect(nextStepRefusal(linked, l1)).toBeNull();
   });
 

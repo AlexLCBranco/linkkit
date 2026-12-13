@@ -97,7 +97,7 @@ describe("a tree box let go on bare paper", () => {
 describe("the first reflow of an existing tree into the new layout", () => {
   it("is one undo step", async () => {
     const { s } = await tree();
-    // Boxes where an older Linkkit left them.
+    // Boxes where an older LinkKit left them.
     const old = new Map<NodeId, Point>(Object.keys(s().map.nodes).map((id, i) => [id as NodeId, { x: 40 + i * 300, y: 500 - i * 90 }]));
     s().moveBoxes(old, "drag:old");
     const before = s().map.nodes;

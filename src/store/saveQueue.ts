@@ -2,7 +2,7 @@ import type { LinkMap } from "../domain/types";
 import { saveMap } from "./persistMap";
 
 /**
- * The pending auto-save, if any (as in Treekit). Its own module so both the
+ * The pending auto-save, if any (as in TreeKit). Its own module so both the
  * auto-saver (which schedules) and the store can reach it without importing
  * each other. The store must flush before switching maps: a pending save
  * reads the store when it runs, so after a switch it would read the *new*

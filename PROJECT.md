@@ -1,6 +1,6 @@
-# Linkkit — project summary
+# LinkKit — project summary
 
-_Last updated: 2026-11-24, v0.0.119 (end-to-end tests run locally only; `npm run e2e:live` for the live site)_
+_Last updated: 2026-12-13, v0.0.120 (the app writes its name "LinkKit", and BoardKit and TreeKit, with a capital K)_
 
 ## What it is
 
@@ -43,6 +43,12 @@ browser folder standing in for the folder picker); it makes and removes its own
 "ZZ bridge test" map and board and checks every other record is untouched.
 
 ## What works now
+
+**The name is written "LinkKit" (v0.0.120, LK-2).** The tab title and every
+text the app shows say LinkKit, BoardKit and TreeKit: the K of kit is a
+capital (owner, 2026-12-10/11: a standard for all his apps). Addresses,
+storage keys (`linkkit:…`), file and package names stay lower case.
+`src/appName.test.ts` and `e2e/appname.e2e.ts` guard it.
 
 **Hovering a map on the gauntlet whiteboard (v0.0.118, its speed session
 Part 5).** A map shown there and not being edited ignores the pointer (the

@@ -237,7 +237,7 @@ describe("a new tree map", () => {
     expect(Object.keys(useMapStore.getState().map.nodes)).toHaveLength(2);
   });
 
-  it("is drawn as Treekit draws trees: elbow lines and Treekit's text", async () => {
+  it("is drawn as TreeKit draws trees: elbow lines and TreeKit's text", async () => {
     const { useMapStore } = await freshTree();
     expect(useMapStore.getState().map).toMatchObject({ arrowStyle: "elbow", labelStyle: "treekit" });
   });

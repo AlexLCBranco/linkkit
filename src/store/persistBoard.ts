@@ -2,20 +2,20 @@ import { readBoardRecord, type BoardRecord, type BoardRecordRead } from "../doma
 import { wroteHere } from "./storedHere";
 
 /**
- * The only module that touches Boardkit's keys (shared store, bridge step
+ * The only module that touches BoardKit's keys (shared store, bridge step
  * 3). On the shared gauntlet site both apps have one localStorage:
  *
  *   boardkit:board:<id>  one board's record (`domain/boardRecord.ts`)
- *   boardkit:registry    Boardkit's board list: `{ version: 1, boards:
+ *   boardkit:registry    BoardKit's board list: `{ version: 1, boards:
  *                        [{ id, name }], activeBoardId }`. A board's name
  *                        lives only here
  *
- * Linkkit reads both and writes only what a linked tree shares: a board's
+ * LinkKit reads both and writes only what a linked tree shares: a board's
  * record (through `nextRecord`, so its `rev` goes up) and a board's name in
  * the list. Every other field of either is written back exactly as read.
- * Three more writes, each asked for by the user: "Link to Boardkit" adds a
+ * Three more writes, each asked for by the user: "Link to BoardKit" adds a
  * new board (`createBoard`, taken back by `removeBoard` if the link fails),
- * and "Open in Boardkit" says which board Boardkit opens next
+ * and "Open in BoardKit" says which board BoardKit opens next
  * (`openBoardNext`).
  * Failures throw: the caller (`persistMap.ts`) decides what a failed save
  * means.
@@ -30,10 +30,10 @@ export function boardIdOfKey(key: string): string | null {
   return key.startsWith(BOARD_KEY_PREFIX) ? key.slice(BOARD_KEY_PREFIX.length) : null;
 }
 
-/** Whether a storage key is Boardkit's board list. */
+/** Whether a storage key is BoardKit's board list. */
 export const isBoardListKey = (key: string): boolean => key === BOARD_LIST_KEY;
 
-/** A stored board: `missing` when there is none (deleted in Boardkit). */
+/** A stored board: `missing` when there is none (deleted in BoardKit). */
 export type StoredBoard = BoardRecordRead | { readonly status: "missing" };
 
 export function loadBoard(boardId: string): StoredBoard {
@@ -55,7 +55,7 @@ export function writeBoard(boardId: string, record: BoardRecord): void {
 type Raw = Record<string, unknown>;
 const isRecord = (value: unknown): value is Raw => typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Boardkit's list, as stored, when it reads as one. */
+/** BoardKit's list, as stored, when it reads as one. */
 function storedList(): (Raw & { boards: Raw[] }) | null {
   const raw = localStorage.getItem(BOARD_LIST_KEY);
   if (raw === null) return null;
@@ -69,7 +69,7 @@ function storedList(): (Raw & { boards: Raw[] }) | null {
   }
 }
 
-/** A board's name in Boardkit's list, or `null` when the list doesn't
+/** A board's name in BoardKit's list, or `null` when the list doesn't
     have it. */
 export function loadBoardName(boardId: string): string | null {
   const entry = storedList()?.boards.find((b) => b.id === boardId);
@@ -77,8 +77,8 @@ export function loadBoardName(boardId: string): string | null {
 }
 
 /**
- * Renames a board in Boardkit's list: read, change that one name, write
- * back, so whatever else the list holds stays (Boardkit's tabs merge it in
+ * Renames a board in BoardKit's list: read, change that one name, write
+ * back, so whatever else the list holds stays (BoardKit's tabs merge it in
  * through the `storage` event). Nothing is written when the list doesn't
  * read, or doesn't have the board. Throws when storage refuses it.
  */
@@ -92,12 +92,12 @@ export function writeBoardName(boardId: string, name: string): void {
   wroteHere(BOARD_LIST_KEY);
 }
 
-/** Whether Boardkit's data is here (its board list reads): only then can a
-    tree be linked ("Link to Boardkit" is offered). */
+/** Whether BoardKit's data is here (its board list reads): only then can a
+    tree be linked ("Link to BoardKit" is offered). */
 export const hasBoardList = (): boolean => storedList() !== null;
 
-/** Boardkit's boards, in its list's order, each with its record as read
-    ("Map from a Boardkit board…"). Empty when the list doesn't read. */
+/** BoardKit's boards, in its list's order, each with its record as read
+    ("Map from a BoardKit board…"). Empty when the list doesn't read. */
 export function listBoards(): { readonly id: string; readonly name: string; readonly read: StoredBoard }[] {
   const list = storedList();
   if (!list) return [];
@@ -110,15 +110,15 @@ export function boardExists(boardId: string): boolean {
 }
 
 /**
- * A new board, as "Link to Boardkit" makes one: its record (version 2, `rev`
- * 1) and its entry at the end of Boardkit's list. Which board Boardkit has
- * open stays as it is; an open Boardkit tab takes the new board in through
+ * A new board, as "Link to BoardKit" makes one: its record (version 2, `rev`
+ * 1) and its entry at the end of BoardKit's list. Which board BoardKit has
+ * open stays as it is; an open BoardKit tab takes the new board in through
  * the `storage` event. All or nothing: if either write fails, what was
  * written is taken back, and it throws.
  */
 export function createBoard(boardId: string, name: string, record: BoardRecord): void {
   const list = storedList();
-  if (!list) throw new Error("Boardkit's board list doesn't read");
+  if (!list) throw new Error("BoardKit's board list doesn't read");
   try {
     writeBoard(boardId, record);
     localStorage.setItem(BOARD_LIST_KEY, JSON.stringify({ ...list, boards: [...list.boards, { id: boardId, name }] }));
@@ -130,7 +130,7 @@ export function createBoard(boardId: string, name: string, record: BoardRecord):
 }
 
 /**
- * Takes back a board `createBoard` made: off Boardkit's list (when it is
+ * Takes back a board `createBoard` made: off BoardKit's list (when it is
  * there), its record removed. Only for a link that failed halfway, before
  * anyone could have used the board.
  */
@@ -149,10 +149,10 @@ export function removeBoard(boardId: string): void {
 }
 
 /**
- * Makes `boardId` the board Boardkit opens next ("Open in Boardkit"): its
- * `activeBoardId`, which only says which board a Boardkit tab shows when it
+ * Makes `boardId` the board BoardKit opens next ("Open in BoardKit"): its
+ * `activeBoardId`, which only says which board a BoardKit tab shows when it
  * starts. Nothing happens when the list doesn't read or lacks the board.
- * Never throws: at worst Boardkit opens on another board.
+ * Never throws: at worst BoardKit opens on another board.
  */
 export function openBoardNext(boardId: string): void {
   try {
@@ -161,6 +161,6 @@ export function openBoardNext(boardId: string): void {
     localStorage.setItem(BOARD_LIST_KEY, JSON.stringify({ ...list, activeBoardId: boardId }));
     wroteHere(BOARD_LIST_KEY);
   } catch {
-    // Not fatal: Boardkit just opens the board it had open.
+    // Not fatal: BoardKit just opens the board it had open.
   }
 }

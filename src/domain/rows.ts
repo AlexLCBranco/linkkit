@@ -3,7 +3,7 @@ import type { Link, LinkId, NodeId, Size } from "./types";
 /**
  * The rows of a top-down tidy (a tree's and a Steps map's): how deep each
  * row is (its tallest box), and where it starts. The gap above a row is
- * `rowGap` plus the deepest label on the arrows into it (Treekit's "label
+ * `rowGap` plus the deepest label on the arrows into it (TreeKit's "label
  * band"), so a tall label widens only its own gap. Each box is centred in
  * its row's depth (`rowMiddle`).
  */

@@ -6,7 +6,7 @@
  * scheme of its own (`javascript:`, `data:`, `file:`, `mailto:` ...) is
  * refused with a short reason, never opened. An address typed without a
  * scheme ("example.com/page") gets `https://` in front. The same rule runs
- * in the gauntlet whiteboard and in Boardkit (copied from its
+ * in the gauntlet whiteboard and in BoardKit (copied from its
  * `domain/url.ts`), so a link behaves the same on every object.
  */
 

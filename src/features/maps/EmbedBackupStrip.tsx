@@ -15,7 +15,7 @@ export function EmbedBackupStrip() {
     <div className={styles.banner} role="status" data-testid="embed-backup">
       <div className={styles.text}>
         <p className={styles.body}>
-          {paused ? "Linkkit's automatic backups are paused until you allow the folder again." : "Linkkit can't write to its backup folder."}
+          {paused ? "LinkKit's automatic backups are paused until you allow the folder again." : "LinkKit can't write to its backup folder."}
         </p>
       </div>
       <div className={styles.actions}>

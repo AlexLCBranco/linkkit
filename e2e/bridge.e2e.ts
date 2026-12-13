@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
- * BRIDGE-CHECKLIST.md steps 1-8, automated: Linkkit and Boardkit side by
+ * BRIDGE-CHECKLIST.md steps 1-8, automated: LinkKit and BoardKit side by
  * side on the shared site, in one browser context (one localStorage, like
  * two windows of the same browser). Step 0 (safety copies) has nothing to
  * protect in a fresh profile.
@@ -49,7 +49,7 @@ test.afterAll(() => {
   console.log(`\nBridge checklist, automated:\n${lines.join("\n")}\n`);
 });
 
-// ---------------------------------------------------------------- Linkkit
+// ---------------------------------------------------------------- LinkKit
 
 const box = (lk: Page, id: string) => lk.locator(`[data-box-id="${id}"]`);
 
@@ -118,14 +118,14 @@ async function mapMenu(lk: Page, ...path: string[]) {
   }
 }
 
-// --------------------------------------------------------------- Boardkit
+// --------------------------------------------------------------- BoardKit
 
 const card = (bk: Page, id: string) => bk.locator(`[data-card-id="${id}"]`);
 const list = (bk: Page, id: string) => bk.locator(`section[data-list-id="${id}"]`);
 const cardTitle = (bk: Page, id: string) => card(bk, id).getByRole("button", { name: "Card title", exact: true });
 const listTitle = (bk: Page, id: string) => list(bk, id).getByRole("button", { name: "List title", exact: true });
 
-/** The board as Boardkit draws it: each list's title and its cards' titles. */
+/** The board as BoardKit draws it: each list's title and its cards' titles. */
 const boardShown = (bk: Page) =>
   bk.evaluate(() =>
     [...document.querySelectorAll("section[data-list-id]")].map((section) => ({
@@ -146,7 +146,7 @@ async function retitle(bk: Page, title: Locator, name: string) {
   await expect(field).toHaveCount(0);
 }
 
-/** A mouse drag in small steps, so dnd-kit (4px to start) and Linkkit's own
+/** A mouse drag in small steps, so dnd-kit (4px to start) and LinkKit's own
     gestures both see a real drag. */
 async function drag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
   await page.mouse.move(from.x, from.y);
@@ -165,7 +165,7 @@ async function centre(locator: Locator) {
 // ----------------------------------------------------------------- backup
 
 /** Stands in for the folder picker: `showDirectoryPicker({ id })` returns
-    the OPFS folder `e2e-<id>`, so Linkkit ("linkkit-backup") and Boardkit
+    the OPFS folder `e2e-<id>`, so LinkKit ("linkkit-backup") and BoardKit
     ("boardkit-backup") each get their own. */
 function fakeFolderPicker() {
   (window as unknown as { showDirectoryPicker: unknown }).showDirectoryPicker = async ({ id }: { id: string }) =>
@@ -215,7 +215,7 @@ async function menuText(page: Page, button: RegExp | string, submenu?: string) {
   // closing.
   await page.bringToFront();
   await page.getByRole("button", { name: button }).click();
-  // Linkkit keeps its backup lines in the "Backup" submenu: both menus are read.
+  // LinkKit keeps its backup lines in the "Backup" submenu: both menus are read.
   if (submenu) await page.getByRole("menuitem", { name: submenu, exact: true }).click();
   const text = (await page.getByRole("menu").allInnerTexts()).join("\n");
   await page.keyboard.press("Escape");
@@ -267,10 +267,10 @@ const records = (page: Page) =>
     ),
   );
 
-test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context }) => {
+test("LinkKit + BoardKit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context }) => {
   await context.addInitScript(fakeFolderPicker);
-  // ---- Setup: both apps open, Boardkit first (Linkkit offers "Link to
-  // Boardkit" only once Boardkit has made its data here).
+  // ---- Setup: both apps open, BoardKit first (LinkKit offers "Link to
+  // BoardKit" only once BoardKit has made its data here).
   const bkFirst = await context.newPage();
   await bkFirst.goto("/boardkit/");
   const notNow = bkFirst.getByRole("button", { name: "Not now" });
@@ -287,20 +287,20 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
   let ids: Record<string, string> = {};
 
   // ---- 1.1 / 2.1 Turn on automatic backup in both apps. The rest of
-  // steps 1 and 2 waits for the edits in step 4: a first-visit Linkkit has
+  // steps 1 and 2 waits for the edits in step 4: a first-visit LinkKit has
   // nothing to back up yet (its example map isn't saved until tidied).
-  await check("1.1", "Linkkit: Automatic backup… with a folder: menu says backing up", async () => {
+  await check("1.1", "LinkKit: Automatic backup… with a folder: menu says backing up", async () => {
     await mapMenu(lk, "Backup", "Automatic backup…");
     await expect.poll(() => linkkitMenu(lk)).toContain("Backing up to “e2e-linkkit-backup”");
   });
 
-  await check("2.1", "Boardkit: Automatic backup… with a folder: menu says backing up", async () => {
+  await check("2.1", "BoardKit: Automatic backup… with a folder: menu says backing up", async () => {
     await bkFirst.bringToFront();
     await bkFirst.getByRole("button", { name: "Switch board" }).click();
     await bkFirst.getByRole("menuitem", { name: "Automatic backup…" }).click();
     await expect.poll(() => boardkitMenu(bkFirst)).toContain("Backing up to e2e-boardkit-backup");
   });
-  // A hidden tab doesn't draw, and step 3 reads Linkkit's arrows.
+  // A hidden tab doesn't draw, and step 3 reads LinkKit's arrows.
   await lk.bringToFront();
 
   // ---- 3. Link a throwaway tree
@@ -332,19 +332,19 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(box(lk, a3)).toHaveCount(0);
   });
 
-  await check("3.2", "Link to Boardkit: says 2 lists and 4 cards, A3 moves to Boardkit's trash; chip after Link", async () => {
-    await mapMenu(lk, "This map", "Link to Boardkit…");
+  await check("3.2", "Link to BoardKit: says 2 lists and 4 cards, A3 moves to BoardKit's trash; chip after Link", async () => {
+    await mapMenu(lk, "This map", "Link to BoardKit…");
     const dialog = lk.getByRole("alertdialog");
-    await expect(dialog).toContainText("It becomes a board in Boardkit with 2 lists and 4 cards");
-    await expect(dialog).toContainText("The 1 deleted box in this map's trash will move to Boardkit's trash");
+    await expect(dialog).toContainText("It becomes a board in BoardKit with 2 lists and 4 cards");
+    await expect(dialog).toContainText("The 1 deleted box in this map's trash will move to BoardKit's trash");
     await expect(dialog).not.toContainText("erase");
     await dialog.getByRole("button", { name: "Link", exact: true }).click();
-    await expect(lk.getByText("Linked to Boardkit")).toBeVisible();
+    await expect(lk.getByText("Linked to BoardKit")).toBeVisible();
   });
 
-  await check("3.3", "Open in Boardkit shows the board, lists and cards in Linkkit's order", async () => {
+  await check("3.3", "Open in BoardKit shows the board, lists and cards in LinkKit's order", async () => {
     const popup = context.waitForEvent("page");
-    await lk.getByRole("link", { name: "Open in Boardkit" }).click();
+    await lk.getByRole("link", { name: "Open in BoardKit" }).click();
     bk = await popup;
     await bk.waitForLoadState();
     await bkFirst.close();
@@ -356,19 +356,19 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     ]);
   });
 
-  await check("3.4", "Hovering card A1 in Linkkit shows no +", async () => {
+  await check("3.4", "Hovering card A1 in LinkKit shows no +", async () => {
     await box(lk, ids.A1).hover();
     await expect(box(lk, ids.A1).getByRole("button", { name: "Rename" })).toBeVisible();
     await expect(box(lk, ids.A1).getByRole("button", { name: "Add a child" })).toHaveCount(0);
   });
 
-  await check("3.5", "A3 is in Boardkit's trash; restored, Linkkit shows it last under List A; deleted again", async () => {
+  await check("3.5", "A3 is in BoardKit's trash; restored, LinkKit shows it last under List A; deleted again", async () => {
     await front(bk);
     const trash = await openBoardkitTrash(bk);
     await trash.locator("li").filter({ hasText: "A3" }).getByRole("button", { name: "Restore card" }).click();
     await bk.keyboard.press("Escape");
     await expect(bk.getByRole("dialog")).toHaveCount(0);
-    expect((await boardShown(bk))[0].cards, "Boardkit itself").toEqual(["A1", "A2", "A3"]);
+    expect((await boardShown(bk))[0].cards, "BoardKit itself").toEqual(["A1", "A2", "A3"]);
     await front(lk);
     await expect.poll(() => childNames(lk, ids["List A"]), LIVE).toEqual(["A1", "A2", "A3"]);
     // Out again, so the rest of the checklist runs on the board it expects.
@@ -380,50 +380,50 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
   });
 
   // ---- 4. Edits cross over live
-  await check("4.1", "Rename A1 in Boardkit: Linkkit shows it", async () => {
+  await check("4.1", "Rename A1 in BoardKit: LinkKit shows it", async () => {
     await front(bk);
     await retitle(bk, cardTitle(bk, ids.A1), "A1 renamed");
     await front(lk);
     await expect.poll(() => boxName(lk, ids.A1), LIVE).toBe("A1 renamed");
   });
 
-  await check("4.2", "Rename B1 in Linkkit: Boardkit shows it", async () => {
+  await check("4.2", "Rename B1 in LinkKit: BoardKit shows it", async () => {
     await front(lk);
     await renameBox(lk, ids.B1, "B1 renamed");
     await front(bk);
     await expect(cardTitle(bk, ids.B1)).toHaveText("B1 renamed", LIVE);
   });
 
-  await check("4.3", "Drag A2 above A1 in Boardkit: Linkkit shows A2 first", async () => {
+  await check("4.3", "Drag A2 above A1 in BoardKit: LinkKit shows A2 first", async () => {
     await front(bk);
     const a1 = (await card(bk, ids.A1).boundingBox())!;
     const a2 = (await card(bk, ids.A2).boundingBox())!;
     await drag(bk, { x: a2.x + 10, y: a2.y + a2.height / 2 }, { x: a1.x + 10, y: a1.y + 4 });
-    expect((await boardShown(bk))[0].cards, "Boardkit itself").toEqual(["A2", "A1 renamed"]);
+    expect((await boardShown(bk))[0].cards, "BoardKit itself").toEqual(["A2", "A1 renamed"]);
     await front(lk);
     await expect.poll(() => childNames(lk, ids["List A"]), LIVE).toEqual(["A2", "A1 renamed"]);
   });
 
-  await check("4.4", "Drag B2 onto List A in Linkkit: Boardkit shows B2 in List A", async () => {
+  await check("4.4", "Drag B2 onto List A in LinkKit: BoardKit shows B2 in List A", async () => {
     await front(lk);
     await drag(lk, await centre(box(lk, ids.B2)), await centre(box(lk, ids["List A"])));
-    await expect.poll(() => childNames(lk, ids["List A"]), { timeout: 2_000, message: "Linkkit itself" }).toContain("B2");
+    await expect.poll(() => childNames(lk, ids["List A"]), { timeout: 2_000, message: "LinkKit itself" }).toContain("B2");
     await front(bk);
     await expect.poll(async () => (await boardShown(bk))[0].cards, LIVE).toContain("B2");
     expect((await boardShown(bk))[1].cards).not.toContain("B2");
   });
 
-  await check("4.5", "Move B2 back to List B in Boardkit: Linkkit shows it under List B", async () => {
+  await check("4.5", "Move B2 back to List B in BoardKit: LinkKit shows it under List B", async () => {
     await front(bk);
     const from = (await card(bk, ids.B2).boundingBox())!;
     const last = (await card(bk, ids.B1).boundingBox())!;
     await drag(bk, { x: from.x + 10, y: from.y + from.height / 2 }, { x: last.x + 10, y: last.y + last.height + 12 });
-    expect((await boardShown(bk))[1].cards, "Boardkit itself").toEqual(["B1 renamed", "B2"]);
+    expect((await boardShown(bk))[1].cards, "BoardKit itself").toEqual(["B1 renamed", "B2"]);
     await front(lk);
     await expect.poll(() => childNames(lk, ids["List B"]), LIVE).toEqual(["B1 renamed", "B2"]);
   });
 
-  await check("4.6", "Set List B to cut in Linkkit: Boardkit shows a cut badge and faded cards", async () => {
+  await check("4.6", "Set List B to cut in LinkKit: BoardKit shows a cut badge and faded cards", async () => {
     await front(lk);
     await (await toolbarButton(lk, ids["List B"], "Keep, maybe or cut")).click();
     await lk.getByRole("menuitem", { name: "Cut" }).click();
@@ -436,7 +436,7 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
   });
 
   const thot = "Pregame line from the bridge test";
-  await check("4.7", "Pregame thots on A1 renamed in Boardkit: Linkkit shows it as the box's note", async () => {
+  await check("4.7", "Pregame thots on A1 renamed in BoardKit: LinkKit shows it as the box's note", async () => {
     await front(bk);
     await card(bk, ids.A1).hover();
     await card(bk, ids.A1).getByRole("button", { name: "Show pregame thots" }).click();
@@ -449,12 +449,12 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(box(lk, ids.A1)).toContainText(thot);
   });
 
-  // ---- 1.2-1.4 / 2.2-2.4 The edits in step 4 were backed up. (Boardkit
-  // here is the tab "Open in Boardkit" opened, so this also checks that a
+  // ---- 1.2-1.4 / 2.2-2.4 The edits in step 4 were backed up. (BoardKit
+  // here is the tab "Open in BoardKit" opened, so this also checks that a
   // new tab picks the saved folder back up.)
   const duringStep4 = (await browserNow(lk)) - 15_000;
 
-  await check("1.3", "Linkkit: a new linkkit-backup-YYYY-MM-DD-HHMM.json; menu says last just now", async () => {
+  await check("1.3", "LinkKit: a new linkkit-backup-YYYY-MM-DD-HHMM.json; menu says last just now", async () => {
     const file = await backupAfter(lk, "linkkit", duringStep4);
     expect(file.name).toMatch(/^linkkit-backup-\d{4}-\d{2}-\d{2}-\d{4}\.json$/);
     expect(await linkkitMenu(lk)).toContain("Backing up to “e2e-linkkit-backup” · last just now");
@@ -469,23 +469,23 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
       message: `the newest ${app} backup, with step 4's edits`,
     });
 
-  await check("1.4", "Linkkit: the backup holds ZZ bridge test with step 4's edits", async () => {
+  await check("1.4", "LinkKit: the backup holds ZZ bridge test with step 4's edits", async () => {
     await newestBackup(lk, "linkkit").toContain("B1 renamed");
     expect((await backupFiles(lk, "linkkit"))[0].text).toContain(NAME);
   });
 
-  await check("2.3", "Boardkit: a new boardkit-backup-YYYY-MM-DD-HHMM.json; menu says last just now", async () => {
+  await check("2.3", "BoardKit: a new boardkit-backup-YYYY-MM-DD-HHMM.json; menu says last just now", async () => {
     const file = await backupAfter(bk, "boardkit", duringStep4);
     expect(file.name).toMatch(/^boardkit-backup-\d{4}-\d{2}-\d{2}-\d{4}\.json$/);
     expect(await boardkitMenu(bk)).toContain("Backing up to e2e-boardkit-backup · last saved just now");
   });
 
-  await check("2.4", "Boardkit: the backup holds ZZ bridge test with step 4's edits", async () => {
+  await check("2.4", "BoardKit: the backup holds ZZ bridge test with step 4's edits", async () => {
     await newestBackup(bk, "boardkit").toContain(thot);
     expect((await backupFiles(bk, "boardkit"))[0].text).toContain(NAME);
   });
-  // ---- 5. Deletes go to Boardkit's trash, and come back
-  await check("5.1", "Delete B1 renamed in Linkkit: gone in Boardkit, in Boardkit's trash; Linkkit offers Boardkit's trash", async () => {
+  // ---- 5. Deletes go to BoardKit's trash, and come back
+  await check("5.1", "Delete B1 renamed in LinkKit: gone in BoardKit, in BoardKit's trash; LinkKit offers BoardKit's trash", async () => {
     await front(lk);
     await (await toolbarButton(lk, ids.B1, "Delete box")).click();
     await expect(box(lk, ids.B1)).toHaveCount(0);
@@ -498,23 +498,23 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await front(lk);
     await lk.getByRole("button", { name: "Recently deleted" }).click();
     const lkTrash = lk.getByRole("dialog");
-    await expect(lkTrash.getByRole("link", { name: "Open trash in Boardkit" })).toBeVisible();
+    await expect(lkTrash.getByRole("link", { name: "Open trash in BoardKit" })).toBeVisible();
     await expect(lkTrash).not.toContainText("From this map");
     await lk.keyboard.press("Escape");
   });
 
-  await check("5.2", "Restore it from Boardkit's trash: back in Linkkit under List B, old place", async () => {
+  await check("5.2", "Restore it from BoardKit's trash: back in LinkKit under List B, old place", async () => {
     await front(bk);
     const trash = await openBoardkitTrash(bk);
     await trash.locator("li").filter({ hasText: "B1 renamed" }).getByRole("button", { name: "Restore card" }).click();
     await bk.keyboard.press("Escape");
     await expect(card(bk, ids.B1)).toHaveCount(1);
-    expect((await boardShown(bk))[1].cards, "Boardkit itself").toEqual(["B1 renamed", "B2"]);
+    expect((await boardShown(bk))[1].cards, "BoardKit itself").toEqual(["B1 renamed", "B2"]);
     await front(lk);
     await expect.poll(() => childNames(lk, ids["List B"]), LIVE).toEqual(["B1 renamed", "B2"]);
   });
 
-  await check("5.3", "Delete List B in Linkkit: Boardkit's trash holds it; restored, it and both cards come back", async () => {
+  await check("5.3", "Delete List B in LinkKit: BoardKit's trash holds it; restored, it and both cards come back", async () => {
     // Compared with the order just before, so a mismatch left by 5.2 isn't
     // counted twice.
     await front(bk);
@@ -533,13 +533,13 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(row).toHaveCount(1);
     await row.getByRole("button", { name: "Restore list" }).click();
     await bk.keyboard.press("Escape");
-    expect((await boardShown(bk)).find((l) => l.list === "List B")?.cards, "Boardkit itself").toEqual(cardsBefore);
+    expect((await boardShown(bk)).find((l) => l.list === "List B")?.cards, "BoardKit itself").toEqual(cardsBefore);
     await front(lk);
     await expect.poll(() => childNames(lk, ids[NAME]), LIVE).toEqual(["List A", "List B"]);
     await expect.poll(() => childNames(lk, ids["List B"]), LIVE).toEqual(boxesBefore);
   });
 
-  await check("5.4", "Delete A2 in Boardkit: gone in Linkkit", async () => {
+  await check("5.4", "Delete A2 in BoardKit: gone in LinkKit", async () => {
     await front(bk);
     await card(bk, ids.A2).hover();
     await card(bk, ids.A2).getByRole("button", { name: "Delete card" }).click();
@@ -549,7 +549,7 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
   });
 
   // ---- 6. Undo respects the other app
-  await check("6.1", "Rename List A to List A 2 in Linkkit, Ctrl+Z: List A in both", async () => {
+  await check("6.1", "Rename List A to List A 2 in LinkKit, Ctrl+Z: List A in both", async () => {
     await front(lk);
     await renameBox(lk, ids["List A"], "List A 2");
     await front(bk);
@@ -561,7 +561,7 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(listTitle(bk, ids["List A"])).toHaveText("List A", LIVE);
   });
 
-  await check("6.2", "Linkkit List A 3, Boardkit List A 4, Linkkit Ctrl+Z: refused, both show List A 4", async () => {
+  await check("6.2", "LinkKit List A 3, BoardKit List A 4, LinkKit Ctrl+Z: refused, both show List A 4", async () => {
     await front(lk);
     await renameBox(lk, ids["List A"], "List A 3");
     await front(bk);
@@ -571,7 +571,7 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect.poll(() => boxName(lk, ids["List A"]), LIVE).toBe("List A 4");
     await lk.keyboard.press("Control+z");
     await expect(lk.getByRole("status")).toContainText(
-      "Can't undo further: “List A 4” was changed in Boardkit or another tab",
+      "Can't undo further: “List A 4” was changed in BoardKit or another tab",
     );
     await lk.waitForTimeout(1_000);
     expect(await boxName(lk, ids["List A"])).toBe("List A 4");
@@ -587,36 +587,36 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await backupAfter(bk, "boardkit", afterStep6 - 1_000);
   });
 
-  await check("7.2", "Newest Linkkit backup: has ZZ bridge test, no linkedBoard", async () => {
+  await check("7.2", "Newest LinkKit backup: has ZZ bridge test, no linkedBoard", async () => {
     const [file] = await backupFiles(lk, "linkkit");
     expect(file.text).toContain(NAME);
     expect(file.text).toContain("List A 4");
     expect(file.text).not.toContain("linkedBoard");
   });
 
-  await check("7.3", "Newest Boardkit backup: has ZZ bridge test", async () => {
+  await check("7.3", "Newest BoardKit backup: has ZZ bridge test", async () => {
     const [file] = await backupFiles(bk, "boardkit");
     expect(file.text).toContain(NAME);
     expect(file.text).toContain("List A 4");
   });
 
   // ---- 8. Unlink and clean up
-  await check("8.1", "Delete this board… in Boardkit names the Linkkit map; Cancel", async () => {
+  await check("8.1", "Delete this board… in BoardKit names the LinkKit map; Cancel", async () => {
     await front(bk);
     await bk.getByRole("button", { name: "Switch board" }).click();
     await bk.getByRole("menuitem", { name: "Delete this board…" }).click();
     const ask = bk.getByRole("alertdialog");
-    await expect(ask).toContainText(`“${NAME}” is also a map in Linkkit`);
+    await expect(ask).toContainText(`“${NAME}” is also a map in LinkKit`);
     await ask.getByRole("button", { name: "Cancel" }).click();
     await expect(ask).toHaveCount(0);
     await expect(bk.getByRole("button", { name: "Board name" })).toHaveText(NAME);
   });
 
-  await check("8.2", "Unlink from Boardkit in Linkkit: chip gone, map still a tree, board still in Boardkit", async () => {
+  await check("8.2", "Unlink from BoardKit in LinkKit: chip gone, map still a tree, board still in BoardKit", async () => {
     await front(lk);
-    await mapMenu(lk, "This map", "Unlink from Boardkit…");
+    await mapMenu(lk, "This map", "Unlink from BoardKit…");
     await lk.getByRole("alertdialog").getByRole("button", { name: "Unlink" }).click();
-    await expect(lk.getByText("Linked to Boardkit")).toHaveCount(0);
+    await expect(lk.getByText("Linked to BoardKit")).toHaveCount(0);
     await expect(lk.getByRole("button", { name: NAME, exact: true })).toBeVisible();
     expect(await childNames(lk, ids[NAME])).toEqual(["List A 4", "List B"]);
     await expect(box(lk, ids[NAME]).getByRole("button", { name: "Add a child" })).toHaveCount(1);
@@ -625,26 +625,26 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(bk.getByRole("button", { name: "Board name" })).toHaveText(NAME);
   });
 
-  // ---- 8.2a-d Map from a Boardkit board: the board, now unlinked, opened
+  // ---- 8.2a-d Map from a BoardKit board: the board, now unlinked, opened
   // again as a new linked map (ids from step 3 still name its lists and
   // cards; the start box is the board).
   const boardKey = `boardkit:board:${ids[NAME]}`;
-  await check("8.2a", "Map from a Boardkit board…: ZZ board says 2 lists · 3 cards; Open as map links it, board untouched", async () => {
+  await check("8.2a", "Map from a BoardKit board…: ZZ board says 2 lists · 3 cards; Open as map links it, board untouched", async () => {
     await front(lk);
     const boardBefore = await lk.evaluate((key) => localStorage.getItem(key), boardKey);
-    await mapMenu(lk, "+ New", "From a Boardkit board…");
+    await mapMenu(lk, "+ New", "From a BoardKit board…");
     const dialog = lk.getByRole("alertdialog");
     const row = dialog.getByRole("radio", { name: new RegExp(`^${NAME}`) });
     await expect(row).toContainText("2 lists · 3 cards");
     await row.click();
     await dialog.getByRole("button", { name: "Open as map" }).click();
-    await expect(lk.getByText("Linked to Boardkit")).toBeVisible();
+    await expect(lk.getByText("Linked to BoardKit")).toBeVisible();
     expect(await childNames(lk, ids[NAME])).toEqual(["List A 4", "List B"]);
     await lk.waitForTimeout(1_000);
     expect(await lk.evaluate((key) => localStorage.getItem(key), boardKey), "the board record").toBe(boardBefore);
   });
 
-  await check("8.2b", "Rename A1 in Boardkit and B2 in Linkkit: each shows in the other", async () => {
+  await check("8.2b", "Rename A1 in BoardKit and B2 in LinkKit: each shows in the other", async () => {
     await front(bk);
     await retitle(bk, cardTitle(bk, ids.A1), "A1 again");
     await front(lk);
@@ -654,9 +654,9 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(cardTitle(bk, ids.B2)).toHaveText("B2 again", LIVE);
   });
 
-  await check("8.2c", "Map from a Boardkit board… again: the ZZ board is greyed, linked to the new map", async () => {
+  await check("8.2c", "Map from a BoardKit board… again: the ZZ board is greyed, linked to the new map", async () => {
     await front(lk);
-    await mapMenu(lk, "+ New", "From a Boardkit board…");
+    await mapMenu(lk, "+ New", "From a BoardKit board…");
     const dialog = lk.getByRole("alertdialog");
     const row = dialog.getByRole("radio", { name: new RegExp(`^${NAME}`) });
     await expect(row).toBeDisabled();
@@ -680,11 +680,11 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await lk.keyboard.press("Escape");
     await lk.getByRole("button", { name: /^Switch map/ }).click();
     await lk.getByRole("menuitem", { name: new RegExp(`${NAME}$`) }).click();
-    await expect(lk.getByText("Linked to Boardkit")).toHaveCount(0);
+    await expect(lk.getByText("Linked to BoardKit")).toHaveCount(0);
     await expect(box(lk, ids[NAME])).toBeVisible();
   });
 
-  await check("8.3", "Delete the ZZ bridge test board in Boardkit", async () => {
+  await check("8.3", "Delete the ZZ bridge test board in BoardKit", async () => {
     await front(bk);
     await bk.getByRole("button", { name: "Switch board" }).click();
     await bk.getByRole("menuitem", { name: "Delete this board…" }).click();
@@ -694,7 +694,7 @@ test("Linkkit + Boardkit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(bk.getByRole("button", { name: "Board name" })).not.toHaveText(NAME);
   });
 
-  await check("8.4", "Delete the ZZ bridge test map in Linkkit, then Delete for good", async () => {
+  await check("8.4", "Delete the ZZ bridge test map in LinkKit, then Delete for good", async () => {
     await front(lk);
     await mapMenu(lk, "This map", "Delete");
     await expect(lk.getByRole("button", { name: NAME, exact: true })).toHaveCount(0);

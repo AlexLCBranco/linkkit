@@ -5,7 +5,7 @@ import { useMapStore } from "../../store/mapStore";
 import styles from "./HideCutToggle.module.css";
 
 /**
- * "Hide cut" (Treekit's): takes boxes that look cut off the page, and the
+ * "Hide cut" (TreeKit's): takes boxes that look cut off the page, and the
  * tree re-tidies around what's left, instead of showing them greyed out.
  * Saved with the map and an undo step, like the direction switch. While on,
  * it is the way back to a hidden branch, so it shows how many cut branches

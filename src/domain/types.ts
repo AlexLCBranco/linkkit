@@ -1,7 +1,7 @@
 /**
  * The map's data model. Pure types: no React, no store.
  *
- * Normalised like Treekit: flat `Record<id, entity>` maps. A node never
+ * Normalised like TreeKit: flat `Record<id, entity>` maps. A node never
  * lists its links and a link never contains its nodes, so lookups are O(1),
  * one box's component can re-render alone, and deletes are cheap.
  *
@@ -52,7 +52,7 @@ export const STEP_TYPES = ["step", "yesno", "choice", "parallel", "end"] as cons
 export type StepType = (typeof STEP_TYPES)[number];
 
 /** Which way Tidy up lays a map out: "TB" top-down (a box above what it
-    needs), "LR" left-right (a box to the left of what it needs). Treekit's
+    needs), "LR" left-right (a box to the left of what it needs). TreeKit's
     two directions and names. */
 export const LAYOUT_DIRECTIONS = ["TB", "LR"] as const;
 export type LayoutDirection = (typeof LAYOUT_DIRECTIONS)[number];
@@ -66,16 +66,16 @@ export const ARROW_LENGTH_PRESETS = { short: 15, medium: 47, long: 103 } as cons
 export type ArrowLengthPreset = keyof typeof ARROW_LENGTH_PRESETS;
 export const ARROW_LENGTH_RANGE = { min: 0, max: 240 } as const;
 
-/** How a map's arrows are drawn: "straight" (Linkkit's own: a straight
+/** How a map's arrows are drawn: "straight" (LinkKit's own: a straight
     line from box edge to box edge with an arrowhead, the default) or
-    "elbow" (Treekit's: right-angled lines from a box's far side to the
+    "elbow" (TreeKit's: right-angled lines from a box's far side to the
     near side of the boxes after it). See `arrows.ts`. */
 export const ARROW_STYLES = ["straight", "elbow"] as const;
 export type ArrowStyle = (typeof ARROW_STYLES)[number];
 
 /** How a map's text looks, set apart from its arrow style: "linkkit" (the
     default: medium-weight box names, one-line arrow labels that end in
-    "…") or "treekit" (Treekit's: regular-weight names in wider boxes, a
+    "…") or "treekit" (TreeKit's: regular-weight names in wider boxes, a
     tree's start box as a bold heading, and taller arrow labels that wrap).
     Only CSS reads it (`[data-label-style]`); see BoxView and LinkEdgeView. */
 export const LABEL_STYLES = ["linkkit", "treekit"] as const;
@@ -91,9 +91,9 @@ export const DEFAULT_LINK_LABELS: Readonly<Record<MapKind, string>> = {
   bracket: "",
 };
 
-/** A tree box's verdict (Treekit's): keep it, maybe, or cut it. Only a
+/** A tree box's verdict (TreeKit's): keep it, maybe, or cut it. Only a
     box's own status is stored; "looks cut" (under a cut box) is worked out
-    (see `status.ts`). Shared with Boardkit's lists and cards once the apps
+    (see `status.ts`). Shared with BoardKit's lists and cards once the apps
     share a store. */
 export const NODE_STATUSES = ["keep", "maybe", "cut"] as const;
 export type NodeStatus = (typeof NODE_STATUSES)[number];
@@ -120,7 +120,7 @@ export interface MapNode {
   /** Trees only (`canSetStatus` in rules.ts): keep / maybe / cut, or
       `null` for none. Always `null` in a connections map. */
   readonly status: NodeStatus | null;
-  /** Free multi-line text behind the name (Treekit's notes), edited in
+  /** Free multi-line text behind the name (TreeKit's notes), edited in
       the side panel. Absent = no notes: never stored empty, so saves from
       before notes existed read the same. Never drawn on the box itself,
       so it never changes the layout. */
@@ -203,36 +203,36 @@ export interface LinkMap {
       Empty in a connections map (its order comes from Tidy up). */
   readonly order: SiblingOrder;
   /** Trees only: boxes that look cut are off the page (and out of Tidy
-      up) instead of greyed out. Linkkit's own view of the map, never
+      up) instead of greyed out. LinkKit's own view of the map, never
       shared; saved and undoable, since it changes the layout. */
   readonly hideCut: boolean;
-  /** Trees only: boxes whose branch is folded away (Treekit's collapse).
-      Kept here, outside the boxes, so it stays Linkkit's own view of the
-      map when boxes are shared (as Boardkit keeps `collapsedLists` outside
+  /** Trees only: boxes whose branch is folded away (TreeKit's collapse).
+      Kept here, outside the boxes, so it stays LinkKit's own view of the
+      map when boxes are shared (as BoardKit keeps `collapsedLists` outside
       its lists). Saved and undoable, since it changes the layout. */
   readonly collapsed: readonly NodeId[];
   /** Deleted boxes waiting to be restored or erased, oldest first (see
-      `domain/trash.ts`). Saved and undone with the map, like Boardkit's
+      `domain/trash.ts`). Saved and undone with the map, like BoardKit's
       per-board trash. */
   readonly trash: readonly TrashEntry[];
-  /** Linked trees only (shared store, bridge step 3): the Boardkit board
+  /** Linked trees only (shared store, bridge step 3): the BoardKit board
       this tree is shared with; its id is the start box's. While linked,
       the board holds the shared parts (names, statuses, which box leads to
-      which, sibling order); the rest is Linkkit's own (`LinkedView` in
+      which, sibling order); the rest is LinkKit's own (`LinkedView` in
       bridge.ts). Absent on every other map. */
   readonly linkedBoard?: string;
   /** Box notes where two different texts met (owner's rule: never
       overwrite either): the box's `notes` is one (in a linked map, the
-      card's pregame thots), this is the other (Linkkit's own), kept aside
+      card's pregame thots), this is the other (LinkKit's own), kept aside
       until the user picks in the notes panel. Absent: none. */
   readonly noteClashes?: Readonly<Record<NodeId, string>>;
-  /** Linked maps only: Linkkit-only notes of boxes that are in Boardkit's
+  /** Linked maps only: LinkKit-only notes of boxes that are in BoardKit's
       trash just now (a deleted list), so they come back with the box.
       Absent: none. */
   readonly heldNotes?: Readonly<Record<NodeId, string>>;
   /** Linked maps only: card boxes' notes are the cards' pregame thots
       (notes plan B, v0.0.56). Absent on a linked map saved before: its
-      card notes were Linkkit's own, and meet the pregame thots as a
+      card notes were LinkKit's own, and meet the pregame thots as a
       possible clash when it next opens. */
   readonly cardNotesShared?: true;
   /** Steps maps only: the step numbers are hidden. Saved and undoable; it

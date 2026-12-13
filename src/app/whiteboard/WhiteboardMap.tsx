@@ -15,10 +15,10 @@ import styles from "./WhiteboardMap.module.css";
 
 export interface WhiteboardMapProps {
   readonly mapId: string;
-  /** Being edited: Linkkit's own store holds this map, and everything on it
-      works as in Linkkit. Otherwise a picture of it, kept current. */
+  /** Being edited: LinkKit's own store holds this map, and everything on it
+      works as in LinkKit. Otherwise a picture of it, kept current. */
   readonly editing: boolean;
-  /** Told the part of Linkkit's page the map shows (its natural size
+  /** Told the part of LinkKit's page the map shows (its natural size
       there), whenever it changes. */
   readonly onContent?: WhiteboardCanvas["onContent"];
   /** Whether a point on the screen is bare whiteboard page (see
@@ -27,14 +27,14 @@ export interface WhiteboardMapProps {
 }
 
 /**
- * One Linkkit map on the gauntlet whiteboard: Linkkit's own boxes and
+ * One LinkKit map on the gauntlet whiteboard: LinkKit's own boxes and
  * arrows (`MapCanvas`, `BoxView`, every menu), without the app's chrome
  * (header, map menu, zoom pill, tips, export), at natural size: just the
  * part of the page its boxes cover. The whiteboard scales it; it never
  * scrolls or zooms. No dotted paper behind it.
  *
  * Only one map is edited at a time, so the map being edited lives in
- * Linkkit's own store (`openWhiteboardMap`), with its saving, merging with
+ * LinkKit's own store (`openWhiteboardMap`), with its saving, merging with
  * other tabs, undo, trash and linked board. The others are drawn by the
  * same components from read-only copies of their saved records, which
  * showing never writes.
@@ -83,7 +83,7 @@ function useSteadySize(): RefObject<HTMLDivElement | null> {
 }
 
 /** The keys a shown map follows: its own record, the trash (deleted or
-    restored), and for a linked map its board and Boardkit's list (names). */
+    restored), and for a linked map its board and BoardKit's list (names). */
 function concerns(key: string, mapId: string, store: StoreApi<MapState> | null): boolean {
   if (key === "*" || key === mapKey(mapId as never) || key === "linkkit:trash:maps" || key === "boardkit:registry") return true;
   const board = store?.getState().map.linkedBoard;
@@ -94,7 +94,7 @@ function ShownMap({ mapId, onContent }: Omit<WhiteboardMapProps, "editing" | "on
   const [display, setDisplay] = useState<DisplayMap>(() => readDisplayMap(mapId));
   const store = useRef<StoreApi<MapState> | null>(display.store);
 
-  // A picture follows every save: another tab's, Boardkit's beside it, and
+  // A picture follows every save: another tab's, BoardKit's beside it, and
   // this page's own (the map edited here, an undo from the page).
   useEffect(() => {
     const reread = () => {
@@ -150,9 +150,9 @@ function EditingMap({ mapId, onContent, onPage }: Omit<WhiteboardMapProps, "edit
 function Problem({ status }: { readonly status: DisplayStatus }) {
   const text =
     status === "deleted"
-      ? "This map was deleted. If it's in Linkkit's Recently deleted, restore it there."
+      ? "This map was deleted. If it's in LinkKit's Recently deleted, restore it there."
       : status === "damaged"
-        ? "This map can't be read. Open it in Linkkit to repair it."
+        ? "This map can't be read. Open it in LinkKit to repair it."
         : "This map isn't here. It may have been deleted for good, or made in another browser.";
   return (
     <div className={styles.problem} role="status" data-map-problem={status}>

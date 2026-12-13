@@ -11,7 +11,7 @@ import { SwatchRow } from "./SwatchRow";
 
 /**
  * Actions for a marquee group, floating at the bottom of the map while two
- * or more boxes are picked (Treekit's selection bar, like Figma's): colour,
+ * or more boxes are picked (TreeKit's selection bar, like Figma's): colour,
  * copy as an image, duplicate, copy, delete, each one undo step for the whole group, and ×
  * to let go. The same things the keys and the right-click menu do, made
  * visible so they can be found without knowing them. In a tree, Duplicate

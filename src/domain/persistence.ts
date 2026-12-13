@@ -48,7 +48,7 @@ import {
  *
  * The version number is written from the first release, before there is
  * anything to migrate, because that is the only moment adding one is free
- * (same reasoning as Treekit and Boardkit).
+ * (same reasoning as TreeKit and BoardKit).
  */
 export const SCHEMA_VERSION = 1;
 
@@ -58,7 +58,7 @@ export { UNTITLED_MAP } from "./names";
  * `rev`: a count raised by every write of a stored map, so a tab can tell
  * that another tab saved the map since it last read it (see `merge.ts`).
  * Only stored records have one (an exported map doesn't). Added without a
- * new version number on purpose: an older Linkkit still open in another
+ * new version number on purpose: an older LinkKit still open in another
  * tab reads a record with `rev` as before, where a new version would make
  * it call the map unreadable and set it aside.
  */
@@ -70,14 +70,14 @@ export interface PersistedMap {
 
 /**
  * A linked tree's stored record (shared store, bridge step 3): version 2,
- * the map with its `linkedBoard`. The map is Linkkit's own parts (places,
+ * the map with its `linkedBoard`. The map is LinkKit's own parts (places,
  * colours, labels, collapse, ...) plus a copy of the shared parts as
- * Linkkit last saw them. The copy is never the truth while the board can be
+ * LinkKit last saw them. The copy is never the truth while the board can be
  * read: the tree is built from the board each time it opens. It is what
- * Linkkit keeps when the board is deleted in Boardkit, or can't be read
+ * LinkKit keeps when the board is deleted in BoardKit, or can't be read
  * (decided by the owner, 2026-10-07).
  *
- * A new version on purpose: an older Linkkit calls it unreadable rather
+ * A new version on purpose: an older LinkKit calls it unreadable rather
  * than open the copy as an ordinary tree and save over the link.
  */
 export const LINKED_SCHEMA_VERSION = 2;
@@ -115,7 +115,7 @@ export function revOf(data: unknown): number {
 
 export function serializeMap(map: LinkMap, rev?: number): PersistedMap {
   const { id, name, kind, page, direction, arrowLength, arrowStyle, labelStyle, nodes, links, order, hideCut, collapsed, trash } = map;
-  // The content fields, plus any field a newer Linkkit added that this
+  // The content fields, plus any field a newer LinkKit added that this
   // build doesn't know (`extras.ts`): an older tab must never drop it.
   // Never `linkedBoard`: an exported map is an ordinary tree (see
   // `serializeStored`).
@@ -170,7 +170,7 @@ const isSize = (value: number) => Number.isFinite(value) && value > 0;
  * A tree's own shape (one start, no loose boxes, no loops) is repaired
  * by `repairTree` (tree.ts): arrows dropped or added, never a box.
  * `unreadable` is kept for data with nothing to salvage,
- * or with an unknown version or kind (possibly from a newer Linkkit --
+ * or with an unknown version or kind (possibly from a newer LinkKit --
  * "repairing" it would destroy what that version wrote).
  */
 export function readMap(data: unknown, fallbackPage: Size): MapRead {
@@ -232,7 +232,7 @@ export function readMap(data: unknown, fallbackPage: Size): MapRead {
         ? (raw.arrowStyle as ArrowStyle)
         : fix("straight");
 
-  // And the label style: older saves had Linkkit's.
+  // And the label style: older saves had LinkKit's.
   const labelStyle: LabelStyle =
     raw.labelStyle === undefined
       ? "linkkit"
@@ -275,7 +275,7 @@ export function readMap(data: unknown, fallbackPage: Size): MapRead {
   if (collapsed.length !== rawCollapsed.length) fix(null);
 
   const map: LinkMap = {
-    // Fields a newer Linkkit added ride along untouched (`extras.ts`).
+    // Fields a newer LinkKit added ride along untouched (`extras.ts`).
     ...unknownFields(raw, MAP_FIELDS),
     id: raw.id as MapId,
     name,

@@ -54,7 +54,7 @@ button.name:hover {
 }
 
 /* Backups need the user: automatic backup has stopped, or nothing was
-   backed up for 7 days (Boardkit's switcher dot). */
+   backed up for 7 days (BoardKit's switcher dot). */
 .dot {
   position: absolute;
   top: 2px;

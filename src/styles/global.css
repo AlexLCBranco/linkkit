@@ -71,7 +71,7 @@ body {
 }
 
 /**
- * shadcn/ui theme bridge (same as Boardkit): shadcn's semantic colour names
+ * shadcn/ui theme bridge (same as BoardKit): shadcn's semantic colour names
  * point straight at tokens.css, so there is never a second palette. Add
  * components with `npx shadcn add ...` (they land in components/ui/).
  */

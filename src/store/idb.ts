@@ -1,8 +1,8 @@
 /**
  * A tiny key-value wrapper over IndexedDB, for a value `localStorage`
- * cannot hold: the backup folder's handle (copied from Boardkit's
+ * cannot hold: the backup folder's handle (copied from BoardKit's
  * `store/idb.ts`). Its own database, "linkkit", so it never meets
- * Boardkit's "boardkit" one on the shared site.
+ * BoardKit's "boardkit" one on the shared site.
  *
  * Every function rejects if IndexedDB is unavailable (private windows,
  * blocked site data); callers treat that as "nothing saved" and carry on.

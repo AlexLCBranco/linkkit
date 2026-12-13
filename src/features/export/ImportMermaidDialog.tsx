@@ -49,7 +49,7 @@ interface Props {
 }
 
 /**
- * Paste Mermaid flowchart text (Treekit's "Import Mermaid"): each tree in
+ * Paste Mermaid flowchart text (TreeKit's "Import Mermaid"): each tree in
  * it becomes a new map with tree rules on, and anything that breaks tree
  * rules one map with them off (`domain/mermaid.ts`). The open map is never
  * touched. The first new map opens, tidied; the rest wait in the map menu,

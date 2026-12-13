@@ -27,7 +27,7 @@ describe("backupsToDelete", () => {
     expect(backupsToDelete([backup(1), backup(2)], backup(2), 3)).toEqual([]);
   });
 
-  it("never touches exports, Boardkit's backups or other files", () => {
+  it("never touches exports, BoardKit's backups or other files", () => {
     const others = ["linkkit-maps-2026-10-01.json", "boardkit-backup-2026-10-06-1000.json", "notes.txt"];
     expect(backupsToDelete([...others, backup(1), backup(2)], backup(2), 1)).toEqual([backup(1)]);
   });

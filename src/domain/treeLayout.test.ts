@@ -5,7 +5,7 @@ import { layoutMap } from "./layout";
 import { buildTree } from "./testMaps";
 import type { LinkId, LinkMap, NodeId, Point, Size } from "./types";
 
-/** Tidy up's numbers for a tree at Medium arrows (Treekit's 64 between rows). */
+/** Tidy up's numbers for a tree at Medium arrows (TreeKit's 64 between rows). */
 const options = { columnGap: 32, rowGap: 64, fallbackSize: { width: 100, height: 36 } };
 const noSizes = new Map<NodeId, Size>();
 const id = asNodeId;
@@ -50,7 +50,7 @@ function overlaps(map: LinkMap, positions: ReadonlyMap<NodeId, Point>, size: Siz
   return false;
 }
 
-describe("Tidy up in a tree (Treekit's tidy tree)", () => {
+describe("Tidy up in a tree (TreeKit's tidy tree)", () => {
   it("has 34 boxes in the audit's tree", () => {
     expect(Object.keys(audit34().nodes)).toHaveLength(34);
   });

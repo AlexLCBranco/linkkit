@@ -1,4 +1,4 @@
-/* "Linked to Boardkit", next to the map's name. */
+/* "Linked to BoardKit", next to the map's name. */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -52,7 +52,7 @@
   list-style: disc;
 }
 
-/* "Map from a Boardkit board…": one row per board, picked like a radio. */
+/* "Map from a BoardKit board…": one row per board, picked like a radio. */
 .boards {
   display: flex;
   flex-direction: column;

@@ -106,7 +106,7 @@ function tidyOptions(map: LinkMap, labelSizes: ReadonlyMap<LinkId, Size>, arrowL
 
 /**
  * The map on its page: dotted paper filling the screen (the area under the
- * header), as in Treekit. The camera never pans. The page grows past the
+ * header), as in TreeKit. The camera never pans. The page grows past the
  * screen only where the boxes need it (a big tidied map, or a window made
  * smaller), and then the browser scrolls natively.
  *
@@ -198,7 +198,7 @@ function MapCanvasInner() {
   // A read-only copy on the whiteboard ignores the pointer (the whiteboard
   // moves it as a whole): the box under the pointer is marked
   // (`data-pointer-over`, from the pointer's position) for its hover look
-  // and its notes preview, as on Linkkit's page (BoxView.module.css; the
+  // and its notes preview, as on LinkKit's page (BoxView.module.css; the
   // gauntlet's speed session Part 5). Not its dots or toolbar: those are
   // for editing, which starts on a double-click.
   const readOnlyCopy = !!whiteboard && !whiteboard.editing;
@@ -440,7 +440,7 @@ function MapCanvasInner() {
     [addBox, screenToFlowPosition, api, whiteboard],
   );
 
-  // The selected box stays on screen (Treekit's): selected with the arrow
+  // The selected box stays on screen (TreeKit's): selected with the arrow
   // keys, added with Tab, or moved by a tidy, the screen scrolls just
   // enough to show it. Not while a button is held (a box being dragged
   // past the edge, a marquee), nor for a group.
@@ -544,7 +544,7 @@ function MapCanvasInner() {
     settleTree(sizes, screen);
   }, [settleRequest, screen, needsTidy, sizes, settleTree]);
 
-  // A new step's name, as it is typed, makes room for itself (Treekit's
+  // A new step's name, as it is typed, makes room for itself (TreeKit's
   // tree lays itself out from the measured sizes all the time). Only a box
   // just added: its room joins its own "add" step.
   const naming = useMapStore((s) => (hasTreeShape(s.map.kind) ? namingNewBox(s) : null));
@@ -586,7 +586,7 @@ function MapCanvasInner() {
     if (glideRequest) startGlide(glideRequest.from, shownNow(api.getState().map).nodes);
   }, [glideRequest, startGlide, api]);
 
-  // Switching a tree's label style resizes its boxes (Treekit's are wider):
+  // Switching a tree's label style resizes its boxes (TreeKit's are wider):
   // once the new sizes are measured, it re-tidies as a tree that grew does,
   // joined to the switch's undo step. Only a switch on this map: opening
   // another map with another style moves nothing. It waits a moment past
@@ -716,7 +716,7 @@ function MapCanvasInner() {
   }, [boxes]);
 
   // The marquee: pressing on empty paper and dragging draws a box, and
-  // every box it holds is picked as it goes (live, as in Treekit). A press
+  // every box it holds is picked as it goes (live, as in TreeKit). A press
   // that doesn't travel is a plain click (clears the selection), and a
   // double-click still adds a box. Hand-written like a box's drag, because
   // React Flow's own marquee works on its own selection, not the store's.

@@ -30,10 +30,10 @@ export function saveOpenMapNow(): void {
 }
 
 /** Whether a linked map's save waits: a box just added is still being
-    named. Saved now, it would reach Boardkit as an untitled card and,
-    taken back with Esc, land in Boardkit's trash, where a box never kept
+    named. Saved now, it would reach BoardKit as an untitled card and,
+    taken back with Esc, land in BoardKit's trash, where a box never kept
     doesn't belong. It saves once typing ends (a box left blank is kept,
-    and reaches Boardkit as a card with an empty title). */
+    and reaches BoardKit as a card with an empty title). */
 const waitsForName = (state: MapState): boolean =>
   !!state.map.linkedBoard && state.editing?.kind === "box" && state.map.nodes[state.editing.id]?.name === "";
 
@@ -50,7 +50,7 @@ export function initAutoSave(): void {
     // The map is read when the save runs, not now, so one write covers a
     // whole burst of edits.
     scheduleSave(() => useMapStore.getState().map);
-    // A tree shared with Boardkit saves at once, so a Boardkit tab open
+    // A tree shared with BoardKit saves at once, so a BoardKit tab open
     // beside it sees each change as it happens.
     if (state.map.linkedBoard) flushSave();
     saveActiveMapId(state.map.id);

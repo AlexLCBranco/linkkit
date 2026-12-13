@@ -21,7 +21,7 @@ import {
  *
  * Fresh profile: the only maps are the ones this test makes. The damage is
  * made by hand, the way storage corruption would leave it: the stored map's
- * name replaced by a number, which Linkkit repairs on open.
+ * name replaced by a number, which LinkKit repairs on open.
  */
 const HELD = "ZZ held test";
 const OTHER = "ZZ other map";

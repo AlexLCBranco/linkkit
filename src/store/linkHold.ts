@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { MapId } from "../domain/types";
 
 /** Why a linked tree can't be changed: its board was saved by a newer
-    Boardkit, or doesn't read cleanly (Boardkit repairs it when opened). */
+    BoardKit, or doesn't read cleanly (BoardKit repairs it when opened). */
 export type HoldReason = "newer" | "damaged";
 
 interface LinkHold {
@@ -14,9 +14,9 @@ interface LinkHold {
 }
 
 /**
- * Linked trees whose board Linkkit can't write (shared store design: a
+ * Linked trees whose board LinkKit can't write (shared store design: a
  * board from a newer version opens read-only with a message). Such a map
- * shows Linkkit's last copy, every edit is refused, and nothing is saved;
+ * shows LinkKit's last copy, every edit is refused, and nothing is saved;
  * the banner (`features/maps/LinkHoldBanner.tsx`) says why. Released as
  * soon as the board reads cleanly again. Never saved.
  */

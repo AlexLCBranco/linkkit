@@ -174,7 +174,7 @@ export function templateName(map: LinkMap): string {
 }
 
 /** "Save this map as a template": the map as it is, without its trash or
-    its link to Boardkit, under `name` (by default `templateName`). */
+    its link to BoardKit, under `name` (by default `templateName`). */
 export function templateOf(map: LinkMap, id: string, savedAt: number, name = templateName(map)): SavedTemplate {
   return { id, name, savedAt, map: serializeMap({ ...map, name, trash: [] }) };
 }

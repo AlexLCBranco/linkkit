@@ -26,7 +26,7 @@ function kindsTag(kinds: readonly MapKind[]): string {
 
 /**
  * A keyboard button in the header that opens a read-only list of every
- * shortcut, as in Treekit; `?` opens it too, and Esc closes it (Radix's
+ * shortcut, as in TreeKit; `?` opens it too, and Esc closes it (Radix's
  * dialog). The rows come from `domain/shortcuts.ts`, the same table the
  * key handlers read, so the list can't promise a key that does nothing.
  */

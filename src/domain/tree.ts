@@ -21,7 +21,7 @@ import { DEFAULT_LINK_LABELS, hasTreeShape } from "./types";
 export const START_NAME = "Start";
 
 /** A blank tree: just its start box (centred on 0, 0; Tidy up places it),
-    drawn as Treekit draws trees (elbow lines, Treekit's text), the
+    drawn as TreeKit draws trees (elbow lines, TreeKit's text), the
     owner's choice for new trees. Maps made before keep their styles. */
 export function createTree(
   id: MapId,

@@ -65,7 +65,7 @@ describe("history", () => {
 });
 
 describe("history across a change from outside (step 26)", () => {
-  // "Outside" = another tab's or Boardkit's change, taken in as a new map
+  // "Outside" = another tab's or BoardKit's change, taken in as a new map
   // object (new parts), the way the store takes it in.
   const outside = (map: ReturnType<typeof build>, edit: (m: ReturnType<typeof build>) => ReturnType<typeof build>) =>
     JSON.parse(JSON.stringify(edit(map))) as ReturnType<typeof build>;

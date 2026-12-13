@@ -33,7 +33,7 @@ describe("names over several lines (Shift+Enter)", () => {
     expect(Object.values(back.maps[0].nodes).map((n) => n.name)).toContain("Buy a house\nwith a mortgage");
   });
 
-  it("read Treekit's <br/> as a line break", () => {
+  it("read TreeKit's <br/> as a line break", () => {
     const result = fromMermaid('flowchart TD\n  n1["Move?"]\n  n2["Rent<br/>first"]\n  n1 --> n2\n', PAGE);
     if (!result.ok) throw new Error(result.error);
     expect(Object.values(result.maps[0].nodes).map((n) => n.name)).toContain("Rent\nfirst");
@@ -45,7 +45,7 @@ describe("names over several lines (Shift+Enter)", () => {
     expect(next.name).toBe("Move abroad?");
   });
 
-  it("become one line when the tree is linked to Boardkit (titles are one line)", () => {
+  it("become one line when the tree is linked to BoardKit (titles are one line)", () => {
     const map = renameNode(tree(), id("a"), "Two\nlines");
     expect(boardLosses(map).multiLine).toBe(1);
     const linked = linkTree(map, () => false, () => id("new"));
@@ -54,7 +54,7 @@ describe("names over several lines (Shift+Enter)", () => {
   });
 });
 
-describe("a status on the start (Treekit's root)", () => {
+describe("a status on the start (TreeKit's root)", () => {
   it("may be set", () => {
     const map = setNodesStatus(tree(), [id("s")], "keep");
     expect(canSetStatus(tree(), id("s"))).toBe(true);
@@ -84,7 +84,7 @@ describe("a status on the start (Treekit's root)", () => {
     expect(toMermaid(setNodesStatus(tree(), [id("s")], "keep"))).toMatch(/class n1 keep/);
   });
 
-  it("is not offered in a tree linked to Boardkit (the start is the board), and linking leaves it behind", () => {
+  it("is not offered in a tree linked to BoardKit (the start is the board), and linking leaves it behind", () => {
     const map = setNodesStatus(tree(), [id("s")], "cut");
     expect(boardLosses(map).startStatus).toBe(true);
     const linked = linkTree(map, () => false, () => id("new"));

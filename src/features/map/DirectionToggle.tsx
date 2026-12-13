@@ -10,7 +10,7 @@ const OPTIONS: { value: LayoutDirection; label: string; Icon: LucideIcon }[] = [
 ];
 
 /**
- * Treekit's direction switch: which way Tidy up lays the map out. Picking
+ * TreeKit's direction switch: which way Tidy up lays the map out. Picking
  * the other one tidies the map in that direction (the boxes glide), saved
  * with the map as one undoable change.
  */

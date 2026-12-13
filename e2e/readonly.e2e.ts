@@ -28,7 +28,7 @@ const layoutOf = (text: string) => {
 };
 
 /** Opens map `id` as a reload does (the map open last), or in a whiteboard
-    frame, and waits past Linkkit's save delay (400 ms). */
+    frame, and waits past LinkKit's save delay (400 ms). */
 async function open(page: Page, id: string, how: "app" | "embed") {
   if (how === "app") {
     await page.evaluate((id) => localStorage.setItem("linkkit:active", id), id);

@@ -16,7 +16,7 @@ import styles from "./MapParts.module.css";
  * the page's top level (fixed to the window; inside the whiteboard's
  * transforms "fixed" would mean fixed to the whiteboard): the bar for a
  * group of picked boxes, the notes panel, the "delete these too?" and
- * "trash is full" questions, Linkkit's short notices, and the banner while
+ * "trash is full" questions, LinkKit's short notices, and the banner while
  * map changes can't be saved. They all follow the open map, so they show
  * only while a map is edited (and the banner while any map write fails).
  */
@@ -38,12 +38,12 @@ export function MapParts() {
 }
 
 /**
- * The whiteboard's "Map changes aren't being saved": Linkkit's own banner
+ * The whiteboard's "Map changes aren't being saved": LinkKit's own banner
  * (`features/maps/SaveFailedBanner.tsx`) for the whiteboard, in the look of
- * Boardkit's there (the two stack when both fail). Shown while any map
+ * BoardKit's there (the two stack when both fail). Shown while any map
  * write fails (the site's storage full, or blocked), with "Try again" and
  * the browser's "Leave site?" prompt; gone by itself once every failing
- * write has gone through. Its export and trash stay in Linkkit.
+ * write has gone through. Its export and trash stay in LinkKit.
  */
 function SaveFailedBanner() {
   const failing = useSaveHealth((s) => s.failing.length > 0);
@@ -63,7 +63,7 @@ function SaveFailedBanner() {
         <p className={styles.title}>Map changes aren't being saved</p>
         <p className={styles.body}>
           The browser's storage for this site is full, so your latest map changes exist only in this tab. Keep it open
-          until this goes away. Make room (delete maps you no longer need in Linkkit, then empty its trash), then try
+          until this goes away. Make room (delete maps you no longer need in LinkKit, then empty its trash), then try
           again.
         </p>
       </div>

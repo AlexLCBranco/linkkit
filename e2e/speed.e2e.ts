@@ -493,7 +493,7 @@ test("I: in a decision tree the band starts an arrow too (onto the paper: a chil
 
 /**
  * Ctrl+V with `text` on the clipboard, without touching the PC's real
- * clipboard: the key first (Linkkit's own copied boxes take it), then,
+ * clipboard: the key first (LinkKit's own copied boxes take it), then,
  * as the browser does when the key was left alone, the paste event with
  * the text. Says which of the two took it, or "none".
  */
@@ -565,7 +565,7 @@ test("J: a list pasted with a box selected adds its lines under that box; with n
   expect(await pasteText(page, "Just one line")).toBe("none");
   await expect(boxes(page)).toHaveCount(6);
 
-  // Boxes copied in Linkkit come first: Ctrl+V pastes them, not the text.
+  // Boxes copied in LinkKit come first: Ctrl+V pastes them, not the text.
   await alpha.click();
   await page.keyboard.press("Control+c");
   expect(await pasteText(page, "Blue\nPink")).toBe("boxes");

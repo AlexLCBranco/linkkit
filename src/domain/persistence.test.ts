@@ -18,7 +18,7 @@ describe("readMap", () => {
     expect(readMap(roundTrip(serializeMap(map)), fallbackPage)).toEqual({ status: "ok", map });
   });
 
-  it("keeps fields it doesn't know (a newer Linkkit's), and never the link", () => {
+  it("keeps fields it doesn't know (a newer LinkKit's), and never the link", () => {
     const map = { ...build(["a"]), future: { x: 1 }, linkedBoard: "b1" };
     const saved = roundTrip(serializeMap(map)).map;
     expect(saved.future).toEqual({ x: 1 });

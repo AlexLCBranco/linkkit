@@ -6,10 +6,10 @@ import { useViewStore, zoomOf } from "../../store/viewStore";
 import styles from "./ZoomControls.module.css";
 
 /**
- * Treekit's zoom pill: "−  100%  +"; clicking the percentage resets to
+ * TreeKit's zoom pill: "−  100%  +"; clicking the percentage resets to
  * 100%. It only sets the open map's zoom in the view store; MapCanvas
  * draws the page at it, and the page grows or shrinks (scrollbars come and
- * go) to match. No keys, as in Treekit: Ctrl + wheel and Ctrl +/− stay the
+ * go) to match. No keys, as in TreeKit: Ctrl + wheel and Ctrl +/− stay the
  * browser's own zoom.
  */
 export function ZoomControls() {

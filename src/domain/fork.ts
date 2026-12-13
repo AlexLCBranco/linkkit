@@ -6,7 +6,7 @@ import { withFreshIds } from "./templates";
 import type { Link, LinkId, LinkMap, MapId, MapNode, NodeId } from "./types";
 
 /**
- * "Fork into a new map" (Treekit's fork a branch, as its own map): a box
+ * "Fork into a new map" (TreeKit's fork a branch, as its own map): a box
  * and everything after it -- what it leads to in a tree, what it needs in
  * a connections map, folded and cut boxes included -- copied into a new
  * standalone map, so two versions can sit side by side. The original is
@@ -15,9 +15,9 @@ import type { Link, LinkId, LinkMap, MapId, MapNode, NodeId } from "./types";
  * The copy keeps the boxes' names, colours, statuses and notes, the
  * arrows between them with their labels, the sibling order, what is
  * folded, and the map's settings (direction, arrow length, hide cut). It
- * gets fresh ids, no trash, and is never linked to Boardkit (even when
+ * gets fresh ids, no trash, and is never linked to BoardKit (even when
  * the original is). In a tree the forked box becomes the start, keeping
- * its keep / maybe / cut (a start may have one, as in Treekit).
+ * its keep / maybe / cut (a start may have one, as in TreeKit).
  *
  * Named after its first (start) box, so the name follows that box until
  * renamed by hand (`followBoxName`); a blank box gives the next free

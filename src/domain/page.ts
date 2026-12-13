@@ -91,7 +91,7 @@ export function pageSize(
 }
 
 /** Start / middle / end of an axis: left-centre-right, or top-middle-bottom
-    (Treekit's names). */
+    (TreeKit's names). */
 export type Align = "start" | "center" | "end";
 
 /** Where the whole map sits on the screen, on each axis. */
@@ -181,7 +181,7 @@ export function boxBounds(map: LinkMap, sizes: ReadonlyMap<NodeId, Size>, fallba
  * the screen as one block: flush to the start, centred, or flush to the end
  * of each axis, `margin` in from the edge. If the block needs more room
  * than the screen has, the page grows to fit it (and then there is no
- * spare room to align in). Like Treekit's placeOnPage.
+ * spare room to align in). Like TreeKit's placeOnPage.
  */
 export function placeOnPage(
   layout: Pick<MapLayout, "positions" | "bounds">,

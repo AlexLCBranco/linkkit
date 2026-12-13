@@ -32,14 +32,14 @@ import styles from "./TrashPanel.module.css";
 const maps = (n: number) => `${n} ${n === 1 ? "map" : "maps"}`;
 
 /**
- * Where deleted boxes and maps go instead of vanishing (Treekit's trash
- * button, holding what Boardkit's trash holds): a header button that opens
+ * Where deleted boxes and maps go instead of vanishing (TreeKit's trash
+ * button, holding what BoardKit's trash holds): a header button that opens
  * a list to restore from, delete for good, or empty. Chrome around the
  * map, so shadcn/ui dialogs; the button itself is a CSS Module like the
  * other header buttons.
  *
  * "From this map" is the open map's own trash; "Deleted maps" is shared by
- * every map. A map linked to Boardkit has no trash of its own: its deleted
+ * every map. A map linked to BoardKit has no trash of its own: its deleted
  * boxes are in the board's trash, so the panel points there instead.
  */
 export function TrashPanel() {
@@ -72,12 +72,12 @@ export function TrashPanel() {
           {linked && (
             <section className="flex items-center gap-2 rounded-lg px-2 py-1.5">
               <p className="min-w-0 flex-1 text-sm text-muted-foreground">
-                This map is shared with Boardkit: its deleted boxes are in Boardkit's trash.
+                This map is shared with BoardKit: its deleted boxes are in BoardKit's trash.
               </p>
               <Button variant="outline" size="sm" asChild>
                 <a href={BOARDKIT_URL} target="_blank" rel="noopener">
                   <ExternalLink />
-                  Open trash in Boardkit
+                  Open trash in BoardKit
                 </a>
               </Button>
             </section>

@@ -2,18 +2,18 @@ import { takeStoredElsewhere } from "../../store/mapStore";
 import { onWroteHere } from "../../store/storedHere";
 
 /**
- * The gauntlet whiteboard shows Linkkit's maps and Boardkit's boards on one
+ * The gauntlet whiteboard shows LinkKit's maps and BoardKit's boards on one
  * page. The browser's `storage` event tells only OTHER tabs of a write, so
  * the two apps on that page tell each other here: the whiteboard passes
- * Boardkit's writes in (`keyStoredElsewhere`, as if another tab had made
- * them), and Linkkit's own writes out (`onWroteHere`).
+ * BoardKit's writes in (`keyStoredElsewhere`, as if another tab had made
+ * them), and LinkKit's own writes out (`onWroteHere`).
  */
 
 type KeyListener = (key: string) => void;
 
 const fromBoardkit = new Set<KeyListener>();
 
-/** Boardkit, on this page, stored (or removed: `removed`) storage key
+/** BoardKit, on this page, stored (or removed: `removed`) storage key
     `key`: taken in as another tab's write, and shown. */
 export function keyStoredElsewhere(key: string, removed = false): void {
   takeStoredElsewhere(key, removed);
@@ -22,7 +22,7 @@ export function keyStoredElsewhere(key: string, removed = false): void {
 
 /**
  * Calls `listener` with the key of every stored change a map shown here may
- * need to show: another tab's, Boardkit's on this page, and Linkkit's own
+ * need to show: another tab's, BoardKit's on this page, and LinkKit's own
  * (the map being edited saving, an undo from the page). `"*"`: another tab
  * cleared all of storage. Returns a stop function.
  */

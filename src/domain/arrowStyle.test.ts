@@ -15,7 +15,7 @@ import { build, buildTree } from "./testMaps";
 /**
  * The arrow style is a map setting: it goes wherever the map goes (saves,
  * exports, backups, copies, forks, templates, a linked tree's own record)
- * and never to Boardkit or Mermaid.
+ * and never to BoardKit or Mermaid.
  */
 
 const page = { width: 800, height: 600 };
@@ -61,7 +61,7 @@ describe("the arrow style setting", () => {
     expect(mergeMaps(base, mine, theirs).map).toMatchObject({ arrowStyle: "elbow", name: "Renamed" });
   });
 
-  it("stays Linkkit's own in a linked tree: kept in its view, never put on the board", () => {
+  it("stays LinkKit's own in a linked tree: kept in its view, never put on the board", () => {
     const board: BoardContent = {
       lists: { l1: { id: "l1", title: "L1" } },
       cards: {},
@@ -77,7 +77,7 @@ describe("the arrow style setting", () => {
     // A view kept before there were styles has none: straight.
     const { arrowStyle: _, ...older } = view;
     expect(boardToTree("s", "S", board, older).map.arrowStyle).toBe("straight");
-    // What goes to Boardkit carries no trace of it.
+    // What goes to BoardKit carries no trace of it.
     const written = treeToBoard(board, tree, 0);
     expect(written.ok && JSON.stringify(written.board)).not.toContain("elbow");
   });

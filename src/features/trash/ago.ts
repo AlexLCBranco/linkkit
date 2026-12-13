@@ -1,9 +1,9 @@
-// English, like every other word in the app (Treekit follows the browser's
+// English, like every other word in the app (TreeKit follows the browser's
 // language, which mixed languages on one line).
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
 /** "2 minutes ago", "yesterday": the largest unit that is at least one
-    (Treekit's). */
+    (TreeKit's). */
 export function ago(timestamp: number, now = Date.now()): string {
   const seconds = Math.round((timestamp - now) / 1000);
   const units: [Intl.RelativeTimeFormatUnit, number][] = [

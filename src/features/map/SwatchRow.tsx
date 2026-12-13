@@ -22,7 +22,7 @@ const capitalise = (word: string) => word.charAt(0).toUpperCase() + word.slice(1
 /**
  * A box's colours as one row of dots: "none" first, then the 8 palette
  * colours in key order (0, then 1-8). The box's current colour is ringed.
- * A row of dots instead of Treekit's 9-line list: a colour is picked by
+ * A row of dots instead of TreeKit's 9-line list: a colour is picked by
  * eye, and the row keeps the menu short.
  */
 export function SwatchRow({

@@ -3,15 +3,15 @@ import { parentsFirst } from "./graph";
 import type { LinkMap, NodeId } from "./types";
 
 /**
- * Keep / maybe / cut, worked out (Treekit's, widened for two parents). Only
+ * Keep / maybe / cut, worked out (TreeKit's, widened for two parents). Only
  * a box's own status is stored; whether it LOOKS cut is computed here, the
- * one definition both Linkkit and (later) Boardkit's badge use:
+ * one definition both LinkKit and (later) BoardKit's badge use:
  *
  *   A box looks cut when it is cut itself, or when every way into it comes
  *   from a box that looks cut.
  *
  * So a box with two parents stays alive while one way in is. The start may
- * be cut too (Treekit's root can): then the whole tree looks cut.
+ * be cut too (TreeKit's root can): then the whole tree looks cut.
  */
 
 let cached: { map: LinkMap; cut: ReadonlySet<NodeId> } | null = null;

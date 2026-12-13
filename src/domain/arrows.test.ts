@@ -31,7 +31,7 @@ const elbows = (b: Map<NodeId, Box>, l: Link[], direction: "TB" | "LR" = "TB", l
 const route = (routes: ReturnType<typeof elbows>, key: string) => routes.get(asLinkId(key))!;
 
 describe("straight arrows", () => {
-  it("are Linkkit's own arrows, unchanged", () => {
+  it("are LinkKit's own arrows, unchanged", () => {
     const b = boxes({ a: [0, 0], b: [200, 150] });
     const r = route(arrowRoutes(links("a>b"), b, "straight", "TB", OPTIONS), "a>b");
     const g = linkGeometry(b.get(asNodeId("a"))!, b.get(asNodeId("b"))!, OPTIONS.arrow)!;
@@ -40,7 +40,7 @@ describe("straight arrows", () => {
   });
 });
 
-describe("elbow lines (Treekit's)", () => {
+describe("elbow lines (TreeKit's)", () => {
   // p's bottom is at 20; a and b's tops at 80.
   const family = boxes({ p: [200, 0], a: [100, 100], b: [300, 100] });
 
@@ -120,7 +120,7 @@ describe("elbow lines (Treekit's)", () => {
     // Each comb still turns at one depth, inside the gap.
     expect(route(routes, "p1>a").points[1].y).toBe(turn1);
     for (const t of [turn1, turn2]) expect(t > 20 && t < 80).toBe(true);
-    // A comb on its own is left where Treekit puts it.
+    // A comb on its own is left where TreeKit puts it.
     const alone = elbows(boxes({ p: [200, 0], a: [100, 100], b: [300, 100] }), links("p>a", "p>b"));
     expect(route(alone, "p>a").points[1].y).toBe(50);
   });

@@ -11,7 +11,7 @@ import { loadTemplates, useTemplates } from "../../store/templates";
 
 /**
  * Automatic backup to a folder the user picks (File System Access API, so
- * Chrome and Edge only), copied from Boardkit's `autoBackup.ts`. A few
+ * Chrome and Edge only), copied from BoardKit's `autoBackup.ts`. A few
  * seconds after changes stop, every map is written to a new file in that
  * folder -- the same format as "Export all maps", so "Restore all maps from
  * a file" reads it -- and the oldest beyond the last 20 are deleted.
@@ -22,7 +22,7 @@ import { loadTemplates, useTemplates } from "../../store/templates";
  * stop silently: every stop is a status the menu shows, with a dot on the
  * menu's button.
  *
- * A map found damaged is held back, as in Boardkit (`domain/held.ts`):
+ * A map found damaged is held back, as in BoardKit (`domain/held.ts`):
  * each new file carries its last backed-up version forward, so its last
  * good copy never rotates out, and every other map is backed up as usual.
  */
@@ -48,7 +48,7 @@ let rerun = false;
 /** The maps as last written, so a change that changes nothing (a switch
     and back) doesn't spend one of the 20 slots on an identical file. */
 let lastWritten: string | null = null;
-/** Whether this copy of Linkkit writes the backups. With Linkkit open in
+/** Whether this copy of LinkKit writes the backups. With LinkKit open in
     several tabs and canvas frames at once, only one does (a Web Lock), or
     each would write its own file of the same maps and the 20 kept files
     would cover minutes instead of days. The others still show the status,

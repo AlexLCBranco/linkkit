@@ -2,7 +2,7 @@ import type { Bounds } from "./layout";
 import type { PageAlign } from "./page";
 import type { Size } from "./types";
 
-/** Zoom steps, the same as Treekit's and Boardkit's: 50% to 200% in 10% steps. */
+/** Zoom steps, the same as TreeKit's and BoardKit's: 50% to 200% in 10% steps. */
 export const ZOOM_MIN = 0.5;
 export const ZOOM_MAX = 2;
 const ZOOM_STEP = 0.1;
@@ -24,7 +24,7 @@ export function zoomedOut(zoom: number): number {
 /**
  * The page as drawn at `zoom`. Zoom is a magnifying glass over the page:
  * the boxes keep their places (in page units), only the drawing scales.
- * As in Treekit, what scrolls is the zoomed page: the scrolling area is the
+ * As in TreeKit, what scrolls is the zoomed page: the scrolling area is the
  * screen, and bigger (scrollbars appear) only on an axis where the zoomed
  * page does not fit. On an axis where it fits with room to spare (zoomed
  * out), it sits where the Align panel says: centred, or flush to a side.

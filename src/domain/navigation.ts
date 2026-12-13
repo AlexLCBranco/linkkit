@@ -4,7 +4,7 @@ import type { LayoutDirection, LinkMap, NodeId, Point, Size } from "./types";
 
 /**
  * Moving the selection with the arrow keys in a tree, and keeping the
- * selected box on screen. Pure: no React, no store. Treekit's
+ * selected box on screen. Pure: no React, no store. TreeKit's
  * `domain/navigation.ts`, for a tree that may have boxes with two parents.
  *
  * Moves follow the tree, not the screen: up to a parent, down into a next
@@ -21,7 +21,7 @@ export const isArrowKey = (key: string): key is ArrowKey =>
   key === "ArrowUp" || key === "ArrowDown" || key === "ArrowLeft" || key === "ArrowRight";
 
 /** Top-down, ↑ is the parent and ←/→ walk the row; left-right, ← is the
-    parent and ↑/↓ walk the column (Treekit's). */
+    parent and ↑/↓ walk the column (TreeKit's). */
 export function arrowToMove(key: ArrowKey, direction: LayoutDirection): TreeMove {
   const topDown: Record<ArrowKey, TreeMove> = { ArrowUp: "parent", ArrowDown: "child", ArrowLeft: "prev", ArrowRight: "next" };
   const leftRight: Record<ArrowKey, TreeMove> = { ArrowLeft: "parent", ArrowRight: "child", ArrowUp: "prev", ArrowDown: "next" };
@@ -116,7 +116,7 @@ export interface ScrollView {
 
 /**
  * The smallest scroll that brings a box (its centre and size, in the
- * scrolled area's pixels) plus `margin` around it into view (Treekit's).
+ * scrolled area's pixels) plus `margin` around it into view (TreeKit's).
  * Stays put when it already shows; one bigger than the view lines up with
  * its start.
  */

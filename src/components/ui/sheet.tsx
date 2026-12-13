@@ -54,9 +54,9 @@ function SheetContent({
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
-  /** Treekit: `false` for a non-modal sheet that leaves the page usable. */
+  /** TreeKit: `false` for a non-modal sheet that leaves the page usable. */
   overlay?: boolean
-  /** Treekit: where to portal to, instead of the end of `body`. */
+  /** TreeKit: where to portal to, instead of the end of `body`. */
   container?: HTMLElement | null
 }) {
   return (

@@ -2,8 +2,8 @@ import { mergeMaps, type MergeConflict } from "./merge";
 import type { LinkMap } from "./types";
 
 /**
- * Undo/redo over a stack of patches, not full snapshots (Treekit's and
- * Boardkit's design).
+ * Undo/redo over a stack of patches, not full snapshots (TreeKit's and
+ * BoardKit's design).
  *
  * Every edit in `map.ts` copies only the parts of the map it touches
  * (`nodes`, `links`, `page`, `name`) and leaves the rest at their old
@@ -12,7 +12,7 @@ import type { LinkMap } from "./types";
  * complete undo record -- no per-action undo code, and no copy of the
  * untouched parts on every step.
  *
- * Changes from outside (another tab, or Boardkit for a linked tree; step
+ * Changes from outside (another tab, or BoardKit for a linked tree; step
  * 26) don't clear the history. While the map is still exactly as the step
  * left it, the step is undone by putting its old parts back, as always.
  * Otherwise something came in from outside since, and the step is undone
@@ -23,7 +23,7 @@ import type { LinkMap } from "./types";
  * moments, and checking only the step's own parts missed outside changes
  * to the others: an arrow another tab drew to a box the step added
  * survived the undo pointing at nothing (found by `stress.test.ts`; the
- * bug Boardkit fixed in v0.0.87). Only the items the step changed go back;
+ * bug BoardKit fixed in v0.0.87). Only the items the step changed go back;
  * the rest stays as it is now. An item the step changed that was also
  * changed from outside is a conflict: the undo is refused, and that step and
  * every older one are dropped (skipping just it could make a map that never

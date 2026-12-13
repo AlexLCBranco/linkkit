@@ -6,7 +6,7 @@ import type { NodeId, Point } from "./types";
  * The timing itself (animation frames, reduced motion) is the UI's job.
  */
 
-/** Starts fast and settles gently, as Treekit's glides do. */
+/** Starts fast and settles gently, as TreeKit's glides do. */
 export const easeOut = (t: number): number => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 
 /**

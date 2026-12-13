@@ -85,7 +85,7 @@ describe("normalizeOrder", () => {
 });
 
 describe("sameShape", () => {
-  // Boardkit's two moves from the bridge e2e (4.3, 4.5): no box comes or
+  // BoardKit's two moves from the bridge e2e (4.3, 4.5): no box comes or
   // goes, so only the shape says the boxes need placing again.
   it("is the same tree after a move of places only", () => {
     const map = grown();

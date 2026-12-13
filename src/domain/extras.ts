@@ -1,8 +1,8 @@
 /**
  * Fields this build doesn't know, kept as they are (forward compatibility).
  *
- * A newer Linkkit may add a field to a map, a box, an arrow or a trash
- * entry. An older Linkkit still open in another tab reads that record,
+ * A newer LinkKit may add a field to a map, a box, an arrow or a trash
+ * entry. An older LinkKit still open in another tab reads that record,
  * changes something and saves it again: if it only copied the fields it
  * knows, the newer field would be gone. So every read keeps the unknown
  * fields of each record (`unknownFields`) on the object, every edit

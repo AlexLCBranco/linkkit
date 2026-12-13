@@ -3,7 +3,7 @@ import type { MapId } from "./types";
 
 /**
  * The index of saved maps: what the map switcher lists. Kept apart from
- * the maps themselves (like Treekit's tree registry), so listing maps never
+ * the maps themselves (like TreeKit's tree registry), so listing maps never
  * means reading and parsing every map in storage.
  *
  * Stored oldest-first (creation order); the switcher shows it newest-first.

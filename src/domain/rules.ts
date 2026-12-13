@@ -24,7 +24,7 @@ import { hasTreeShape, type LinkId, type LinkMap, type MapKind, type NodeId } fr
  *    store asks again before pasting.
  *
  * A new kind is one more entry in `RULES`, not edits spread through the UI.
- * A tree linked to a Boardkit board (`linkedBoard`) gets its own, stricter
+ * A tree linked to a BoardKit board (`linkedBoard`) gets its own, stricter
  * set (`linkedTree`): it must keep a board's shape.
  */
 
@@ -68,7 +68,7 @@ export type MoveRefusal =
   | "two-ways-in"
   /** Linked tree: a list stays a list and a card a card. */
   | "level"
-  /** Linked tree: the list already shows Boardkit's most cards. */
+  /** Linked tree: the list already shows BoardKit's most cards. */
   | "full"
   /** Bracket: the matches stay where the bracket puts them. */
   | "bracket";
@@ -214,7 +214,7 @@ const tree: KindRules = {
   },
   // A pasted box would arrive with no way into it: a loose box.
   canPaste: () => false,
-  // Every box, the start too (Treekit's root can be kept or cut): a cut
+  // Every box, the start too (TreeKit's root can be kept or cut): a cut
   // start greys the whole tree.
   canSetStatus: (map, id) => !!map.nodes[id],
   canCollapse: (map, id) => !!map.nodes[id] && Object.values(map.links).some((l) => l.from === id && map.nodes[l.to]),
@@ -234,7 +234,7 @@ const tree: KindRules = {
 };
 
 /**
- * A tree linked to a Boardkit board: the start is the board, its next steps
+ * A tree linked to a BoardKit board: the start is the board, its next steps
  * lists, theirs cards, and nothing deeper (decided, PROJECT.md's Bridge
  * mapping). So on top of the tree rules: no second way into a box (a card
  * is in one list), and no next step under a card. Every box but the start
@@ -247,7 +247,7 @@ const tree: KindRules = {
  */
 const linkedTree: KindRules = {
   ...tree,
-  // The start is the board in Boardkit, which has no status.
+  // The start is the board in BoardKit, which has no status.
   canSetStatus: (map, id) => !!map.nodes[id] && !isStart(map, id),
   canLink: (map, from, to) => {
     const verdict = tree.canLink(map, from, to);
@@ -261,7 +261,7 @@ const linkedTree: KindRules = {
   },
   // A move never changes level (decided): a card goes to another list or
   // is reordered, a list is only reordered. A list takes at most
-  // Boardkit's number of cards (counted here as the cards the tree shows;
+  // BoardKit's number of cards (counted here as the cards the tree shows;
   // the board's hidden dividers and notes are checked when it is written).
   canMove: (map, id, parent) => {
     const verdict = tree.canMove(map, id, parent);
@@ -356,7 +356,7 @@ export function nextStepRefusal(map: LinkMap, id: NodeId): string | null {
   if (map.kind === "steps") return `“${node.name || "Untitled"}” is an End step: nothing comes after it.`;
   if (map.kind === "bracket") return BRACKET_FIXED;
   if (map.kind !== "tree") return "Children need tree rules on.";
-  return `“${node.name || "Untitled"}” is a card, and cards can't have children in Boardkit.`;
+  return `“${node.name || "Untitled"}” is a card, and cards can't have children in BoardKit.`;
 }
 
 export const canMove = (map: LinkMap, id: NodeId, parent: NodeId): MoveVerdict =>
@@ -381,13 +381,13 @@ export function moveRefusalText(map: LinkMap, id: NodeId, parent: NodeId, reason
       return `${name(id)} has two parents: delete one arrow to move it elsewhere.`;
     case "level":
       if (levelOf(map, parent) === BOARD_LEVELS) {
-        return `${name(parent)} is a card, and cards can't have children in Boardkit.`;
+        return `${name(parent)} is a card, and cards can't have children in BoardKit.`;
       }
       return levelOf(map, id) === BOARD_LEVELS
-        ? `${name(id)} is a card in Boardkit: it can only go into a list.`
-        : `${name(id)} is a list in Boardkit: lists can only be reordered.`;
+        ? `${name(id)} is a card in BoardKit: it can only go into a list.`
+        : `${name(id)} is a list in BoardKit: lists can only be reordered.`;
     case "full":
-      return `${name(parent)} already has ${MAX_CARDS_PER_LIST} cards, Boardkit's most.`;
+      return `${name(parent)} already has ${MAX_CARDS_PER_LIST} cards, BoardKit's most.`;
     case "bracket":
       return BRACKET_FIXED;
   }
@@ -409,7 +409,7 @@ export function linkRefusalText(map: LinkMap, from: NodeId, to: NodeId, reason: 
     case "loop":
       return `${name(to)} already leads to ${name(from)}: that would go round in a circle.`;
     case "two-ways-in":
-      return `${name(to)} already has a parent: in Boardkit a card is in one list only.`;
+      return `${name(to)} already has a parent: in BoardKit a card is in one list only.`;
     case "end":
       return `${name(from)} is an End step: nothing comes after it.`;
     case "goes-on":

@@ -27,7 +27,7 @@ export function boxFlowNode(
     // the arrows, which need it.
     measured,
     // Until measured, React Flow hides a node. A typical box's size keeps
-    // a new box visible, so its name field takes focus at once (Treekit's).
+    // a new box visible, so its name field takes focus at once (TreeKit's).
     // Not a match: React Flow draws a node that size until measured, so a
     // bracket's first tidy would lay out every match at it. All of a
     // bracket's matches come at once, before its first tidy.

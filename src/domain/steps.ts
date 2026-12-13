@@ -594,7 +594,7 @@ export const STEP_PRESETS = ["blank", "decision", "check"] as const;
 export type StepPreset = (typeof STEP_PRESETS)[number];
 
 /**
- * A new Steps map, drawn as trees are (Elbow lines, Treekit's text):
+ * A new Steps map, drawn as trees are (Elbow lines, TreeKit's text):
  *
  *  - "blank": one empty step;
  *  - "decision": a Yes / No question with an End on each side;

@@ -70,7 +70,7 @@ test("a map bigger than the window opens with every box on screen, and opening w
     await page.reload();
     await expect(page.locator("[data-ready]")).toBeVisible(READY);
     await expect(page.locator("[data-box-id]")).toHaveCount(19);
-    // Past Linkkit's save delay (400 ms) and any glide.
+    // Past LinkKit's save delay (400 ms) and any glide.
     await page.waitForTimeout(1_500);
     expect(await boxesOffScreen(page), `boxes off screen at ${size.width}x${size.height}`).toEqual([]);
     expect(await stored(page, id), `stored map after opening at ${size.width}x${size.height}`).toBe(was);

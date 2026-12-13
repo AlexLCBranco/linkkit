@@ -12,11 +12,11 @@ function listNames(names: readonly string[]): string {
 }
 
 /**
- * Says which maps were lost when Linkkit opened: the saved list named them,
+ * Says which maps were lost when LinkKit opened: the saved list named them,
  * but their content wasn't in storage (most likely their save failed with
  * storage full, and the tab closed before "Try again"). Without this they
  * would just be gone from the list. Offers restoring from an exported file
- * here, since the menu offers that only on an empty Linkkit; a restore
+ * here, since the menu offers that only on an empty LinkKit; a restore
  * never replaces a map that is already here.
  */
 export function MissingMapsBanner() {

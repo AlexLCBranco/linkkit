@@ -18,5 +18,5 @@ export const NEW_MAP_HELP = {
   map: "A free map: boxes and arrows for what depends on what, placed wherever you like. Click a box to see what it needs and what breaks without it.",
   bracket: "A knockout tournament for 4 to 256 players. Pick each match's winner until one champion is left.",
   template: "Start from a ready-made example, or from a map you saved as a template.",
-  boardkit: "Turn a Boardkit board into a tree: lists and cards become boxes, and edits show in both apps.",
+  boardkit: "Turn a BoardKit board into a tree: lists and cards become boxes, and edits show in both apps.",
 } as const;

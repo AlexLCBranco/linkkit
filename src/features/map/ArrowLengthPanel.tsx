@@ -16,16 +16,16 @@ const PRESETS: { value: ArrowLengthPreset; label: string }[] = [
 ];
 
 const STYLES: { value: ArrowStyle; label: string; title: string; icon: LucideIcon }[] = [
-  { value: "straight", label: "Straight", title: "Straight arrows from box to box (Linkkit's)", icon: MoveRight },
-  { value: "elbow", label: "Elbow", title: "Right-angled lines from each box to the boxes after it (Treekit's)", icon: Network },
+  { value: "straight", label: "Straight", title: "Straight arrows from box to box (LinkKit's)", icon: MoveRight },
+  { value: "elbow", label: "Elbow", title: "Right-angled lines from each box to the boxes after it (TreeKit's)", icon: Network },
 ];
 
 const LABEL_STYLES: { value: LabelStyle; label: string; title: string; icon: LucideIcon }[] = [
-  { value: "linkkit", label: "Linkkit", title: "Medium-weight box names, one-line arrow labels (Linkkit's)", icon: Tag },
+  { value: "linkkit", label: "LinkKit", title: "Medium-weight box names, one-line arrow labels (LinkKit's)", icon: Tag },
   {
     value: "treekit",
-    label: "Treekit",
-    title: "Regular box names in wider boxes, a tree's start as a heading, taller arrow labels that wrap (Treekit's)",
+    label: "TreeKit",
+    title: "Regular box names in wider boxes, a tree's start as a heading, taller arrow labels that wrap (TreeKit's)",
     icon: WrapText,
   },
 ];
@@ -41,11 +41,11 @@ const wheelPixels = (e: WheelEvent) => e.deltaY * (e.deltaMode === 1 ? 33 : e.de
 /**
  * How the arrows look, and how long Tidy up makes them.
  *
- * Style: Linkkit's straight arrows, or Treekit's elbow lines. Saved with
+ * Style: LinkKit's straight arrows, or TreeKit's elbow lines. Saved with
  * the map and undoable; it moves no box.
  *
  * Label style, set apart from the arrow style: how box names and arrow
- * labels look, Linkkit's or Treekit's. Saved and undoable the same way.
+ * labels look, LinkKit's or TreeKit's. Saved and undoable the same way.
  *
  * Length: Three presets, a slider for anything
  * in between (or beyond), and the mouse wheel: scrolling over the "Arrows"

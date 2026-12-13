@@ -138,7 +138,7 @@ export function useBoxGestures(id: NodeId) {
           }
           return;
         }
-        // A tree keeps every box in its layout (Treekit's): let go on bare
+        // A tree keeps every box in its layout (TreeKit's): let go on bare
         // paper, the box (or picked boxes) glides home, leaving no step.
         if (moved && hasTreeShape(useMapStore.getState().map.kind)) {
           useMapStore.getState().cancelDrag(gesture);
