@@ -3,7 +3,7 @@ import { Pencil } from "lucide-react";
 import { memo, useEffect, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 
 import { InlineEditable } from "../../components/InlineEditable";
-import { playerName, rowAfterKey, type RowKey, type Slot } from "../../domain/bracket";
+import { homeSlot, loserSlotText, playerName, rowAfterKey, teamStarts, type RowKey, type Slot } from "../../domain/bracket";
 import { pressed } from "../../domain/shortcuts";
 import type { NodeId } from "../../domain/types";
 import { useMapStore } from "../../store/mapStore";
@@ -21,13 +21,16 @@ const keepToRow = (e: PointerEvent | MouseEvent) => e.stopPropagation();
 /**
  * One match of a bracket: a box with its two players, one row each (the
  * owner's spec: no scores). The winner's row is bold; an empty slot shows a
- * faint "—". Drawn in a box's own style (BoxView.module.css), so the
+ * faint "—", or whose loser it waits for. A filled-in bracket can mark who
+ * plays at "HOME" and give the match a text for the mouse resting on it.
+ * Drawn in a box's own style (BoxView.module.css), so the
  * selection ring, the fed-by / leads-to highlight and a colour look the
  * same as on any box.
  *
  * Mouse: clicking a player makes them the winner (their name moves on to
  * the next match); clicking the bold winner again clears it, the other
- * player switches it. A first-round row is also where names are typed: an
+ * player switches it. A row where a team starts (the first round's) is also
+ * where names are typed: an
  * empty one opens for typing on a click, a named one on a double-click or
  * its pencil. Nothing else: a bracket's boxes don't move, connect or get
  * deleted.
@@ -39,11 +42,12 @@ const keepToRow = (e: PointerEvent | MouseEvent) => e.stopPropagation();
  */
 export const MatchBox = memo(function MatchBox({ id }: NodeProps<MatchFlowNode>) {
   const nodeId = id as NodeId;
-  const round = useMapStore((s) => s.map.nodes[nodeId]?.match?.round);
+  const isMatch = useMapStore((s) => !!s.map.nodes[nodeId]?.match);
+  const text = useMapStore((s) => s.map.nodes[nodeId]?.match?.hover);
   const color = useMapStore((s) => s.map.nodes[nodeId]?.color ?? null);
   const highlight = useMapStore((s) => selectNodeHighlight(s, nodeId));
   const hover = useMapStore((s) => s.hover);
-  if (round === undefined) return null;
+  if (!isMatch) return null;
 
   const style = color ? ({ "--box-accent": `var(--palette-${color})` } as CSSProperties) : undefined;
   return (
@@ -53,6 +57,7 @@ export const MatchBox = memo(function MatchBox({ id }: NodeProps<MatchFlowNode>)
       data-colored={color ? true : undefined}
       data-highlight={highlight ?? undefined}
       style={style}
+      title={text}
       // While the mouse is on a match, its path lights up (selectFocus); on
       // a player's row, only that player's path (PlayerRow).
       onPointerEnter={() => hover(nodeId)}
@@ -61,8 +66,8 @@ export const MatchBox = memo(function MatchBox({ id }: NodeProps<MatchFlowNode>)
       {/* React Flow only draws an edge between nodes that have handles
           (see BoxView); arrows are drawn box to box by LinkEdgeView. */}
       <Handle type="target" position={Position.Left} className={boxStyles.handle} isConnectable={false} />
-      <PlayerRow match={nodeId} slot={0} typed={round === 1} />
-      <PlayerRow match={nodeId} slot={1} typed={round === 1} />
+      <PlayerRow match={nodeId} slot={0} />
+      <PlayerRow match={nodeId} slot={1} />
       <Handle type="source" position={Position.Right} className={boxStyles.handle} isConnectable={false} />
     </div>
   );
@@ -71,14 +76,20 @@ export const MatchBox = memo(function MatchBox({ id }: NodeProps<MatchFlowNode>)
 interface PlayerRowProps {
   readonly match: NodeId;
   readonly slot: Slot;
-  /** A first-round row: its name is typed here. */
-  readonly typed: boolean;
 }
 
 /** One player's row: reads only its own slot, name and result. */
-function PlayerRow({ match, slot, typed }: PlayerRowProps) {
+function PlayerRow({ match, slot }: PlayerRowProps) {
+  // A team starts here (the first round): its name is typed here.
+  const typed = useMapStore((s) => {
+    const m = s.map.nodes[match]?.match;
+    return !!m && teamStarts(m, slot);
+  });
   const player = useMapStore((s) => s.map.nodes[match]?.match?.slots[slot] ?? null);
   const name = useMapStore((s) => playerName(s.map, player));
+  const waitsFor = useMapStore((s) => loserSlotText(s.map, match, slot));
+  const isHome = useMapStore((s) => homeSlot(s.map, match) === slot);
+  const text = useMapStore((s) => s.map.nodes[match]?.match?.hover);
   const isWinner = useMapStore((s) => player !== null && s.map.nodes[match]?.match?.winner === player);
   const isLoser = useMapStore((s) => {
     const winner = s.map.nodes[match]?.match?.winner;
@@ -157,6 +168,8 @@ function PlayerRow({ match, slot, typed }: PlayerRowProps) {
     if (to) focusPlayerRow(to);
   };
 
+  const does = waitsFor ?? (typed && !name ? "Type a name" : isWinner ? "Winner: click to clear" : "Click to make the winner");
+
   return (
     <div
       className={styles.row}
@@ -176,13 +189,19 @@ function PlayerRow({ match, slot, typed }: PlayerRowProps) {
         // in view and the fed-by / leads-to highlight follows.
         onFocus={() => select(match)}
         aria-pressed={isWinner}
-        aria-label={name ? `${name}${isWinner ? ", winner" : ""}` : "Empty slot"}
-        title={typed && !name ? "Type a name" : isWinner ? "Winner: click to clear" : "Click to make the winner"}
+        aria-label={name ? `${name}${isHome ? ", at home" : ""}${isWinner ? ", winner" : ""}` : (waitsFor ?? "Empty slot")}
+        // The row's own title would hide the match's, so it carries both.
+        title={text ? `${text}\n${does}` : does}
       >
         <span className={styles.name} data-empty={!name || undefined}>
-          {name || "—"}
+          {name || waitsFor || "—"}
         </span>
       </button>
+      {isHome && (
+        <span className={styles.home} title="Plays at home" aria-hidden>
+          HOME
+        </span>
+      )}
       {typed && name && (
         <button
           type="button"

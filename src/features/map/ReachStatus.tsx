@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronRight, Lightbulb } from "lucide-react";
 import { useSyncExternalStore, type ReactNode } from "react";
 
-import { matchTitle } from "../../domain/bracket";
+import { isLoserLink, matchTitle } from "../../domain/bracket";
 import { REACH_MEANINGS, reachCounts } from "../../domain/reach";
 import type { MapKind } from "../../domain/types";
 import { useGallery } from "../../store/gallery";
@@ -44,6 +44,7 @@ export function ReachStatus() {
     const focus = selectFocus(s);
     return !focus ? undefined : s.map.kind === "bracket" ? matchTitle(s.map, focus) : s.map.nodes[focus]?.name;
   });
+  const hasLosers = useMapStore((s) => s.map.kind === "bracket" && Object.values(s.map.links).some((l) => isLoserLink(s.map, l)));
   const picked = useMapStore((s) => s.group.length);
   // A first visit (the untouched starter example) or an empty map points
   // to the gallery, where the examples are: one click to another one.
@@ -65,7 +66,7 @@ export function ReachStatus() {
   if (!reach) {
     return (
       <Tips>
-        <span className={styles.hint}>{linked ? LINKED_HINT : HINTS[kind]}</span>
+        <span className={styles.hint}>{linked ? LINKED_HINT : hasLosers ? `${HINTS[kind]} A dashed line shows where the loser goes.` : HINTS[kind]}</span>
         {offerTemplates && (
           <button type="button" className={styles.templates} onClick={() => useGallery.getState().setOpen(true)}>
             Start from a template or example…

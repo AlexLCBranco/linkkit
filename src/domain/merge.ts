@@ -3,7 +3,7 @@ import { isOrdered, normalizeOrder } from "./order";
 import { basicLinkCheck } from "./rules";
 import { trashEntryId } from "./trash";
 import { repairTree } from "./tree";
-import { repairBracket } from "./bracket";
+import { repairBracket, settleResults, teamStarts, type Slot } from "./bracket";
 import type { Link, LinkId, LinkMap, MapNode, NodeId, SiblingOrder, TrashEntry } from "./types";
 
 /**
@@ -30,7 +30,9 @@ import type { Link, LinkId, LinkMap, MapNode, NodeId, SiblingOrder, TrashEntry }
  *  - a box, one field at a time: its name, its colour, its status, its
  *    notes, its place (x and y together). A box renamed here and moved there keeps
  *    both changes. A box deleted on one side and changed on the other
- *    stays as the other tab has it (deleted, or there);
+ *    stays as the other tab has it (deleted, or there). A bracket's match
+ *    has two more: its result, and how it is set up; who is in its slots
+ *    follows from the results (`settleResults`);
  *  - an arrow, whole (its ends and its label);
  *  - where a box sits among its parent's next steps (trees): re-applied
  *    next to the same neighbour, not at an index, so a box the other tab
@@ -166,7 +168,14 @@ const BOX_FIELDS = {
   notes: (n: MapNode) => n.notes ?? "",
   url: (n: MapNode) => n.url ?? "",
   place: (n: MapNode) => ({ x: n.x, y: n.y }),
+  setup: (n: MapNode) => n.match && { ...n.match, winner: null, slots: ownSlots(n) },
+  result: (n: MapNode) => n.match?.winner ?? null,
 } as const;
+
+/** A match's slots with only the teams that start there: the others follow
+    from earlier results. */
+const ownSlots = ({ match }: MapNode) =>
+  match!.slots.map((p, s) => (teamStarts(match!, s as Slot) ? p : null));
 
 /** Writes one of `BOX_FIELDS` from `from` into `into`. */
 function withField(into: MapNode, from: MapNode, field: keyof typeof BOX_FIELDS): MapNode {
@@ -183,6 +192,10 @@ function withField(into: MapNode, from: MapNode, field: keyof typeof BOX_FIELDS)
       return withUrl(into, from.url);
     case "place":
       return { ...into, x: from.x, y: from.y };
+    case "setup":
+      return from.match ? { ...into, match: { ...from.match, winner: into.match?.winner ?? null } } : into;
+    case "result":
+      return into.match ? { ...into, match: { ...into.match, winner: from.match?.winner ?? null } } : into;
   }
 }
 
@@ -225,7 +238,7 @@ function mergeNodes(base: LinkMap, mine: LinkMap, theirs: LinkMap, conflicts: Me
       else if (!sameValue(read(mineNode), read(theirNode))) clash = true;
     }
     nodes[id] = node;
-    if (clash) conflicts.push({ kind: "box", title: nameOf(theirNode, "A box") });
+    if (clash) conflicts.push({ kind: "box", title: nameOf(theirNode, theirNode.match ? "A match" : "A box") });
   }
   return { nodes, keptBack };
 }
@@ -400,7 +413,10 @@ export function mergeMaps(base: LinkMap, mine: LinkMap, theirs: LinkMap): MapMer
   // Two tabs can each set a result that is fine alone (a winner moved on
   // in one, a result changed under it in the other): put the bracket back
   // in order. Its matches are fixed, so they are always whole here.
-  if (map.kind === "bracket") map = repairBracket(map)?.map ?? map;
+  if (map.kind === "bracket") {
+    map = settleResults(map, [mine, theirs]);
+    map = repairBracket(map)?.map ?? map;
+  }
 
   // One name per item, in the order found.
   const named = new Set<string>();

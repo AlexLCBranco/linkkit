@@ -1,4 +1,4 @@
-import { pathTo, type Slot } from "./bracket";
+import { hasOwnFeeds, pathTo, stepKey, tracePath, type Slot } from "./bracket";
 import type { Link, LinkMap, MapKind, NodeId } from "./types";
 
 /**
@@ -73,6 +73,9 @@ export interface Reach {
   /** Which way teal walked (from the map's kind). */
   readonly tealWalk: Walk;
   readonly teal: ReadonlySet<NodeId>;
+  /** A filled-in bracket only: the arrows teal may light (`stepKey`), since
+      two leave one match, the winner's and the loser's. */
+  readonly tealSteps?: ReadonlySet<string>;
   /** Every box in the orange group, including any also in teal (possible
       only inside a loop). */
   readonly orange: ReadonlySet<NodeId>;
@@ -131,12 +134,16 @@ export function reachOf(
     for (const start of starts) for (const id of from(start)) if (!picked.has(id)) out.add(id);
     return out;
   };
+  const row = starts.length === 1 ? slot : null;
   return {
     selected: starts[0],
     picked,
     tealWalk,
+    ...(map.kind === "bracket" && hasOwnFeeds(map)
+      ? { tealSteps: new Set(starts.flatMap((id) => [...tracePath(map, id, row).steps])) }
+      : {}),
     // A bracket follows its players' path back, not every feeding match.
-    teal: gather((id) => (map.kind === "bracket" ? pathTo(map, id, starts.length === 1 ? slot : null) : walk(map, id, tealWalk))),
+    teal: gather((id) => (map.kind === "bracket" ? pathTo(map, id, row) : walk(map, id, tealWalk))),
     orange: orangeWords ? gather((id) => walk(map, id, opposite(tealWalk))) : new Set(),
     rest: fadesRest ? "faded" : "plain",
   };
@@ -161,7 +168,8 @@ function onPath(link: Link, picked: ReadonlySet<NodeId>, group: ReadonlySet<Node
 
 /** An arrow lights up when it lies on a path the highlight follows. */
 export function linkHighlight(reach: Reach, link: Link): LinkHighlight {
-  const { picked, tealWalk } = reach;
+  const { picked, tealWalk, tealSteps } = reach;
+  if (tealSteps && !tealSteps.has(stepKey(link.from, link.to))) return reach.rest;
   if (onPath(link, picked, reach.teal, tealWalk)) return "teal";
   if (onPath(link, picked, reach.orange, opposite(tealWalk))) return "orange";
   return reach.rest;

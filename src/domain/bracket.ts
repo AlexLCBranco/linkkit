@@ -1,6 +1,6 @@
 import { createLinkId, createNodeId, createPlayerId } from "./ids";
 import { cleanName, createMap } from "./map";
-import type { Link, LinkId, LinkMap, MapId, MapNode, Match, NodeId, Player, PlayerId, Size } from "./types";
+import type { Link, LinkId, LinkMap, MapId, MapNode, Match, NodeId, Player, PlayerId, Size, SlotFeed } from "./types";
 
 /**
  * Bracket mode: a single-elimination tournament, on the same boxes and
@@ -19,6 +19,12 @@ import type { Link, LinkId, LinkMap, MapId, MapNode, Match, NodeId, Player, Play
  * shows everywhere the player has reached. Match `index` of round `r`
  * feeds match `index >> 1` of round `r + 1`, into slot `index & 1`; the
  * arrows (match -> the match it feeds) only draw that.
+ *
+ * A filled-in bracket (`filledBracket.ts`: a play-in, teams that start in a
+ * later round) says so itself instead: each of its matches holds who comes
+ * into its two slots (`Match.feeds`), the winner or the loser of any
+ * earlier match, or a team. `slotFeed` and `outlets` answer for both, and
+ * everything else here goes through them.
  */
 
 export const BRACKET_SIZES = [4, 8, 16, 32, 64, 128, 256] as const;
@@ -64,12 +70,104 @@ export function matchGrid(map: LinkMap): NodeId[][] {
 /** How many players the bracket is for. */
 export const bracketSize = (map: LinkMap): number => (matchGrid(map)[0]?.length ?? 0) * 2;
 
-/** The match `id` feeds, and which of its slots, or `null` for the final. */
-export function nextMatch(map: LinkMap, id: NodeId): { readonly id: NodeId; readonly slot: Slot } | null {
+/** Each round's name, first round first: the ones a filled-in bracket was
+    given, else the usual ones. In a bracket whose rounds don't halve, only
+    the rounds that do up to the final get "Semifinals" and the like. */
+export function roundTitles(map: LinkMap): string[] {
+  const grid = matchGrid(map);
+  const usual = roundNames(2 ** grid.length);
+  return Array.from(grid, (column, r) => {
+    const given = map.roundNames?.[r];
+    if (given) return given;
+    return !column || column.length === 2 ** (grid.length - 1 - r) ? usual[r] : `Round ${r + 1}`;
+  });
+}
+
+/** Whether this is a filled-in bracket: its matches say themselves who
+    comes into them (`Match.feeds`). */
+export const hasOwnFeeds = (map: LinkMap): boolean => Object.values(map.nodes).some((n) => n.match?.feeds);
+
+const TEAM: SlotFeed = { from: "team" };
+
+/** Who comes into slot `slot` of match `id`; `null` when the match that
+    decides it isn't on the map (its round is hidden). `grid`: the map's
+    `matchGrid`, when the caller has it. */
+export function slotFeed(map: LinkMap, id: NodeId, slot: Slot, grid?: NodeId[][]): SlotFeed | null {
   const match = matchOf(map, id);
   if (!match) return null;
-  const next = matchGrid(map)[match.round]?.[match.index >> 1];
-  return next ? { id: next, slot: (match.index & 1) as Slot } : null;
+  if (match.feeds) {
+    const feed = match.feeds[slot];
+    return feed.from === "team" || matchOf(map, feed.match) ? feed : null;
+  }
+  if (match.round === 1) return TEAM;
+  const feeder = (grid ?? matchGrid(map))[match.round - 2]?.[match.index * 2 + slot];
+  return feeder ? { from: "winner", match: feeder } : null;
+}
+
+/** Whether a team starts in this slot, so its name is typed there. */
+export const teamStarts = (match: Match, slot: Slot): boolean =>
+  match.feeds ? match.feeds[slot].from === "team" : match.round === 1;
+
+/** One place a match sends a player to: slot `slot` of match `id`. */
+export interface Outlet {
+  readonly id: NodeId;
+  readonly slot: Slot;
+  readonly takes: "winner" | "loser";
+}
+
+/** Every place match `id` sends a player to: its winner, and in a filled-in
+    bracket maybe its loser too. None for the final. */
+export function outlets(map: LinkMap, id: NodeId): Outlet[] {
+  const match = matchOf(map, id);
+  if (!match) return [];
+  if (!match.feeds) {
+    const next = matchGrid(map)[match.round]?.[match.index >> 1];
+    return next ? [{ id: next, slot: (match.index & 1) as Slot, takes: "winner" }] : [];
+  }
+  const out: Outlet[] = [];
+  for (const node of Object.values(map.nodes)) {
+    node.match?.feeds?.forEach((feed, slot) => {
+      if (feed.from !== "team" && feed.match === id) out.push({ id: node.id, slot: slot as Slot, takes: feed.from });
+    });
+  }
+  return out;
+}
+
+/** The match the winner of `id` goes on to, and which of its slots, or
+    `null` for the final. */
+export function nextMatch(map: LinkMap, id: NodeId): { readonly id: NodeId; readonly slot: Slot } | null {
+  const next = outlets(map, id).find((o) => o.takes === "winner");
+  return next ? { id: next.id, slot: next.slot } : null;
+}
+
+/** Who a match sends on: its winner, its loser, or `null` while not played. */
+function sentOn(match: Match, takes: "winner" | "loser"): PlayerId | null {
+  if (match.winner === null || takes === "winner") return match.winner;
+  return match.slots.find((p) => p !== match.winner) ?? null;
+}
+
+/** Whether the arrow `link` shows where a match's loser goes. */
+export const isLoserLink = (map: LinkMap, link: Pick<Link, "from" | "to">): boolean =>
+  !!matchOf(map, link.to)?.feeds?.some((feed) => feed.from === "loser" && feed.match === link.from);
+
+/** The slot of the team that plays at home, or `null`: nobody is marked,
+    a team isn't known yet, or neither seed is better. */
+export function homeSlot(map: LinkMap, id: NodeId): Slot | null {
+  const match = matchOf(map, id);
+  if (match?.home !== "better-seed") return null;
+  const [top, bottom] = match.slots.map((p) => (p ? map.players?.[p]?.seed : undefined));
+  if (top === undefined || bottom === undefined || top === bottom) return null;
+  return top < bottom ? 0 : 1;
+}
+
+/** What an empty slot waiting for a loser says: "Loser of Ann v Bob".
+    `null` for any other slot (it shows a dash). */
+export function loserSlotText(map: LinkMap, id: NodeId, slot: Slot): string | null {
+  const match = matchOf(map, id);
+  const feed = match?.feeds?.[slot];
+  if (!match || feed?.from !== "loser" || !isEmptySlot(map, match.slots[slot])) return null;
+  const known = matchOf(map, feed.match)?.slots.every((p) => !isEmptySlot(map, p));
+  return known ? `Loser of ${matchTitle(map, feed.match)}` : "Loser of an earlier match";
 }
 
 /**
@@ -80,9 +178,17 @@ export function nextMatch(map: LinkMap, id: NodeId): { readonly id: NodeId; read
  * With a `slot` (the row under the mouse), only that row's player's path,
  * winner or not: the two rows' paths are separate (owner's call, 2026-10-17).
  */
-export function pathTo(map: LinkMap, id: NodeId, slot: Slot | null = null): Set<NodeId> {
+export const pathTo = (map: LinkMap, id: NodeId, slot: Slot | null = null): Set<NodeId> => tracePath(map, id, slot).matches;
+
+/** One arrow's two ends as one text, to look it up in `tracePath`'s `steps`. */
+export const stepKey = (from: NodeId, to: NodeId): string => `${from}>${to}`;
+
+/** `pathTo`, with the arrows taken too (`steps`): in a filled-in bracket a
+    match has two arrows out, and only the one the player took lights up. */
+export function tracePath(map: LinkMap, id: NodeId, slot: Slot | null = null): { matches: Set<NodeId>; steps: Set<string> } {
   const grid = matchGrid(map);
-  const out = new Set<NodeId>();
+  const matches = new Set<NodeId>();
+  const steps = new Set<string>();
   // `player`: the one player to follow back from `at`, or `null` for both
   // slots. `only`: just this slot of `at`.
   const visit = (at: NodeId, player: PlayerId | null, only: Slot | null = null): void => {
@@ -90,14 +196,15 @@ export function pathTo(map: LinkMap, id: NodeId, slot: Slot | null = null): Set<
     if (!match) return;
     match.slots.forEach((p, s) => {
       if (only !== null ? s !== only : player && p !== player) return;
-      const feeder = grid[match.round - 2]?.[match.index * 2 + s];
-      if (!feeder) return;
-      out.add(feeder);
-      visit(feeder, p);
+      const feed = slotFeed(map, at, s as Slot, grid);
+      if (!feed || feed.from === "team") return;
+      matches.add(feed.match);
+      steps.add(stepKey(feed.match, at));
+      visit(feed.match, p);
     });
   };
   visit(id, slot === null ? (matchOf(map, id)?.winner ?? null) : null, slot);
-  return out;
+  return { matches, steps };
 }
 
 /** The final's winner, or `null`. */
@@ -110,21 +217,22 @@ export function champion(map: LinkMap): PlayerId | null {
 /** A player's name ("" when not typed yet, or no such player). */
 export const playerName = (map: LinkMap, id: PlayerId | null): string => (id && map.players?.[id]?.name) || "";
 
-/** One typed slot of the first round. */
+/** One slot where a team starts, so its name is typed there. */
 export interface FirstRoundSlot {
   readonly match: NodeId;
   readonly slot: Slot;
   readonly player: PlayerId;
 }
 
-/** The first round's slots top to bottom: the order Enter / Tab and a
-    paste walk through. */
+/** The first round's slots top to bottom (in a filled-in bracket, then the
+    teams that start in a later round): the order Enter / Tab and a paste
+    walk through. */
 export function firstRoundSlots(map: LinkMap): FirstRoundSlot[] {
   const out: FirstRoundSlot[] = [];
-  for (const id of matchGrid(map)[0] ?? []) {
-    const match = matchOf(map, id);
-    match?.slots.forEach((player, slot) => {
-      if (player) out.push({ match: id, slot: slot as Slot, player });
+  for (const id of matchGrid(map).flat()) {
+    const match = matchOf(map, id)!;
+    match.slots.forEach((player, slot) => {
+      if (player && teamStarts(match, slot as Slot)) out.push({ match: id, slot: slot as Slot, player });
     });
   }
   return out;
@@ -132,16 +240,17 @@ export function firstRoundSlots(map: LinkMap): FirstRoundSlot[] {
 
 const linkOf = (id: LinkId, from: NodeId, to: NodeId): Link => ({ id, from, to, label: "" });
 
-/** The arrows a bracket's matches call for: each match to the one it feeds. */
-function bracketLinks(map: LinkMap, newLinkId: () => LinkId): Record<LinkId, Link> {
+/** The arrows a bracket's matches call for: each match to every one it
+    feeds, its winner's and its loser's. */
+export function bracketLinks(map: LinkMap, newLinkId: () => LinkId): Record<LinkId, Link> {
   const kept = new Map<string, LinkId>();
-  for (const link of Object.values(map.links)) kept.set(`${link.from}>${link.to}`, link.id);
+  for (const link of Object.values(map.links)) kept.set(stepKey(link.from, link.to), link.id);
   const links: Record<LinkId, Link> = {};
   for (const node of Object.values(map.nodes)) {
-    const next = nextMatch(map, node.id);
-    if (!next) continue;
-    const id = kept.get(`${node.id}>${next.id}`) ?? newLinkId();
-    links[id] = linkOf(id, node.id, next.id);
+    for (const next of outlets(map, node.id)) {
+      const id = kept.get(stepKey(node.id, next.id)) ?? newLinkId();
+      links[id] = linkOf(id, node.id, next.id);
+    }
   }
   return links;
 }
@@ -238,9 +347,10 @@ const withMatch = (nodes: Record<NodeId, MapNode>, id: NodeId, change: Partial<M
 
 /**
  * Sets (or with `null` clears) a match's result. The winner moves into the
- * next match's slot; if that match had a result, it no longer stands (one
- * of its players changed), so it is cleared, and so on to the final:
- * every later result on the path (owner's call, 2026-10-16). `cleared`
+ * next match's slot (and in a filled-in bracket the loser into its own); if
+ * a match it changed had a result, that no longer stands (one of its
+ * players changed), so it is cleared, and so on to the final: every later
+ * result on the path (owner's call, 2026-10-16), no others. `cleared`
  * counts those later results. The same map when nothing changes; `null`
  * when refused (not one of the match's players, or a slot is empty).
  */
@@ -253,17 +363,19 @@ export function setWinner(map: LinkMap, id: NodeId, winner: PlayerId | null): Re
   withMatch(nodes, id, { winner });
   const moved = { ...map, nodes };
   let cleared = 0;
-  let at = id;
-  let advancing = winner;
-  for (let next = nextMatch(moved, at); next; next = nextMatch(moved, at)) {
-    const ahead = nodes[next.id].match!;
-    const slots: [PlayerId | null, PlayerId | null] = [...ahead.slots];
-    slots[next.slot] = advancing;
-    withMatch(nodes, next.id, { slots, winner: null });
-    if (ahead.winner === null) break;
-    cleared++;
-    at = next.id;
-    advancing = null;
+  const changed = [id];
+  let at: NodeId | undefined;
+  while ((at = changed.pop()) !== undefined) {
+    for (const next of outlets(moved, at)) {
+      const ahead = nodes[next.id].match!;
+      const slots: [PlayerId | null, PlayerId | null] = [...ahead.slots];
+      slots[next.slot] = sentOn(nodes[at].match!, next.takes);
+      if (slots[next.slot] === ahead.slots[next.slot]) continue;
+      withMatch(nodes, next.id, { slots, winner: null });
+      if (ahead.winner === null) continue;
+      cleared++;
+      changed.push(next.id);
+    }
   }
   return { map: moved, cleared };
 }
@@ -287,15 +399,76 @@ export const clearedText = (cleared: number): string | null =>
   cleared === 0 ? null : `Cleared ${cleared} later ${cleared === 1 ? "result" : "results"}`;
 
 /**
+ * After two versions of a bracket were merged result by result: every slot
+ * set from the results before it, and a result kept only if one of the
+ * `versions` had it between the same two players. A result between players
+ * who no longer meet is cleared, as `setWinner` does.
+ */
+export function settleResults(map: LinkMap, versions: readonly LinkMap[]): LinkMap {
+  const grid = matchGrid(map);
+  const nodes = { ...map.nodes };
+  const settled = { ...map, nodes };
+  for (const id of grid.flat()) {
+    const match = nodes[id].match!;
+    const slots = match.slots.map((p, s) => {
+      const feed = slotFeed(settled, id, s as Slot, grid);
+      return !feed || feed.from === "team" ? p : sentOn(nodes[feed.match].match!, feed.from);
+    }) as [PlayerId | null, PlayerId | null];
+    const stands = versions.some((v) => {
+      const had = matchOf(v, id);
+      return had?.winner === match.winner && had.slots[0] === slots[0] && had.slots[1] === slots[1];
+    });
+    withMatch(nodes, id, { slots, winner: stands ? match.winner : null });
+  }
+  return settled;
+}
+
+/** Whether a filled-in bracket's matches fit together: no place missing in
+    any round, everyone comes from an earlier round, a match sends its
+    winner (and its loser) to one place at most and never both to the same
+    match, and every winner before the last round goes on. */
+export function feedsFit(map: LinkMap): boolean {
+  const grid = matchGrid(map);
+  const sent = new Set<string>();
+  for (let r = 0; r < grid.length; r++) {
+    const column = grid[r] ?? [];
+    if (column.length === 0) return false;
+    for (let i = 0; i < column.length; i++) {
+      const feeds = column[i] && matchOf(map, column[i])!.feeds;
+      if (!feeds) return false;
+      for (const feed of feeds) {
+        if (feed.from === "team") continue;
+        const feeder = matchOf(map, feed.match);
+        const key = `${feed.from}:${feed.match}`;
+        if (!feeder || feeder.round > r || sent.has(key)) return false;
+        sent.add(key);
+      }
+      const [a, b] = feeds;
+      if (a.from !== "team" && b.from !== "team" && a.match === b.match) return false;
+    }
+  }
+  return grid.slice(0, -1).every((column) => column.every((id) => sent.has(`winner:${id}`)));
+}
+
+/** Whether a plain bracket's matches are all there: a size it can have,
+    and each round half of the one before. */
+function isWholePlain(grid: NodeId[][]): boolean {
+  const first = grid[0]?.length ?? 0;
+  if (!(BRACKET_SIZES as readonly number[]).includes(first * 2) || grid.length !== roundsFor(first * 2)) return false;
+  return grid.every((column, r) => column.length === first >> r && Array.from(column).every(Boolean));
+}
+
+/**
  * Puts a saved bracket back in order, or `null` when its matches don't
  * form a whole bracket (a size other than 4-256, a match missing, out of
- * place or there twice): there is no telling what was meant, so the
- * caller treats it as unreadable instead of guessing.
+ * place or there twice; for a filled-in one, `feedsFit`): there is no
+ * telling what was meant, so the caller treats it as unreadable instead of
+ * guessing.
  *
  * Repairs, each one fix, walked from the first round on so a fix flows
- * down the path: a box that isn't a match is dropped; a first-round slot
- * with no player (or one another slot already has) gets a new player with
- * no name; a later slot that disagrees with the result before it is set
+ * down the path: a box that isn't a match is dropped; a team's slot (the
+ * first round's) with no player (or one another slot already has) gets a
+ * new player with no name; a later slot that disagrees with the result before it is set
  * to it; a winner that isn't one of the match's two players, or a match
  * with a slot changed above, loses its result -- and with it everything
  * after (its winner's slot ahead now disagrees). Players no slot holds
@@ -308,34 +481,29 @@ export function repairBracket(map: LinkMap, ids: BracketIds = NEW_IDS): { map: L
     if (node.match) nodes[node.id] = node;
     else fixes++;
   }
-  const grid = matchGrid({ ...map, nodes });
-  const first = grid[0]?.length ?? 0;
-  if (!(BRACKET_SIZES as readonly number[]).includes(first * 2)) return null;
-  const rounds = roundsFor(first * 2);
-  let count = 0;
-  for (let r = 0; r < rounds; r++) {
-    for (let i = 0; i < first >> r; i++) if (!grid[r]?.[i]) return null;
-    count += first >> r;
-  }
-  if (Object.keys(nodes).length !== count) return null;
+  // Reads `nodes` as it is repaired below.
+  const now: LinkMap = { ...map, nodes };
+  const grid = matchGrid(now);
+  if (!(hasOwnFeeds(now) ? feedsFit(now) : isWholePlain(grid))) return null;
+  if (Object.keys(nodes).length !== grid.flat().length) return null;
 
   const players: Record<PlayerId, Player> = {};
   const saved = map.players ?? {};
-  for (let r = 0; r < rounds; r++) {
-    for (let i = 0; i < first >> r; i++) {
-      const id = grid[r][i];
+  for (const column of grid) {
+    for (const id of column) {
       const match = nodes[id].match!;
       const slots: [PlayerId | null, PlayerId | null] = [...match.slots];
       let changed = false;
       for (const s of [0, 1] as const) {
         let want: PlayerId | null;
-        if (r === 0) {
+        const feed = slotFeed(now, id, s, grid)!;
+        if (feed.from === "team") {
           const player = slots[s];
           want = player && saved[player] && !players[player] ? player : ids.player();
           if (want !== player) players[want] = { id: want, name: "" };
           else players[want] = saved[want];
         } else {
-          want = nodes[grid[r - 1][2 * i + s]].match!.winner;
+          want = sentOn(nodes[feed.match].match!, feed.from);
         }
         if (want !== slots[s]) {
           slots[s] = want;
@@ -389,8 +557,8 @@ export function rowAfterKey(map: LinkMap, from: RowSpot, key: RowKey): RowSpot |
     const next = nextMatch(map, from.match);
     return next ? { match: next.id, slot: 0 } : null;
   }
-  const feeder = matchGrid(map)[match.round - 2]?.[match.index * 2 + from.slot];
-  return feeder ? { match: feeder, slot: 0 } : null;
+  const feed = slotFeed(map, from.match, from.slot);
+  return feed && feed.from !== "team" ? { match: feed.match, slot: 0 } : null;
 }
 
 /** Where the row keys start when no row has keyboard focus yet (after

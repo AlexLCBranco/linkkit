@@ -1,3 +1,4 @@
+import { fillBracket, type FilledBracket } from "../../domain/filledBracket";
 import { createMapId } from "../../domain/ids";
 import { createMap, duplicateMap } from "../../domain/map";
 import { copyName } from "../../domain/registry";
@@ -5,6 +6,7 @@ import type { LinkMap } from "../../domain/types";
 import { numberedName, UNTITLED_MAP } from "../../domain/names";
 import { hasTreeShape, type MapId, type NodeId, type Point, type Size } from "../../domain/types";
 import { WHITEBOARD_ADD } from "../../features/map/layoutConfig";
+import { placeBracket } from "../../features/map/placeBracket";
 import { boxSizes, MAP_PAGE_ATTRIBUTE } from "../../features/map/pageMarkers";
 import { setEmbedStatus } from "../../store/embed";
 import { mapFromBoard } from "../../domain/bridge";
@@ -46,6 +48,48 @@ export function createWhiteboardMap(again?: { readonly id: string; readonly name
 }
 
 /**
+ * A new bracket from a list of teams and matches (`FilledBracket`: an NBA
+ * play-in, a cup), the results already known filled in, stored at once so
+ * LinkKit lists it. Nothing is opened. `refused`: why not, when the list
+ * has a mistake or it could not be stored (storage full).
+ */
+export function createFilledWhiteboardBracket(
+  filled: FilledBracket,
+): { readonly id: string; readonly name: string } | { readonly refused: string } {
+  const name = numberedName(filled.name, peekMapList().map((m) => m.name));
+  const made = fillBracket(createMapId(), newPageSize(), { ...filled, name });
+  if ("refused" in made) return made;
+  return writeWhiteboardMap(placeBracket(made.map)) ? { id: made.map.id, name } : { refused: STORAGE_FULL };
+}
+
+/**
+ * Puts bracket `id` back to `filled` (the list it was made from, or a newer
+ * one): its teams, matches and known results, every pick since gone. Its
+ * name stays. One undo step (`onMapHistory`, `undoMap`), whether the
+ * bracket is being edited or not. Why not, as text, or `null` when done.
+ */
+export function resetFilledWhiteboardBracket(id: string, filled: FilledBracket): { readonly refused: string } | null {
+  const wasOpen = useMapStore.getState().map.id === id;
+  if (!openWhiteboardMap(id)) return { refused: "That map is no longer in LinkKit." };
+  try {
+    const { map, replaceBracket } = useMapStore.getState();
+    if (map.kind !== "bracket") return { refused: "That map isn't a bracket." };
+    const made = fillBracket(map.id, map.page, { ...filled, name: map.name }, map);
+    if ("refused" in made) return made;
+    // The page's own settings stay as they are.
+    const { nodes, links, players, roundNames } = made.map;
+    const { roundNames: _, ...kept } = map;
+    replaceBracket(placeBracket({ ...kept, nodes, links, players, ...(roundNames ? { roundNames } : {}) }));
+    flushSave();
+    return null;
+  } finally {
+    if (!wasOpen) closeOpenMap();
+  }
+}
+
+const STORAGE_FULL = "The map could not be saved: this browser's storage is full.";
+
+/**
  * Deletes a map made with `createWhiteboardMap` again, if it is still
  * exactly as made: no boxes, nothing in its trash, still under `name`.
  * Never the last map (LinkKit always keeps one). True when it was deleted.
@@ -80,7 +124,7 @@ export function createLinkedWhiteboardMap(boardId: string): { readonly id: strin
   saveMap(map);
   if (useSaveHealth.getState().failing.includes(mapKey(map.id))) {
     deleteStoredMap(map.id);
-    return { refused: "The map could not be saved: this browser's storage is full." };
+    return { refused: STORAGE_FULL };
   }
   return { id: map.id };
 }

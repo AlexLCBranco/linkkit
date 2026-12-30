@@ -5,6 +5,11 @@
   color: var(--text-secondary);
   font-size: var(--font-size-xs);
   font-weight: var(--weight-medium);
+  /* A filled-in bracket's round may have a long name: never into the next
+     column's. */
+  max-width: calc(var(--match-width) + var(--space-5));
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
   transform: translate(-50%, -100%);
 }

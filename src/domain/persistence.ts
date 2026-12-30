@@ -20,6 +20,7 @@ import type {
   Point,
   PaletteColor,
   SiblingOrder,
+  SlotFeed,
   Size,
   StepType,
   TrashEntry,
@@ -141,6 +142,7 @@ export function serializeMap(map: LinkMap, rev?: number): PersistedMap {
       ...(map.noteClashes && Object.keys(map.noteClashes).length ? { noteClashes: map.noteClashes } : {}),
       ...(map.hideNumbers ? { hideNumbers: true as const } : {}),
       ...(map.players ? { players: map.players } : {}),
+      ...(map.roundNames ? { roundNames: map.roundNames } : {}),
       ...(map.shift ? { shift: { x: map.shift.x, y: map.shift.y } } : {}),
     },
   };
@@ -295,7 +297,7 @@ export function readMap(data: unknown, fallbackPage: Size): MapRead {
     ...readNotesAside(raw, linked, fix),
     // Only a Steps map has numbers to hide.
     ...(kind === "steps" && raw.hideNumbers === true ? { hideNumbers: true as const } : {}),
-    ...(kind === "bracket" ? { players: readPlayers(raw.players, fix) } : {}),
+    ...(kind === "bracket" ? { players: readPlayers(raw.players, fix), ...readRoundNames(raw.roundNames, fix) } : {}),
     ...readShift(raw.shift),
   };
   for (const [key, link] of Object.entries(rawLinks)) {
@@ -425,7 +427,26 @@ function readMatch(raw: unknown): Match | null {
   if (typeof round !== "number" || !Number.isInteger(round) || round < 1) return null;
   if (typeof index !== "number" || !Number.isInteger(index) || index < 0) return null;
   if (!Array.isArray(slots) || slots.length !== 2 || !slots.every(isPlayerRef) || !isPlayerRef(winner)) return null;
-  return { round, index, slots: [slots[0], slots[1]], winner };
+  const plain: Match = { round, index, slots: [slots[0], slots[1]], winner };
+  // A filled-in bracket's own fields. Without its feeds a match would be
+  // read by the plain bracket's rule, so bad ones make it no match.
+  const { feeds, hover, home } = raw;
+  if (feeds !== undefined && !(Array.isArray(feeds) && feeds.length === 2 && feeds.every(isFeed))) return null;
+  return {
+    ...plain,
+    ...(feeds ? { feeds: [feeds[0], feeds[1]] } : {}),
+    ...(typeof hover === "string" && hover ? { hover } : {}),
+    ...(home === "better-seed" ? { home } : {}),
+  };
+}
+
+const isFeed = (raw: unknown): raw is SlotFeed =>
+  isObject(raw) && (raw.from === "team" || ((raw.from === "winner" || raw.from === "loser") && typeof raw.match === "string" && !!raw.match));
+
+/** A filled-in bracket's round names; a list that isn't all text is dropped. */
+function readRoundNames(raw: unknown, fix: <T>(value: T) => T): Pick<LinkMap, "roundNames"> {
+  if (raw === undefined) return {};
+  return Array.isArray(raw) && raw.every((n) => typeof n === "string") ? { roundNames: raw } : fix({});
 }
 
 /** A bracket's players: entries that aren't a player under their own id
@@ -437,7 +458,8 @@ function readPlayers(raw: unknown, fix: <T>(value: T) => T): Record<PlayerId, Pl
   for (const [id, player] of Object.entries(raw)) {
     if (id === "__proto__") continue;
     if (isObject(player) && player.id === id && typeof player.name === "string") {
-      out[id as PlayerId] = { id: id as PlayerId, name: player.name };
+      const seed = typeof player.seed === "number" && Number.isFinite(player.seed) ? { seed: player.seed } : {};
+      out[id as PlayerId] = { id: id as PlayerId, name: player.name, ...seed };
     } else fix(null);
   }
   return out;

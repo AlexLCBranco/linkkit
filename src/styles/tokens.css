@@ -82,6 +82,8 @@
   --cut-veil: 0.55;
   /* The dashes of an arrow into a cut box. */
   --cut-dash: 4 4;
+  /* A bracket's line for where a match's loser goes. */
+  --loser-dash: 6 4;
   /* An arrow's label pill; longer labels end in "…". */
   --edge-label-max-width: 160px;
   /* TreeKit's label style (a map setting): its node width bounds, and the

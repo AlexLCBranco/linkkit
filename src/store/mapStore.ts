@@ -557,6 +557,9 @@ export interface MapState {
   /** Starts a new bracket for `size` players; once shown, its first slot
       opens for typing. */
   newBracket(size: BracketSize): void;
+  /** Bracket: `next` (this map, made from a list again: `fillBracket`)
+      takes the open bracket's place, as one undo step. */
+  replaceBracket(next: LinkMap): void;
   /** Opens `map` (made from a template: fresh ids, boxes not yet placed)
       as a new map, tidied once measured. */
   newFromTemplate(map: LinkMap): void;
@@ -1739,6 +1742,10 @@ const globalMapStore = create<MapState>()((set, get) => ({
     // As a new tree: saved at once, and once the first tidy has shown it,
     // the first slot of round 1 opens for typing.
     set((s) => ({ ...open(s, map, createStored(map, s.maps), true), editAfterTidy: { kind: "player", id: firstPlayer } }));
+  },
+  replaceBracket: (next) => {
+    get().stopEditing();
+    set((s) => (s.map.kind === "bracket" && next.id === s.map.id ? commit(s, next) : {}));
   },
   newFromTemplate: (map) => {
     get().stopEditing();

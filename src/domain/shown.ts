@@ -1,4 +1,4 @@
-import { roundsFor } from "./bracket";
+import { matchGrid } from "./bracket";
 import { parentsFirst } from "./graph";
 import { looksCut } from "./status";
 import type { Link, LinkId, LinkMap, MapNode, NodeId } from "./types";
@@ -26,7 +26,7 @@ let cached: { map: LinkMap; rounds: number; hidden: ReadonlySet<NodeId>; shown: 
 /** How many of a bracket's first rounds may be hidden at most: all but
     the final, which always shows. 0 for any other map. */
 export const hidableRounds = (map: LinkMap): number =>
-  map.kind === "bracket" ? Math.max(0, roundsFor(Object.values(map.nodes).filter((n) => n.match).length + 1) - 1) : 0;
+  map.kind === "bracket" ? Math.max(0, matchGrid(map).length - 1) : 0;
 
 /** `rounds` brought into range for this map (0 up to `hidableRounds`). */
 export const clampRounds = (map: LinkMap, rounds: number): number =>

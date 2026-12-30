@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { MapId, NodeId } from "../../domain/types";
+import { champion, matchGrid, matchOf, playerName } from "../../domain/bracket";
+import { footballCup, nbaConference } from "../../domain/testBrackets";
+import type { LinkMap, MapId, NodeId } from "../../domain/types";
 import { memoryStorage } from "../../store/memoryStorage";
 
 /**
@@ -65,6 +67,83 @@ describe("openWhiteboardMapWithFirstBox", () => {
   it("says so when the map isn't there", async () => {
     const w = await load();
     expect(w.openWhiteboardMapWithFirstBox("nope")).toEqual({ opened: false, boxId: null });
+  });
+});
+
+describe("createFilledWhiteboardBracket / resetFilledWhiteboardBracket", () => {
+  const names = (map: LinkMap) => matchGrid(map).flat().map((id) => matchOf(map, id)!.slots.map((p) => playerName(map, p) || "—").join(" v "));
+
+  /** As `index.ts` does: edits are saved. */
+  const loadSaving = async () => {
+    const w = await load();
+    vi.stubGlobal("window", { addEventListener: () => {}, innerWidth: 1200 });
+    vi.stubGlobal("document", { addEventListener: () => {}, querySelector: () => null, visibilityState: "visible" });
+    (await import("../../store/autoSave")).initAutoSave();
+    return w;
+  };
+
+  it("stores a filled-in bracket, listed and laid out, and opens nothing", async () => {
+    const w = await load();
+    const before = w.s().map.id;
+    const made = w.createFilledWhiteboardBracket(footballCup());
+    if ("refused" in made) throw new Error(made.refused);
+    expect(made.name).toBe("Cup");
+    expect(w.s().map.id).toBe(before);
+    expect(w.whiteboardMaps()).toContainEqual(made);
+    const map = w.readWhiteboardMap(made.id)!;
+    expect(names(map)).toContain("Team 1 v Team 10");
+    const spots = Object.values(map.nodes).map((n) => `${n.x},${n.y}`);
+    expect(new Set(spots).size).toBe(23);
+    // A second one is a separate bracket under a name of its own.
+    expect(w.createFilledWhiteboardBracket(footballCup())).toMatchObject({ name: "Cup 2" });
+  });
+
+  it("stores nothing when the list has a mistake", async () => {
+    const w = await load();
+    const list = w.whiteboardMaps();
+    expect(w.createFilledWhiteboardBracket({ ...footballCup(), rounds: [] })).toHaveProperty("refused");
+    expect(w.whiteboardMaps()).toEqual(list);
+  });
+
+  it.each([true, false])("puts it back as one undo step, only that copy (being edited: %s)", async (editing) => {
+    const w = await loadSaving();
+    const { undoMap, redoMap } = await import("./history");
+    const [a, b] = [w.createFilledWhiteboardBracket(nbaConference()), w.createFilledWhiteboardBracket(nbaConference())];
+    if ("refused" in a || "refused" in b) throw new Error("refused");
+    const fresh = names(w.readWhiteboardMap(a.id)!);
+    // The top team of every match wins, round by round, in both copies.
+    for (const { id } of [b, a]) {
+      w.openWhiteboardMap(id);
+      for (const match of matchGrid(w.s().map).flat()) w.s().pickWinner(match, 0);
+      expect(champion(w.s().map)).not.toBeNull();
+      w.closeWhiteboardMap(id);
+    }
+    const played = names(w.readWhiteboardMap(a.id)!);
+    expect(played).not.toEqual(fresh);
+    if (editing) w.openWhiteboardMap(a.id);
+    w.renameWhiteboardMap(a.id, "Mine");
+
+    expect(w.resetFilledWhiteboardBracket(a.id, nbaConference())).toBeNull();
+    expect(w.s().map.id === a.id).toBe(editing);
+    expect(names(w.readWhiteboardMap(a.id)!)).toEqual(fresh);
+    expect(w.readWhiteboardMap(a.id)!.name).toBe("Mine");
+    expect(names(w.readWhiteboardMap(b.id)!)).toEqual(played);
+
+    expect(undoMap(a.id)).toBe(true);
+    expect(names(w.readWhiteboardMap(a.id)!)).toEqual(played);
+    expect(redoMap(a.id)).toBe(true);
+    expect(names(w.readWhiteboardMap(a.id)!)).toEqual(fresh);
+  });
+
+  it("can take another list, and refuses a map that isn't a bracket or isn't there", async () => {
+    const w = await loadSaving();
+    const made = w.createFilledWhiteboardBracket(nbaConference());
+    if ("refused" in made) throw new Error(made.refused);
+    expect(w.resetFilledWhiteboardBracket(made.id, footballCup())).toBeNull();
+    expect(Object.keys(w.readWhiteboardMap(made.id)!.nodes)).toHaveLength(23);
+    const plain = w.createWhiteboardMap()!;
+    expect(w.resetFilledWhiteboardBracket(plain.id, footballCup())).toHaveProperty("refused");
+    expect(w.resetFilledWhiteboardBracket("nope", footballCup())).toHaveProperty("refused");
   });
 });
 

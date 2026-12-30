@@ -12,7 +12,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "../../components/ui/dropdown-menu";
-import { bracketSize, roundNames } from "../../domain/bracket";
+import { roundTitles } from "../../domain/bracket";
 import { clampRounds } from "../../domain/shown";
 import { selectionOf, useMapStore } from "../../store/mapStore";
 import { pinnedFromOf, roundsHiddenOf, useViewStore } from "../../store/viewStore";
@@ -37,7 +37,7 @@ export function RoundsMenu() {
   const pinnedFrom = useViewStore((s) => (map ? pinnedFromOf(s.pinnedRounds, map.id) : 0));
   if (!map) return null;
 
-  const names = roundNames(bracketSize(map));
+  const names = roundTitles(map);
   const hidden = clampRounds(map, stored);
   const pick = (value: string) => {
     const rounds = Number(value);
@@ -69,7 +69,7 @@ export function RoundsMenu() {
         <DropdownMenuLabel>Show rounds from</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={String(hidden)} onValueChange={pick}>
           {names.map((name, i) => (
-            <DropdownMenuRadioItem key={name} value={String(i)}>
+            <DropdownMenuRadioItem key={i} value={String(i)}>
               {i === 0 ? `${name} (all)` : name}
             </DropdownMenuRadioItem>
           ))}
@@ -89,7 +89,7 @@ export function RoundsMenu() {
               <DropdownMenuRadioItem value="0">Off</DropdownMenuRadioItem>
               {names.map((name, i) =>
                 i > hidden ? (
-                  <DropdownMenuRadioItem key={name} value={String(i + 1)}>
+                  <DropdownMenuRadioItem key={i} value={String(i + 1)}>
                     {name} on
                   </DropdownMenuRadioItem>
                 ) : null,

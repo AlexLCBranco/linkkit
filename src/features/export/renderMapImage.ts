@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 
 import inlineStyles from "../../components/InlineEditable.module.css";
-import { champion, playerName } from "../../domain/bracket";
+import { champion, homeSlot, isLoserLink, loserSlotText, playerName, type Slot } from "../../domain/bracket";
 import { bracketDecor } from "../../domain/bracketLayout";
 import { headPath, roundedPath } from "../../domain/arrows";
 import { imageLayout } from "../../domain/imageLayout";
@@ -136,16 +136,23 @@ async function withScene<T>(
         // A bracket's match: its two players (MatchBox's look).
         el.classList.add(matchStyles.match);
         const { slots, winner } = node.match;
-        for (const player of slots) {
+        const home = homeSlot(map, id);
+        for (const [slot, player] of slots.entries()) {
           const row = document.createElement("div");
           row.className = matchStyles.row;
           if (winner && winner === player) row.dataset.winner = "";
           else if (winner) row.dataset.loser = "";
           const name = document.createElement("span");
           name.className = `${matchStyles.pick} ${matchStyles.name}`;
-          name.textContent = playerName(map, player) || "—";
+          name.textContent = playerName(map, player) || loserSlotText(map, id, slot as Slot) || "—";
           if (!playerName(map, player)) name.dataset.empty = "";
           row.append(name);
+          if (home === slot) {
+            const mark = document.createElement("span");
+            mark.className = matchStyles.home;
+            mark.textContent = "HOME";
+            row.append(mark);
+          }
           el.append(row);
         }
         stage.append(el);
@@ -214,6 +221,7 @@ async function withScene<T>(
       line.setAttribute("d", roundedPath(g.points, g.corner));
       line.setAttribute("fill", "none");
       if (isCut) line.setAttribute("data-cut", "");
+      if (isLoserLink(map, map.links[id])) line.setAttribute("data-loser", "");
       group.append(line);
       if (g.head) {
         const head = document.createElementNS(SVG_NS, "path");

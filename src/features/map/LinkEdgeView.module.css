@@ -179,6 +179,12 @@ path.line[data-cut] {
   stroke-dasharray: var(--cut-dash);
 }
 
+/* A bracket's line for the loser of a match: dashed, so it reads apart
+   from the winner's. */
+path.line[data-loser] {
+  stroke-dasharray: var(--loser-dash);
+}
+
 path.line[data-cut],
 .head[data-cut],
 .label[data-cut] {

@@ -143,7 +143,16 @@ export interface Player {
   readonly id: PlayerId;
   /** Empty = not typed yet: the slot shows a faint "—". */
   readonly name: string;
+  /** Filled-in brackets only: how good the team is, 1 the best (any
+      number, lower is better). `Match.home` reads it. */
+  readonly seed?: number;
 }
+
+/** Who comes into one slot of a match, in a filled-in bracket: a team that
+    starts there, or the winner or the loser of an earlier match. */
+export type SlotFeed =
+  | { readonly from: "team" }
+  | { readonly from: "winner" | "loser"; readonly match: NodeId };
 
 /** One match of a bracket (see bracket.ts). */
 export interface Match {
@@ -158,6 +167,16 @@ export interface Match {
   readonly slots: readonly [PlayerId | null, PlayerId | null];
   /** One of `slots`, or `null`: not played yet. */
   readonly winner: PlayerId | null;
+  /** Filled-in brackets only (`filledBracket.ts`), and then on every match:
+      who comes into the top and bottom slot. Absent: the plain bracket's
+      rule (`index` above; round 1's slots are teams). */
+  readonly feeds?: readonly [SlotFeed, SlotFeed];
+  /** Text shown while the mouse rests on the match (a two-legged tie's
+      result over both games). Absent: none. */
+  readonly hover?: string;
+  /** Who plays at home, marked "HOME": the team with the better `seed`.
+      Absent: nobody is marked. */
+  readonly home?: "better-seed";
 }
 
 /** An arrow. In a connections map `from` needs `to` (A -> B reads "A
@@ -241,6 +260,9 @@ export interface LinkMap {
   readonly hideNumbers?: true;
   /** Bracket maps only: every player, by id. Absent on every other map. */
   readonly players?: Readonly<Record<PlayerId, Player>>;
+  /** Filled-in brackets only: each round's name, first round first ("" for
+      the usual one). Absent: the usual names (`roundTitles`). */
+  readonly roundNames?: readonly string[];
   /** On the gauntlet whiteboard: how far every box has been moved right
       and down, in all, so a box could go left of or above the page's
       corner there (`shiftMap`). The whiteboard keeps the map where it was

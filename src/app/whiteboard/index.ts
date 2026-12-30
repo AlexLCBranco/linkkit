@@ -19,6 +19,9 @@ export { MapParts } from "./MapParts";
 export { onMapHistory, redoMap, undoMap } from "./history";
 export { copyWhiteboardMap, deleteWhiteboardMap, readWhiteboardMap, writeWhiteboardMap } from "./maps";
 export { closeWhiteboardMap, createLinkedWhiteboardMap, createWhiteboardMap, doubleClickOnWhiteboardMap, restoreWhiteboardMapRecord, unlinkWhiteboardMap, deleteEmptyWhiteboardMap, linkedMapOf, linkedMaps, mapTakesEscape, openWhiteboardMap, renameWhiteboardMap, useWhiteboardMapAdding, whiteboardMaps } from "./maps";
+// A bracket filled in from a list: the NBA playoffs, a cup (LK-3).
+export { createFilledWhiteboardBracket, resetFilledWhiteboardBracket } from "./maps";
+export type { FilledBracket, FilledMatch, FilledRound, FilledSlot, FilledTeam } from "../../domain/filledBracket";
 // Making a map fast (v0.0.115): a new map's first box, and a box at a point,
 // each with its name open in the gesture that starts editing.
 export { addWhiteboardMapBox, addWhiteboardMapBoxAtScreenPoint, openWhiteboardMapWithFirstBox, whiteboardMapPagePoint } from "./maps";

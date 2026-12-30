@@ -6,6 +6,7 @@ import { memo, useCallback, useState } from "react";
 import { InlineEditable } from "../../components/InlineEditable";
 
 import { headPath, roundedPath, routeEnds, routeMiddle, towards, type ArrowRoute } from "../../domain/arrows";
+import { isLoserLink } from "../../domain/bracket";
 import { looksCut } from "../../domain/status";
 import type { LinkId, Point, Size } from "../../domain/types";
 import { useMapStore } from "../../store/mapStore";
@@ -83,6 +84,11 @@ export const LinkEdgeView = memo(function LinkEdgeView({ id, data }: EdgeProps<L
     const to = s.map.links[linkId]?.to;
     return to !== undefined && looksCut(s.map).has(to);
   });
+  // A bracket's line for the loser of a match.
+  const isLoser = useMapStore((s) => {
+    const link = s.map.links[linkId];
+    return !!link && isLoserLink(s.map, link);
+  });
   // The pointer is on the line itself (a label-less arrow shows its chip
   // then).
   const [hot, setHot] = useState(false);
@@ -142,6 +148,7 @@ export const LinkEdgeView = memo(function LinkEdgeView({ id, data }: EdgeProps<L
         className={styles.line}
         data-highlight={highlight}
         data-cut={isCut || undefined}
+        data-loser={isLoser || undefined}
         data-picked={isPicked || undefined}
         data-relinking={isRelinking || undefined}
       />

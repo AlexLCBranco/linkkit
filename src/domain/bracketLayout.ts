@@ -1,4 +1,4 @@
-import { matchGrid, matchOf, roundNames } from "./bracket";
+import { matchGrid, matchOf, nextMatch, roundTitles, slotFeed, type Slot } from "./bracket";
 import type { Box } from "./geometry";
 import type { Bounds, LayoutOptions, MapLayout } from "./layout";
 import type { LinkMap, NodeId, Point, Size } from "./types";
@@ -11,6 +11,7 @@ import type { LinkMap, NodeId, Point, Size } from "./types";
  * Across the arrows (down the page) the first round's matches stack
  * `columnGap` apart, each one slot as tall as the tallest match, so every
  * later round lands exactly between its feeders and nothing can overlap.
+ * A filled-in bracket's rounds needn't halve: see `matchRows`.
  * Along the arrows each round is a column as wide as its widest match,
  * `rowGap` (the arrow length) after the one before, as in every map.
  *
@@ -28,6 +29,36 @@ export interface BracketRoom {
   readonly right: number;
 }
 
+/**
+ * How far down each match of `grid` sits, `slot` apart. A match nobody in
+ * `grid` sends a winner to takes the next free row; one with two such
+ * matches sits halfway between them, one with only one (a team starts in
+ * the other slot, or a loser comes in) level with it. So every match and
+ * all that leads to it by winners keep a band of rows to themselves, and
+ * no two matches of a round can meet. Matches whose winner goes nowhere
+ * (the final; a match for third place) come one under the other.
+ */
+export function matchRows(map: LinkMap, grid: readonly NodeId[][], slot: number): Map<NodeId, number> {
+  const all = matchGrid(map);
+  const inside = new Set(grid.flat());
+  const rows = new Map<NodeId, number>();
+  let free = slot / 2;
+  const place = (id: NodeId): number => {
+    const before: number[] = [];
+    for (const s of [0, 1] as Slot[]) {
+      const feed = slotFeed(map, id, s, all);
+      if (feed?.from === "winner" && inside.has(feed.match)) before.push(place(feed.match));
+    }
+    let y = free;
+    if (before.length > 0) y = before.reduce((a, b) => a + b, 0) / before.length;
+    else free += slot;
+    rows.set(id, y);
+    return y;
+  };
+  for (const id of [...grid].reverse().flat()) if (!rows.has(id) && !nextMatch(map, id)) place(id);
+  return rows;
+}
+
 export function layoutBracket(
   map: LinkMap,
   sizes: ReadonlyMap<NodeId, Size>,
@@ -43,22 +74,17 @@ export function layoutBracket(
   if (grid.length === 0) return { positions, bounds: { left: 0, top: 0, right: 0, bottom: 0 }, loopLinks: new Set() };
 
   const slot = Math.max(...grid.flat().map((id) => sizeOf(id).height)) + columnGap;
+  const rows = matchRows(map, grid, slot);
   let left = 0;
-  for (const [r, column] of grid.entries()) {
+  for (const column of grid) {
     const width = Math.max(...column.map((id) => sizeOf(id).width));
     const x = left + width / 2;
-    column.forEach((id, i) => {
-      const y =
-        r === 0
-          ? slot / 2 + i * slot
-          : (positions.get(grid[r - 1][2 * i])!.y + positions.get(grid[r - 1][2 * i + 1])!.y) / 2;
-      positions.set(id, { x, y });
-    });
+    for (const id of column) positions.set(id, { x, y: rows.get(id)! });
     left += width + rowGap;
   }
   const right = left - rowGap;
   const top = columnGap / 2;
-  const bottom = grid[0].length * slot - columnGap / 2;
+  const bottom = Math.max(...rows.values()) + slot / 2 - columnGap / 2;
   const bounds: Bounds = { left: 0 - (room.left ?? 0), top: top - room.above, right: right + room.right, bottom };
   return { positions, bounds, loopLinks: new Set() };
 }
@@ -93,7 +119,7 @@ export function bracketDecor(
   pinned: { readonly from: number; readonly headingBottom: number } | null = null,
 ): BracketDecor {
   const grid = matchGrid(map);
-  const names = roundNames(grid[0]?.length * 2 || 0);
+  const names = roundTitles(map);
   const placed = grid.flat().map((id) => boxes.get(id)).filter((b): b is Box => !!b);
   if (placed.length === 0) return { headings: [], champion: null };
   const topOf = (columns: readonly NodeId[][]) => {
@@ -151,15 +177,9 @@ export function pinnedRounds(
   const pinned = grid.slice(p);
   const slot = Math.max(...pinned.flat().map((id) => sizeOf(id).height)) + columnGap;
   // Packed, as if the block's top edge were at 0.
-  const packed = new Map<NodeId, number>();
-  for (const [r, column] of pinned.entries()) {
-    column.forEach((id, i) => {
-      const y = r === 0 ? slot / 2 + i * slot : (packed.get(pinned[r - 1][2 * i])! + packed.get(pinned[r - 1][2 * i + 1])!) / 2;
-      packed.set(id, y);
-    });
-  }
+  const packed = matchRows(map, pinned, slot);
   // The matches' own height: the slots less the half gaps at both ends.
-  const height = pinned[0].length * slot - columnGap;
+  const height = Math.max(...packed.values()) + slot / 2 - columnGap;
   const blockTop = view.top + above + Math.max(0, (view.height - above - height) / 2) - columnGap / 2;
   for (const [id, y] of packed) out.set(id, blockTop + y);
   return out;

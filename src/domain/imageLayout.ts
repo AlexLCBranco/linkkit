@@ -1,4 +1,5 @@
-import { arrowRoutes, type ArrowRoute, type RouteOptions } from "./arrows";
+import type { ArrowRoute, RouteOptions } from "./arrows";
+import { mapRoutes } from "./bracketRoutes";
 import type { Box } from "./geometry";
 import { placeLabels, type LabelOptions } from "./labels";
 import type { LinkId, LinkMap, NodeId, Point, Size } from "./types";
@@ -32,7 +33,7 @@ export function imageLayout(
   const boxes = new Map<NodeId, Box>(
     Object.values(map.nodes).map((n) => [n.id, { center: { x: n.x, y: n.y }, size: sizes.get(n.id)! }]),
   );
-  const routes = arrowRoutes(Object.values(map.links), boxes, map.arrowStyle, map.direction, routeOptions, labelSizes);
+  const routes = mapRoutes(map, Object.values(map.links), boxes, routeOptions, labelSizes);
   const spots = placeLabels(
     [...labelSizes.keys()]
       .filter((id) => routes.has(id))

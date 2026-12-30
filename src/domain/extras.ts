@@ -35,6 +35,7 @@ export const MAP_FIELDS: ReadonlySet<string> = new Set([
   "cardNotesShared",
   "hideNumbers",
   "players",
+  "roundNames",
   "shift",
 ]);
 

@@ -12,7 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-import { arrowRoutes } from "../../domain/arrows";
+import { mapRoutes } from "../../domain/bracketRoutes";
 import type { Box } from "../../domain/geometry";
 import { placeLabels } from "../../domain/labels";
 import { layoutMap } from "../../domain/layout";
@@ -759,7 +759,7 @@ function MapCanvasInner() {
   const geometries = useMemo(() => {
     const labelled = new Map<LinkId, Size>();
     for (const link of Object.values(map.links)) if (link.label) labelled.set(link.id, labelSize(map, labelSizes, link.id));
-    return arrowRoutes(Object.values(map.links), boxes, map.arrowStyle, map.direction, ROUTES, labelled);
+    return mapRoutes(map, Object.values(map.links), boxes, ROUTES, labelled);
   }, [map, boxes, labelSizes]);
 
   const labelSpots = useMemo(
@@ -811,7 +811,7 @@ function MapCanvasInner() {
   const pinnedEdges = useMemo<LinkFlowEdge[]>(() => {
     if (!pins) return [];
     const links = Object.values(map.links).filter((l) => pins.has(l.from) && pins.has(l.to));
-    const routes = arrowRoutes(links, pinnedBoxes, map.arrowStyle, map.direction, ROUTES, new Map());
+    const routes = mapRoutes(map, links, pinnedBoxes, ROUTES);
     return links.map((l) => ({
       id: l.id,
       source: l.from,

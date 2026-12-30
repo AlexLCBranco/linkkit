@@ -53,6 +53,11 @@ export const TREE_ROW_GAP = 64;
     `--page-dot-gap`), in place of the page's usual margins. */
 export const BRACKET_DECOR = { gap: 16, headingHeight: 20, championWidth: 140, pageTop: 24 };
 
+/** A bracket's match as drawn (MatchBox.module.css: `--match-width`, two
+    rows of one line each, their padding and the borders), for laying one
+    out before any page has measured it (`placeBracket`). */
+export const MATCH_SIZE = { width: 168, height: 70 };
+
 /** Clear space around a tidied map on the page (the prototype's numbers). */
 export const PAGE_MARGIN = { x: 54, y: 64 };
 
