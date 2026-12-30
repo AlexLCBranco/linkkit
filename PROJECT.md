@@ -1,6 +1,6 @@
 # LinkKit — project summary
 
-_Last updated: 2026-12-13, v0.0.120 (the app writes its name "LinkKit", and BoardKit and TreeKit, with a capital K)_
+_Last updated: 2026-12-30, v0.0.121 (a bracket can have a play-in, and teams that start in a later round)_
 
 ## What it is
 
