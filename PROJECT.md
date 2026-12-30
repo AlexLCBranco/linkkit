@@ -44,6 +44,31 @@ browser folder standing in for the folder picker); it makes and removes its own
 
 ## What works now
 
+**A bracket filled in from a list (v0.0.121, LK-3, for gauntlet GT-154 and
+GT-155).** Besides the brackets made by size, a bracket can be made from a
+list of teams and matches: each place in a match is a team that starts
+there, or the winner or the loser of any earlier match. So the NBA play-in
+works (the 7 v 8 loser gets a second game), and a cup's best teams can wait
+in a later round. A dashed line shows where a loser goes, and its empty
+place says "Loser of Heat v Hawks". Clicks, undo, the lit-up path, hidden
+and pinned rounds, and the image export all work along both ways. The list
+can also name the rounds, give a match a text for its hover, and mark "HOME"
+beside the better seed. There is no button for it in LinkKit: the gauntlet
+calls `createFilledWhiteboardBracket`, and `resetFilledWhiteboardBracket` to
+put one back (one undo step; it hands the list in again). Code:
+`domain/filledBracket.ts` (the list), `Match.feeds` with `slotFeed` /
+`outlets` in `domain/bracket.ts` (the rules for both kinds),
+`domain/bracketRoutes.ts` (the lines). A bracket made by hand has no
+`feeds` and is stored and drawn exactly as before. Decided while building:
+"HOME" shows once both teams are known, and not when their seeds are equal,
+so teams that can meet across two conferences need seeds that count across
+both; a match for third place may stand beside the final. Tests:
+`domain/filledBracket.test.ts`, `app/whiteboard/maps.test.ts`,
+`e2e/filledBracket.e2e.ts`.
+Fixed on the way, in every bracket: an undo after the rounds had been hidden
+or shown did nothing, and of two results picked in two tabs one was lost
+(`mergeMaps` left a match's result out).
+
 **The name is written "LinkKit" (v0.0.120, LK-2).** The tab title and every
 text the app shows say LinkKit, BoardKit and TreeKit: the K of kit is a
 capital (owner, 2026-12-10/11: a standard for all his apps). Addresses,
