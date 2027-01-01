@@ -64,7 +64,7 @@ test("a board renamed in BoardKit shows its new name everywhere its linked map i
   await addChild(lk, (await boxIds(lk))[NAME], "List A");
   await mapMenu(lk, "This map", "Link to BoardKit…");
   await lk.getByRole("alertdialog").getByRole("button", { name: "Link", exact: true }).click();
-  await expect(lk.getByText("Linked to BoardKit")).toBeVisible();
+  await expect(lk.getByText("Open in BoardKit")).toBeVisible();
   const linked = await lk.evaluate(() => localStorage.getItem("linkkit:active")!);
 
   // The board, opened from LinkKit.

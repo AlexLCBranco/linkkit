@@ -339,7 +339,7 @@ test("LinkKit + BoardKit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(dialog).toContainText("The 1 deleted box in this map's trash will move to BoardKit's trash");
     await expect(dialog).not.toContainText("erase");
     await dialog.getByRole("button", { name: "Link", exact: true }).click();
-    await expect(lk.getByText("Linked to BoardKit")).toBeVisible();
+    await expect(lk.getByText("Open in BoardKit")).toBeVisible();
   });
 
   await check("3.3", "Open in BoardKit shows the board, lists and cards in LinkKit's order", async () => {
@@ -616,7 +616,7 @@ test("LinkKit + BoardKit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await front(lk);
     await mapMenu(lk, "This map", "Unlink from BoardKit…");
     await lk.getByRole("alertdialog").getByRole("button", { name: "Unlink" }).click();
-    await expect(lk.getByText("Linked to BoardKit")).toHaveCount(0);
+    await expect(lk.getByText("Open in BoardKit")).toHaveCount(0);
     await expect(lk.getByRole("button", { name: NAME, exact: true })).toBeVisible();
     expect(await childNames(lk, ids[NAME])).toEqual(["List A 4", "List B"]);
     await expect(box(lk, ids[NAME]).getByRole("button", { name: "Add a child" })).toHaveCount(1);
@@ -638,7 +638,7 @@ test("LinkKit + BoardKit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await expect(row).toContainText("2 lists · 3 cards");
     await row.click();
     await dialog.getByRole("button", { name: "Open as map" }).click();
-    await expect(lk.getByText("Linked to BoardKit")).toBeVisible();
+    await expect(lk.getByText("Open in BoardKit")).toBeVisible();
     expect(await childNames(lk, ids[NAME])).toEqual(["List A 4", "List B"]);
     await lk.waitForTimeout(1_000);
     expect(await lk.evaluate((key) => localStorage.getItem(key), boardKey), "the board record").toBe(boardBefore);
@@ -680,7 +680,7 @@ test("LinkKit + BoardKit side by side (BRIDGE-CHECKLIST 1-8)", async ({ context 
     await lk.keyboard.press("Escape");
     await lk.getByRole("button", { name: /^Switch map/ }).click();
     await lk.getByRole("menuitem", { name: new RegExp(`${NAME}$`) }).click();
-    await expect(lk.getByText("Linked to BoardKit")).toHaveCount(0);
+    await expect(lk.getByText("Open in BoardKit")).toHaveCount(0);
     await expect(box(lk, ids[NAME])).toBeVisible();
   });
 
