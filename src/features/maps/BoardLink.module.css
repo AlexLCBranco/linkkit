@@ -35,8 +35,9 @@
   outline-offset: 1px;
 }
 
-/* On a phone the header is tight: the icon says "linked", the link stays. */
-@media (max-width: 480px) {
+/* On a smaller window the icon (and its tooltip) says "linked"; the link
+   stays. */
+@media (max-width: 1539px) {
   .label {
     display: none;
   }

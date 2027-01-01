@@ -52,7 +52,7 @@ export function ExportMenu() {
         <DropdownMenuTrigger asChild>
           <button type="button" className={styles.button} title="Export as an image or Mermaid, or import Mermaid">
             <Download size={16} />
-            <span className={styles.word}>Export</span>
+            <span className={styles.extraWord}>Export</span>
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-52">

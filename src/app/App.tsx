@@ -38,7 +38,7 @@ import { VersionBadge } from "./VersionBadge";
 export function App() {
   const mapId = useMapStore((s) => s.map.id);
   return (
-    <div className={styles.app}>
+    <div className={styles.app} data-standalone="">
       <header className={styles.header}>
         <MapSwitcher />
         <LinkedChip />
@@ -51,11 +51,12 @@ export function App() {
         <HideCutToggle />
         <RoundsMenu />
         <NumbersToggle />
-        <div className={styles.spacer} />
-        <ShortcutsDialog />
-        <CopyImageButton />
-        <ExportMenu />
-        <TrashPanel />
+        <div className={styles.right}>
+          <ShortcutsDialog />
+          <CopyImageButton />
+          <ExportMenu />
+          <TrashPanel />
+        </div>
       </header>
       <SaveFailedBanner />
       <MissingMapsBanner />

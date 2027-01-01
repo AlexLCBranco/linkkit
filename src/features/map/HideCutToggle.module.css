@@ -38,6 +38,18 @@
   text-align: center;
 }
 
+/* "Hide cut" is its icon and count in half of a big screen or less; "Rounds"
+   and "Numbers" keep their words there. */
+@media (max-width: 1199px) {
+  .extraWord {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 /* On a phone-sized window only the icon (and count) shows, as for the
    other header buttons (see HeaderButton.module.css). */
 @media (max-width: 480px) {

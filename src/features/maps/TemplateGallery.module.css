@@ -1,4 +1,12 @@
 /* "New from template": a grid of cards, each a thumbnail and a name. */
+.scroller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .section {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
 # LinkKit — project summary
 
-_Last updated: 2026-12-30, v0.0.121 (a bracket can have a play-in, and teams that start in a later round)_
+_Last updated: 2027-01-01, v0.0.122 (fits smaller screens and split screen)_
 
 ## What it is
 
@@ -43,6 +43,18 @@ browser folder standing in for the folder picker); it makes and removes its own
 "ZZ bridge test" map and board and checks every other record is untouched.
 
 ## What works now
+
+**Smaller screens and split screen (v0.0.122, LK-4).** LinkKit fits the
+owner's small monitor (1280 x 890 in the browser) and half of either screen
+(960 and 640 wide). What gives way, in order: empty space, words beside an
+icon, then a second header line; the table is in `docs/NARROW.md`, with
+pictures in `docs/narrow-1280.jpg`. Fixed on the way, at every size: long
+map names pushed the map menu's submenus off the window, "New from template"
+with many saved templates grew past it (its × too), and a short message lay
+over the bar for picked boxes. Decided while building: LinkKit counts as
+private (it runs in the gauntlet, which has no public version); only the
+"LinkKit moved" page is public, so that one fits from 360 to 2560 px. The
+gauntlet's whiteboard is unchanged. Test: `e2e/narrow.e2e.ts`.
 
 **A bracket filled in from a list (v0.0.121, LK-3, for gauntlet GT-154 and
 GT-155).** Besides the brackets made by size, a bracket can be made from a

@@ -19,6 +19,9 @@
   --space-6: 32px;
   --space-7: 48px;
 
+  /* The least height of something a finger presses (the one public page). */
+  --touch-size: 40px;
+
   /* ---- Radii ---- */
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -133,6 +136,13 @@
   --hint-max-width: 260px;
   --hint-offset: 12px;
   --hint-duration: 4.5s;
+
+  /* The widest a map's name gets in the map menu, and in a slim window. */
+  --menu-name-width: 260px;
+  --menu-name-width-slim: 190px;
+  /* The bar for several picked boxes: its height, so a short message can
+     stand above it. */
+  --selection-bar-height: 42px;
 
   /* ---- The page ---- */
   /* TreeKit's canvas dots: 1.5px across, every 24px. */

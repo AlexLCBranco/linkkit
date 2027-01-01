@@ -4,6 +4,10 @@ Shipped work only, newest first. Planned work is in `FEATURE_BACKLOG.md`, never 
 Entries dated before 2026-11-16 were backfilled from the git commit messages (data, docs, test-only, merge and
 spec commits left out). New entries name their backlog ID (see CLAUDE.md, "Feature backlog, built list and ideas").
 
+## 2027-01-01
+- LK-4 — Smaller screens and split screen (v0.0.122)
+  LinkKit fits your small monitor and half a screen: nothing sideways, nothing over anything, the buttons on two lines at most, and every menu and window whole.
+
 ## 2026-12-30
 - LK-3 — A bracket can have a play-in, and teams that start in a later round (v0.0.121)
   The gauntlet can now fill in a bracket like the NBA playoffs or a football cup: a dashed line shows where a match's loser goes, and "HOME" marks who plays at home.

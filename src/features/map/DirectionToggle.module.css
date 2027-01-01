@@ -35,9 +35,9 @@
   display: none;
 }
 
-/* On a phone-sized window an arrow stands in for each word (as the other
+/* In half of a big screen or less an arrow stands in for each word (as the other
    header buttons drop theirs); the word stays for screen readers. */
-@media (max-width: 480px) {
+@media (max-width: 1199px) {
   .option {
     padding: var(--space-1) var(--space-2);
   }

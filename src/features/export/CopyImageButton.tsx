@@ -17,7 +17,7 @@ export function CopyImageButton() {
       title="Copy the whole map as an image (sharp enough to resize after pasting)"
     >
       <Icon size={16} />
-      <span className={styles.word}>{copied ? "Copied" : "Copy image"}</span>
+      <span className={styles.extraWord}>{copied ? "Copied" : "Copy image"}</span>
     </button>
   );
 }

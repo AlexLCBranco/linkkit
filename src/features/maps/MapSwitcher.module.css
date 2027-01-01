@@ -22,6 +22,13 @@
   cursor: text;
 }
 
+/* On a smaller window a long name ends in "…" sooner. */
+@media (max-width: 1539px) {
+  .name {
+    max-width: 200px;
+  }
+}
+
 button.name:hover {
   background: var(--surface-hover);
 }
@@ -63,6 +70,22 @@ button.name:hover {
   height: var(--space-2);
   border-radius: var(--radius-full);
   background: var(--palette-orange);
+}
+
+/* A map in the menu: a long name ends in "…" (its tooltip has it whole), so
+   the menu and its submenus fit side by side. */
+.rowName {
+  min-width: 0;
+  max-width: var(--menu-name-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 759px) {
+  .rowName {
+    max-width: var(--menu-name-width-slim);
+  }
 }
 
 /* The map menu's search box (MapSearch), past 8 maps. */

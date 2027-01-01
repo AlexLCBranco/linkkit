@@ -40,12 +40,12 @@ export function ShortcutsDialog() {
           <Keyboard size={16} />
         </button>
       </DialogTrigger>
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[min(85vh,calc(100%-2rem))] grid-rows-[auto_minmax(0,1fr)] sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Shortcuts</DialogTitle>
           <DialogDescription>Every one of these also has a mouse way: a click, a drag or a right-click.</DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-4">
+        <div className="flex min-h-0 flex-col gap-4 overflow-y-auto">
           <TreeWords />
           {SHORTCUT_GROUPS.map((group) => (
             <ShortcutList key={group} title={group} rows={ROWS.filter((row) => row.group === group)} />

@@ -51,7 +51,8 @@ export function TemplateGallery({ open, onOpenChange }: { open: boolean; onOpenC
       }}
     >
       <DialogContent
-        className="sm:max-w-2xl"
+        // The cards scroll; the title and × stay in reach.
+        className="grid-rows-[auto_minmax(0,1fr)] sm:max-w-2xl"
         // Esc while renaming a template cancels the rename, not the gallery.
         onEscapeKeyDown={(event) => {
           if (event.target instanceof HTMLTextAreaElement) event.preventDefault();
@@ -61,43 +62,45 @@ export function TemplateGallery({ open, onOpenChange }: { open: boolean; onOpenC
           <DialogTitle>New from template</DialogTitle>
           <DialogDescription>Pick one to start a new map from it. Every box can be changed.</DialogDescription>
         </DialogHeader>
-        <section className={styles.section}>
-          <h3 className={styles.heading}>Ready-made</h3>
-          <div className={styles.grid}>
-            {builtIns.map(({ template, preview }) => (
-              <button
-                key={template.id}
-                type="button"
-                className={styles.card}
-                onClick={() => start(() => builtInMap(template, newPageSize()))}
-              >
-                <TemplateThumb map={preview} />
-                <span className={styles.name}>{template.name}</span>
-                <span className={styles.blurb}>
-                  {template.blurb}
-                  {KIND_NOTE[template.kind]}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-        <section className={styles.section}>
-          <h3 className={styles.heading}>Your templates</h3>
-          {saved.length === 0 ? (
-            <p className={styles.empty}>None yet: open a map and pick “Save this map as a template…” in the map menu.</p>
-          ) : (
+        <div className={styles.scroller}>
+          <section className={styles.section}>
+            <h3 className={styles.heading}>Ready-made</h3>
             <div className={styles.grid}>
-              {saved.map((template) => (
-                <SavedCard
+              {builtIns.map(({ template, preview }) => (
+                <button
                   key={template.id}
-                  template={template}
-                  shown={shown.get(template.id) ?? template.name}
-                  onPick={() => start(() => savedMap(template, newPageSize()))}
-                />
+                  type="button"
+                  className={styles.card}
+                  onClick={() => start(() => builtInMap(template, newPageSize()))}
+                >
+                  <TemplateThumb map={preview} />
+                  <span className={styles.name}>{template.name}</span>
+                  <span className={styles.blurb}>
+                    {template.blurb}
+                    {KIND_NOTE[template.kind]}
+                  </span>
+                </button>
               ))}
             </div>
-          )}
-        </section>
+          </section>
+          <section className={styles.section}>
+            <h3 className={styles.heading}>Your templates</h3>
+            {saved.length === 0 ? (
+              <p className={styles.empty}>None yet: open a map and pick “Save this map as a template…” in the map menu.</p>
+            ) : (
+              <div className={styles.grid}>
+                {saved.map((template) => (
+                  <SavedCard
+                    key={template.id}
+                    template={template}
+                    shown={shown.get(template.id) ?? template.name}
+                    onPick={() => start(() => savedMap(template, newPageSize()))}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
       </DialogContent>
     </Dialog>
   );

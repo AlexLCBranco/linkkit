@@ -37,6 +37,18 @@
   }
 }
 
+/* "Copy image" and "Export" drop their words sooner, in half of a big
+   screen: the tooltip says them (docs/NARROW.md). */
+@media (max-width: 1199px) {
+  .extraWord {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 /* Greyed out (`aria-disabled`, so its tooltip still says why). */
 .button[aria-disabled="true"] {
   color: var(--text-muted);

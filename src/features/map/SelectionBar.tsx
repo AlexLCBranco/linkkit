@@ -45,7 +45,7 @@ export function SelectionBar() {
         onClick={() => void image.copy(group())}
       >
         <image.Icon size={16} aria-hidden />
-        {image.copied ? "Copied" : "Copy image"}
+        <span className={styles.copyWord}>{image.copied ? "Copied" : "Copy image"}</span>
       </button>
       <span className={styles.divider} aria-hidden />
 

@@ -29,7 +29,7 @@ export function HideCutToggle() {
     >
       <EyeOff size={14} aria-hidden />
       {/* Short, so the header still fits the map's name. */}
-      <span className={styles.word}>Hide cut</span>
+      <span className={styles.extraWord}>Hide cut</span>
       {count > 0 && <span className={styles.count}>{count}</span>}
     </button>
   );

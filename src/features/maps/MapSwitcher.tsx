@@ -150,12 +150,17 @@ export function MapSwitcher() {
   // Controlled, so Enter in the search box can close the menu itself.
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
+  // How far from its button the menu opens, sideways (`menuShift`).
+  const [shift, setShift] = useState(0);
+  const trigger = useRef<HTMLButtonElement>(null);
   const list = mapMenuList(rows, query);
   const mapRow = (m: { id: MapId; name: string }) => (
     // `data-map-id`: names can repeat, so tests pick a map by its id.
     <DropdownMenuItem key={m.id} onSelect={() => switchMap(m.id)} data-map-id={m.id}>
       <span className={styles.check}>{m.id === mapId ? "✓" : ""}</span>
-      {m.name}
+      <span className={styles.rowName} title={m.name}>
+        {m.name}
+      </span>
     </DropdownMenuItem>
   );
 
@@ -185,12 +190,14 @@ export function MapSwitcher() {
           // Each opening starts with no search typed.
           if (open) {
             setBoardkitHere(hasBoardList());
+            setShift(menuShift(trigger.current));
             setQuery("");
           }
         }}
       >
         <DropdownMenuTrigger asChild>
           <button
+            ref={trigger}
             type="button"
             className={styles.trigger}
             aria-label={triggerNote ? `Switch map (${triggerNote})` : "Switch map"}
@@ -202,6 +209,7 @@ export function MapSwitcher() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="start"
+          alignOffset={shift}
           className="min-w-56"
           // After "New map", the name field opens only once the menu has
           // fully closed. Opened any earlier, the menu (which keeps focus
@@ -349,7 +357,8 @@ export function MapSwitcher() {
               Backup
               {attention && <span className={styles.subDot} />}
             </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
+            {/* Its lines name a folder or say what went wrong: long ones wrap. */}
+            <DropdownMenuSubContent className="max-w-72">
               <DropdownMenuItem onSelect={exportAllMaps}>Export all maps</DropdownMenuItem>
               <BackupMenuItems />
               {empty && (
@@ -394,4 +403,16 @@ export function MapSwitcher() {
       </AlertDialog>
     </div>
   );
+}
+
+/** Below this window width (half of a small screen, docs/NARROW.md) the map
+    menu opens at the window's left edge instead of under its button, so a
+    submenu still fits beside it. */
+const SLIM_WINDOW = 760;
+/** Clearance kept from the window's edge. Layout geometry, not a token. */
+const EDGE = 8;
+
+function menuShift(button: HTMLElement | null): number {
+  if (!button || window.innerWidth >= SLIM_WINDOW) return 0;
+  return EDGE - button.getBoundingClientRect().left;
 }
